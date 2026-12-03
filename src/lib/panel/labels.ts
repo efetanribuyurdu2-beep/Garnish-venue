@@ -24,6 +24,19 @@ export const WORLD_LINE: Record<string, string> = {
   tiki: "Bambu, tapa, meşaleler", boreal: "Kuzey ışıkları, huş", riviera: "Bağlar, limonlar, mahzen",
 };
 
+export const ROLE_LABEL: Record<"owner" | "manager" | "staff", string> = { owner: "Sahip", manager: "Yönetici", staff: "Personel" };
+/** what each role may do, as the team tab and the invitation page explain it */
+export const ROLE_HINT: Record<"owner" | "manager" | "staff", string> = {
+  owner: "Her şey: menü, fiyatlar, ayarlar, yayın, ekip ve davetler.",
+  manager: "Menü, fiyatlar, ayarlar, basılı menü ve fiyat geçmişi. Ekibi yönetemez.",
+  staff: "Yalnızca içkileri “bitti” ya da “var” olarak işaretler.",
+};
+
+/** a panel address to go to after signing in; anything else (another site, //host) falls back to /panel */
+export function safeNext(s: string | null | undefined) {
+  return s && /^\/panel(\/[A-Za-z0-9/_-]*)?$/.test(s) ? s : "/panel";
+}
+
 /** a URL-safe slug from a Turkish name: "Kına Gecesi" → "kina-gecesi" */
 export function slugify(s: string) {
   const map: Record<string, string> = { ç: "c", ğ: "g", ı: "i", İ: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
