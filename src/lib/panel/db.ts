@@ -32,8 +32,9 @@ export async function signIn(email: string, password: string) {
   const { error } = await db().auth.signInWithPassword({ email, password });
   if (error) throw new Error(error.message);
 }
-export async function signUp(email: string, password: string) {
-  const { data, error } = await db().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/panel` } });
+/** `next`: where the confirmation link should land (an invitation, say); a panel path. */
+export async function signUp(email: string, password: string, next = "/panel") {
+  const { data, error } = await db().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}${next}` } });
   if (error) throw new Error(error.message);
   return { needsConfirmation: !data.session };
 }
@@ -123,6 +124,80 @@ export async function priceHistory(venueId: string, limit = 200): Promise<PriceR
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return (rows as any[]).map((r) => ({ id: r.id, itemId: r.item_id, field: r.field, oldPrice: r.old_price, newPrice: r.new_price, at: r.changed_at }));
 }
+
+// ───────────── the team
+export interface Member {
+  userId: string;
+  email: string;
+  role: Role;
+  joinedAt: string;
+}
+export interface Invite {
+  id: string;
+  email: string;
+  role: Role;
+  token: string;
+  createdAt: string;
+  expiresAt: string;
+}
+export interface InviteInfo {
+  venueId: string;
+  venueName: string;
+  world: WorldId;
+  role: Role;
+  email: string;
+  status: "open" | "used" | "expired";
+}
+/** Database messages → what the panel says. */
+export const TEAM_ERR: Record<string, string> = {
+  "not allowed": "Bunu yalnızca barın sahibi yapabilir.",
+  "already a member": "Bu kişi zaten ekipte.",
+  "bad email": "Geçerli bir e-posta adresi yazın.",
+  "bad role": "Davetle yalnızca yönetici ya da personel eklenebilir.",
+  "last owner": "Barın en az bir sahibi olmalı. Önce başka birini sahip yapın.",
+  "invite not found": "Bu davet bulunamadı. Bağlantı iptal edilmiş ya da yenilenmiş olabilir.",
+  "invite used": "Bu davet zaten kullanıldı.",
+  "invite expired": "Bu davetin süresi dolmuş. Bar sahibinden yeni bir bağlantı isteyin.",
+  "wrong email": "Bu davet başka bir e-posta adresine gönderildi.",
+};
+export const teamError = (e: unknown) => {
+  const m = (e as Error).message;
+  return Object.entries(TEAM_ERR).find(([k]) => m.includes(k))?.[1] ?? m;
+};
+
+export async function team(venueId: string): Promise<Member[]> {
+  const rows = must(await db().rpc("venue_team", { p_venue: venueId })) as { user_id: string; email: string; role: Role; joined_at: string }[];
+  return rows.map((r) => ({ userId: r.user_id, email: r.email, role: r.role, joinedAt: r.joined_at }));
+}
+export async function openInvites(venueId: string): Promise<Invite[]> {
+  const rows = must(
+    await db().from("venue_invites").select("id, email, role, token, created_at, expires_at").eq("venue_id", venueId).is("accepted_at", null).order("created_at", { ascending: false }),
+  ) as { id: string; email: string; role: Role; token: string; created_at: string; expires_at: string }[];
+  return rows.map((r) => ({ id: r.id, email: r.email, role: r.role, token: r.token, createdAt: r.created_at, expiresAt: r.expires_at }));
+}
+/** Creates (or renews) an invitation and returns its token; the link is /panel/davet/<token>. */
+export async function inviteMember(venueId: string, email: string, role: "manager" | "staff") {
+  return must(await db().rpc("invite_member", { p_venue: venueId, p_email: email, p_role: role })) as string;
+}
+export async function revokeInvite(id: string) {
+  must(await db().from("venue_invites").delete().eq("id", id));
+}
+export async function setMemberRole(venueId: string, userId: string, role: Role) {
+  must(await db().from("venue_members").update({ role }).eq("venue_id", venueId).eq("user_id", userId));
+}
+/** Removes someone from the team (owners), or yourself (anyone). */
+export async function removeMember(venueId: string, userId: string) {
+  must(await db().from("venue_members").delete().eq("venue_id", venueId).eq("user_id", userId));
+}
+export async function inviteInfo(token: string): Promise<InviteInfo | null> {
+  const rows = must(await db().rpc("invite_info", { p_token: token })) as { venue_id: string; venue_name: string; world: WorldId; role: Role; email: string; status: InviteInfo["status"] }[];
+  const r = rows[0];
+  return r ? { venueId: r.venue_id, venueName: r.venue_name, world: r.world, role: r.role, email: r.email, status: r.status } : null;
+}
+export async function acceptInvite(token: string) {
+  return must(await db().rpc("accept_invite", { p_token: token })) as string;
+}
+export const inviteLink = (token: string) => `${location.origin}/panel/davet/${token}`;
 
 // ───────────── a new bar starts with its world's menu
 /**

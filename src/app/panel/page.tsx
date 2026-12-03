@@ -6,9 +6,8 @@ import { useEffect, useState } from "react";
 import { WORLDS } from "@/data/worlds";
 import { createVenue, myVenues, seedWorldMenu, slugAvailable, type PanelVenue, type Role } from "@/lib/panel/db";
 import type { WorldId } from "@/lib/types";
-import { slugify } from "@/lib/panel/labels";
+import { ROLE_LABEL, slugify } from "@/lib/panel/labels";
 
-const ROLE: Record<Role, string> = { owner: "Sahip", manager: "Yönetici", staff: "Personel" };
 
 export default function PanelHome() {
   const router = useRouter();
@@ -63,7 +62,7 @@ export default function PanelHome() {
                   <span className="lp-world-emblem" aria-hidden />
                   <span className="pn-venue-name">{v.name}</span>
                   <span className="pn-venue-meta">
-                    /v/{v.slug} · {ROLE[role]} · {v.published ? "Yayında" : "Taslak"}
+                    /v/{v.slug} · {ROLE_LABEL[role]} · {v.published ? "Yayında" : "Taslak"}
                   </span>
                 </Link>
               </li>

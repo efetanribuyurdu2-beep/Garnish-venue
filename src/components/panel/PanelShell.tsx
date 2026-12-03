@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { LogoMark } from "@/components/Logo";
 import { db, signOut } from "@/lib/panel/db";
+import { safeNext } from "@/lib/panel/labels";
 import { supabaseConfigured } from "@/lib/supabase/env";
 
 const configured = supabaseConfigured();
@@ -27,10 +28,13 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const onSignIn = path.startsWith("/panel/giris");
+  // an invitation link opens for everyone: it says what it is before asking anyone to sign in
+  const open = onSignIn || path.startsWith("/panel/davet/");
   useEffect(() => {
-    if (user === null && !onSignIn) router.replace("/panel/giris");
-    if (user && onSignIn) router.replace("/panel");
-  }, [user, onSignIn, router]);
+    if (user === null && !open) router.replace("/panel/giris");
+    // after signing in, go where the sign-in page was asked to send you (an invitation, say)
+    if (user && onSignIn) router.replace(safeNext(new URLSearchParams(location.search).get("next")));
+  }, [user, onSignIn, open, router]);
 
   return (
     <div className="pn">
@@ -62,7 +66,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
             <h1>Panel henüz bağlı değil</h1>
             <p>Supabase ayarları (NEXT_PUBLIC_SUPABASE_URL ve NEXT_PUBLIC_SUPABASE_ANON_KEY) eklenince panel açılır.</p>
           </div>
-        ) : user === undefined || (user === null && !onSignIn) || (user && onSignIn) ? (
+        ) : user === undefined || (user === null && !open) || (user && onSignIn) ? (
           <div className="pn-loading" aria-busy="true">
             <LogoMark size={44} />
           </div>

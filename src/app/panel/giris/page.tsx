@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signIn, signUp } from "@/lib/panel/db";
+import { safeNext } from "@/lib/panel/labels";
 
 const ERR: Record<string, string> = {
   "Invalid login credentials": "E-posta ya da şifre hatalı.",
@@ -15,6 +16,15 @@ export default function SignInPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "err" | "ok"; text: string } | null>(null);
+  // an invitation sends people here with its address, whether they need an account, and where to come back to
+  const [next, setNext] = useState("/panel");
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get("email")) setEmail(q.get("email")!);
+    if (q.get("kayit")) setMode("up");
+    setNext(safeNext(q.get("next")));
+  }, []);
+  const invited = next.startsWith("/panel/davet/");
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,7 +33,7 @@ export default function SignInPage() {
     try {
       if (mode === "in") await signIn(email.trim(), password);
       else {
-        const r = await signUp(email.trim(), password);
+        const r = await signUp(email.trim(), password, next);
         if (r.needsConfirmation) setMsg({ kind: "ok", text: "Hesabınız açıldı. E-postanıza gelen onay bağlantısına dokunun, sonra giriş yapın." });
       }
     } catch (err) {
@@ -38,7 +48,7 @@ export default function SignInPage() {
     <div className="pn-auth">
       <p className="pn-eyebrow">Garnish Venue</p>
       <h1>{mode === "in" ? "Barınıza hoş geldiniz." : "Barınız için hesap açın."}</h1>
-      <p className="pn-sub">Menünüzü, fiyatlarınızı ve masalarınızı buradan yönetirsiniz.</p>
+      <p className="pn-sub">{invited ? "Daveti kabul etmek için davet edilen adresle devam edin." : "Menünüzü, fiyatlarınızı ve masalarınızı buradan yönetirsiniz."}</p>
       <div className="pn-seg" role="tablist">
         <button role="tab" aria-selected={mode === "in"} className={mode === "in" ? "on" : ""} onClick={() => setMode("in")}>
           Giriş
