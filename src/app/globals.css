@@ -948,6 +948,9 @@
 }
 @media print { .gd { display: none; } }
 
+/* a draft opened through its preview link: guests cannot see it yet */
+.venue-draft { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 10px; margin: 0; padding: 9px 16px; border-bottom: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); color: var(--ink); font-family: var(--font-body); font-size: 0.8rem; line-height: 1.45; text-align: center; }
+.venue-draft strong { color: var(--accent); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
 .venue-demo { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 860px; margin: 0 auto; padding: 10px 16px 0; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .venue-demo a { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38%; }
 .venue-demo a:hover { color: var(--accent); }

@@ -13,14 +13,14 @@ import { qrSvg } from "@/lib/qr";
 import { HEAD } from "@/lib/worldMenu";
 import { siteOrigin } from "@/lib/siteUrl";
 import type { Lang } from "@/lib/types";
-import { getVenueMenu } from "@/repo";
+import { draftParam, getVenueMenu } from "@/repo";
 
 type Params = Promise<{ venue: string }>;
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const m = await getVenueMenu((await params).venue);
-  return m ? { title: `${m.venue.name} · Basılı menü` } : {};
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const m = await getVenueMenu((await params).venue, draftParam((await searchParams).taslak));
+  return m ? { title: `${m.venue.name} · Basılı menü`, robots: m.draft ? { index: false, follow: false } : undefined } : {};
 }
 
 const T = {
@@ -38,11 +38,13 @@ const T = {
 export default async function PrintedMenu({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { venue: slug } = await params;
   const sp = await searchParams;
-  const menu = await getVenueMenu(slug);
+  const menu = await getVenueMenu(slug, draftParam(sp.taslak));
   if (!menu) notFound();
   const v = menu.venue;
   const lang: Lang = sp.lang === "en" && v.languages.includes("en") ? "en" : "tr";
   const light = sp.kagit === "acik";
+  // inside the panel's preview the panel has its own buttons: no toolbar
+  const embedded = sp.gomulu === "1";
   const t = T[lang];
   const origin = await siteOrigin();
   const qr = await qrSvg(`${origin}/v/${v.slug}${lang === "en" ? "?lang=en" : ""}`);
@@ -72,14 +74,17 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
     const p = new URLSearchParams();
     if (l === "en") p.set("lang", "en");
     if (paperLight) p.set("kagit", "acik");
+    if (menu.draft) p.set("taslak", menu.draft.token);
+    if (embedded) p.set("gomulu", "1");
     const s = p.toString();
     return s ? `?${s}` : `/yazdir/${v.slug}`;
   };
 
   return (
-    <div className={`pr${light ? " pr-light" : ""}`} data-world={v.world} data-palette={v.palette ?? "noir"}>
+    <div className={`pr${light ? " pr-light" : ""}${embedded ? " pr-embedded" : ""}`} data-world={v.world} data-palette={v.palette ?? "noir"}>
       {/* the page background follows the world on paper too */}
       <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.world=${JSON.stringify(v.world)};document.documentElement.dataset.palette=${JSON.stringify(v.palette ?? "noir")};document.documentElement.classList.toggle("pr-light-root",${light});` }} />
+      {!embedded && (
       <PrintBar title={`${v.name} · basılı menü`} back="/panel">
         <Link className={`chip${!light ? " on" : ""}`} href={href(lang, false)} replace>
           Dünyanın renkleri
@@ -93,6 +98,12 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
           </Link>
         )}
       </PrintBar>
+      )}
+      {menu.draft && !embedded && (
+        <p className="pr-draft" role="note">
+          <strong>Taslak</strong> Menü henüz yayında değil. Basabilirsiniz; üzerindeki QR kod menü yayına alındığında açılır.
+        </p>
+      )}
 
       <article className={`pr-doc${count > 12 ? " two" : ""}`}>
         <span className="pr-frame" aria-hidden>

@@ -16,11 +16,18 @@ export function PrintTab({ ws }: { ws: Workspace }) {
     return (
       <section className="pn-card">
         <p className="pn-eyebrow">Basılı menü & QR</p>
-        <h2>Önce menünüzü yayına alın</h2>
-        <p className="pn-hint">Basılı menü ve QR kartları, misafirlerin göreceği yayındaki menüden hazırlanır. Ayarlar sekmesinden &quot;Yayında&quot;yı seçin.</p>
-        <Link className="btn ghost" href={`/panel/${v.id}?t=ayar`}>
-          Ayarlara git
-        </Link>
+        <h2>Menünüz henüz taslak</h2>
+        <p className="pn-hint">
+          Basılı fiyat listesinin ve masa kartlarının taslağı önizlemede. Şimdiden basabilirsiniz; üzerlerindeki QR kod, menü yayına alındığında açılır.
+        </p>
+        <div className="pn-row">
+          <Link className="btn" href={`/panel/${v.id}/onizleme`}>
+            Önizlemeye git
+          </Link>
+          <Link className="btn ghost" href={`/panel/${v.id}?t=ayar`}>
+            Yayına almak için Ayarlar
+          </Link>
+        </div>
       </section>
     );
 

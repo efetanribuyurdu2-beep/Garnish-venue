@@ -23,3 +23,18 @@ export async function supabaseMenu(slug: string): Promise<VenueMenu | null> {
   ]);
   return { venue: venueFrom(v), sections: (s ?? []).map(sectionFrom), items: (i ?? []).map(itemFrom) };
 }
+
+/**
+ * An unpublished venue through its draft preview link (0006_preview.sql): the
+ * same rows a published menu reads, for anyone holding the token, while it lasts.
+ */
+export async function draftMenu(slug: string, token: string): Promise<VenueMenu | null> {
+  const { data } = await client().rpc("preview_menu", { p_token: token });
+  if (!data || data.venue?.slug !== slug) return null;
+  return {
+    venue: venueFrom(data.venue),
+    sections: (data.sections ?? []).map(sectionFrom),
+    items: (data.items ?? []).map(itemFrom),
+    draft: { token, until: data.expires_at },
+  };
+}

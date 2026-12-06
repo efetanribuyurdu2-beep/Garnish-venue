@@ -6,17 +6,16 @@ import { VenueFrame } from "@/components/VenueFrame";
 import { pick, t } from "@/lib/i18n";
 import { isAtelierLine } from "@/lib/atelier";
 import { versionParam } from "@/lib/guestChoice";
-import { loadVenue, type Search } from "@/lib/venuePage";
-import { getVenueMenu } from "@/repo";
+import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 
 type Params = Promise<{ venue: string; item: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const { venue, item } = await params;
-  const m = await getVenueMenu(venue);
+  const { menu: m, robots } = await metaMenu(venue, searchParams);
   const it = m?.items.find((i) => i.slug === item);
   const lang = m?.venue.languages[0] ?? "tr";
-  return m && it ? { title: `${pick(it.name, lang)} · ${m.venue.name}`, description: pick(it.description, lang) } : {};
+  return m && it ? { title: `${pick(it.name, lang)} · ${m.venue.name}`, description: pick(it.description, lang), robots } : {};
 }
 
 export default async function ItemPage({ params, searchParams }: { params: Params; searchParams: Search }) {
@@ -29,7 +28,7 @@ export default async function ItemPage({ params, searchParams }: { params: Param
   if (isAtelierLine(it)) redirect(`/v/${v.slug}/atelier${query}`);
   const section = menu.sections.find((s) => s.id === it.sectionId);
   return (
-    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/${it.slug}`} keep={{ ...keep, ...(versionParam((await searchParams).v) ? { v: "zero" } : {}) }}>
+    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/${it.slug}`} keep={{ ...keep, ...(versionParam((await searchParams).v) ? { v: "zero" } : {}) }} draft={menu.draft}>
       <div className={`wmenu wmenu-${world}`}>
         <article className="wm-card gi-card">
           <span className="wm-corner tl" aria-hidden />

@@ -18,6 +18,7 @@ export function VenueFrame({
   children,
   demo,
   illustrative,
+  draft,
 }: {
   venue: Venue;
   world: WorldId;
@@ -29,12 +30,25 @@ export function VenueFrame({
   illustrative?: boolean;
   /** demo bars: the bars of the worlds before and after, to walk between them */
   demo?: { prev: { slug: string; name: string }; next: { slug: string; name: string } };
+  /** opened through a draft preview link: say that guests cannot see it yet */
+  draft?: { until: string };
 }) {
   const q = (l: Lang) => "?" + new URLSearchParams({ ...keep, lang: l }).toString();
+  const until = draft && new Date(draft.until).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
   return (
     <div className="venue" data-world={world} data-palette={venue.palette ?? "noir"} lang={lang}>
       <Fonts worlds={[world]} />
       <WorldBackdrop world={world} />
+      {draft && (
+        <p className="venue-draft" role="note">
+          <strong>{lang === "tr" ? "Taslak önizleme" : "Draft preview"}</strong>
+          <span>
+            {lang === "tr"
+              ? `Menü henüz yayında değil; bu bağlantıyı bilenler görebilir. ${until} tarihine kadar geçerli.`
+              : `Not published yet: only people with this link can see it. Valid until ${until}.`}
+          </span>
+        </p>
+      )}
       {demo && (
         <nav className="venue-demo" aria-label={lang === "tr" ? "Diğer dünyalar" : "Other worlds"}>
           <Link href={`/v/${demo.prev.slug}`} lang={brandLang(demo.prev.name)}>

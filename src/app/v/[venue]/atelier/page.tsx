@@ -6,16 +6,15 @@ import { VenueFrame } from "@/components/VenueFrame";
 import { ALLERGENS } from "@/lib/allergens";
 import { ATELIER_INTRO, atelierLineOf, shelfOf } from "@/lib/atelier";
 import { money, pick } from "@/lib/i18n";
-import { loadVenue, type Search } from "@/lib/venuePage";
+import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import type { L } from "@/lib/types";
-import { getVenueMenu } from "@/repo";
 
 type Params = Promise<{ venue: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const m = await getVenueMenu((await params).venue);
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const { menu: m, robots } = await metaMenu((await params).venue, searchParams);
   const lang = m?.venue.languages[0] ?? "tr";
-  return m ? { title: `${lang === "tr" ? "Kendi kokteylin" : "Your own cocktail"} · ${m.venue.name}` } : {};
+  return m ? { title: `${lang === "tr" ? "Kendi kokteylin" : "Your own cocktail"} · ${m.venue.name}`, robots } : {};
 }
 
 /**
@@ -34,7 +33,7 @@ export default async function AtelierPage({ params, searchParams }: { params: Pa
   const allergenNames: Record<string, L> = Object.fromEntries(ALLERGENS.filter((a) => present.has(a.id)).map((a) => [a.id, a.name]));
   const other = v.languages.find((l) => l !== lang);
   return (
-    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/atelier`} keep={keep}>
+    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/atelier`} keep={keep} draft={menu.draft}>
       <div className={`wmenu wmenu-${world}`}>
         <article className="wm-card at-card">
           <span className="wm-corner tl" aria-hidden />

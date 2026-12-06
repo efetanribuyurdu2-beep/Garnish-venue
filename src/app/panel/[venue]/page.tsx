@@ -72,10 +72,16 @@ export default function VenueWorkspace() {
               <span className={`pn-pill ${v.published ? "live" : ""}`}>{v.published ? "Yayında" : "Taslak"}</span>
             </p>
           </div>
-          {v.published && (
-            <a className="btn ghost pn-open" href={`/v/${v.slug}`} target="_blank" rel="noreferrer">
-              Menüyü aç ↗
-            </a>
+          {canEdit ? (
+            <Link className="btn ghost pn-open" href={`/panel/${id}/onizleme`}>
+              Önizle
+            </Link>
+          ) : (
+            v.published && (
+              <a className="btn ghost pn-open" href={`/v/${v.slug}`} target="_blank" rel="noreferrer">
+                Menüyü aç ↗
+              </a>
+            )
           )}
         </div>
         <nav className="pn-tabs" aria-label="Bölümler">
