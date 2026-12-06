@@ -12,6 +12,7 @@ import { describe, suggestedPrice, worldExtras, worldStarter } from "@/repo/demo
 import { isZeroCocktail } from "@/lib/zero";
 import { atelierLine } from "@/lib/atelier";
 import { shownOf, type PrintStatus, type Shown } from "@/lib/compliance";
+import { DEFAULT_SETTINGS, type CostSettings, type IngredientCost, type ItemCost } from "@/lib/cost";
 
 export type Role = "owner" | "manager" | "staff";
 export type PanelVenue = Venue & { published: boolean };
@@ -309,4 +310,47 @@ export async function printRuns(venueId: string, limit = 100): Promise<PrintRun[
   const rows = must(await db().from("print_runs").select("id, printed_at, printed_by, lang, paper").eq("venue_id", venueId).order("printed_at", { ascending: false }).limit(limit));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return (rows as any[]).map((r) => ({ id: r.id, at: r.printed_at, by: r.printed_by, lang: r.lang, paper: r.paper }));
+}
+
+// ───────────── cost and margin (0008_costs.sql): owners and managers only
+export interface Costs {
+  settings: CostSettings;
+  ingredients: Map<string, IngredientCost>;
+  items: Map<string, ItemCost>;
+}
+const num = (v: unknown) => (v === null || v === undefined ? undefined : Number(v));
+export async function loadCosts(venueId: string): Promise<Costs> {
+  const [f, g, i] = await Promise.all([
+    db().from("venue_finance").select("*").eq("venue_id", venueId).maybeSingle(),
+    db().from("ingredient_costs").select("*").eq("venue_id", venueId),
+    db().from("item_costs").select("*").eq("venue_id", venueId),
+  ]);
+  if (f.error || g.error || i.error) throw new Error((f.error ?? g.error ?? i.error)!.message);
+  const s = f.data;
+  return {
+    settings: s ? { vatAlcohol: Number(s.vat_alcohol), vatOther: Number(s.vat_other), target: Number(s.target), extra: Number(s.extra) } : { ...DEFAULT_SETTINGS },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ingredients: new Map((g.data as any[]).map((r) => [r.ingredient_id, { id: r.ingredient_id, unitMl: num(r.unit_ml), unitPrice: num(r.unit_price), usePrice: num(r.use_price), updatedAt: r.updated_at }])),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    items: new Map((i.data as any[]).map((r) => [r.item_id, { itemId: r.item_id, cost: num(r.cost), altCost: num(r.alt_cost), updatedAt: r.updated_at }])),
+  };
+}
+export async function saveCostSettings(venueId: string, s: CostSettings) {
+  must(await db().from("venue_finance").upsert({ venue_id: venueId, vat_alcohol: s.vatAlcohol, vat_other: s.vatOther, target: s.target, extra: s.extra }));
+}
+/** Upserts bottle prices; a row left with nothing in it is removed. */
+export async function saveIngredientCosts(venueId: string, rows: IngredientCost[]) {
+  const empty = rows.filter((r) => r.unitPrice === undefined && r.usePrice === undefined).map((r) => r.id);
+  const keep = rows.filter((r) => !empty.includes(r.id));
+  if (keep.length)
+    must(
+      await db()
+        .from("ingredient_costs")
+        .upsert(keep.map((r) => ({ venue_id: venueId, ingredient_id: r.id, unit_ml: r.unitPrice === undefined ? null : (r.unitMl ?? null), unit_price: r.unitPrice ?? null, use_price: r.usePrice ?? null }))),
+    );
+  if (empty.length) must(await db().from("ingredient_costs").delete().eq("venue_id", venueId).in("ingredient_id", empty));
+}
+export async function saveItemCost(venueId: string, itemId: string, cost: number | undefined, altCost: number | undefined) {
+  if (cost === undefined && altCost === undefined) must(await db().from("item_costs").delete().eq("item_id", itemId));
+  else must(await db().from("item_costs").upsert({ item_id: itemId, venue_id: venueId, cost: cost ?? null, alt_cost: altCost ?? null }));
 }

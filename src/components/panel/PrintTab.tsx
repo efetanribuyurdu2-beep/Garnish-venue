@@ -7,7 +7,7 @@ import type { Workspace } from "@/lib/panel/db";
 import { PrintStatusCard } from "./PrintStatus";
 
 /** The printed price list (a legal requirement next to a QR menu) and the table cards. */
-export function PrintTab({ ws, print }: { ws: Workspace; print: { status: PrintStatus | null; refresh: () => unknown } }) {
+export function PrintTab({ ws, print }: { ws: Workspace; print: { status: PrintStatus | null | false; refresh: () => unknown } }) {
   const v = ws.venue;
   const [tables, setTables] = useState("8");
   const [copied, setCopied] = useState(false);

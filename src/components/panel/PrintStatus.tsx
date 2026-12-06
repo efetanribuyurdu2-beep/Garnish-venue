@@ -15,9 +15,10 @@ export const PAPER_LABEL = { world: "dünyanın renkleri", light: "açık kâğ�
  * (the list is printed in another tab).
  */
 export function usePrintStatus(ws: Workspace) {
-  const [status, setStatus] = useState<PrintStatus | null>(null);
+  // null while asking; false when the database cannot tell (an older one without 0007): the cards stay away
+  const [status, setStatus] = useState<PrintStatus | null | false>(null);
   const id = ws.venue.id;
-  const refresh = useCallback(() => printStatus(id).then(setStatus, () => setStatus(null)), [id]);
+  const refresh = useCallback(() => printStatus(id).then(setStatus, () => setStatus(false)), [id]);
   useEffect(() => {
     refresh();
   }, [refresh, ws]);
@@ -37,7 +38,7 @@ type State = "never" | "stale" | "current";
 const stateOf = (s: PrintStatus): State => (!s.last ? "never" : isStale(s) ? "stale" : "current");
 
 /** On every tab of a published bar while the list at the door is missing or out of date. */
-export function PrintBanner({ ws, status, canEdit }: { ws: Workspace; status: PrintStatus | null; canEdit: boolean }) {
+export function PrintBanner({ ws, status, canEdit }: { ws: Workspace; status: PrintStatus | null | false; canEdit: boolean }) {
   if (!status || !ws.venue.published) return null;
   const state = stateOf(status);
   if (state === "current") return null;
@@ -84,9 +85,10 @@ function changeLine(c: PrintChange) {
 }
 
 /** The list at the door: printed when, by whom, and what changed since, with the way to print it again. */
-export function PrintStatusCard({ ws, status, refresh }: { ws: Workspace; status: PrintStatus | null; refresh: () => unknown }) {
+export function PrintStatusCard({ ws, status, refresh }: { ws: Workspace; status: PrintStatus | null | false; refresh: () => unknown }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  if (status === false) return null;
   if (!status) return <section className="pn-card pn-printstate" aria-busy="true" />;
   const state = stateOf(status);
   const last = status.last;
