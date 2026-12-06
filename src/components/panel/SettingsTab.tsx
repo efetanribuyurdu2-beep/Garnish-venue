@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { PALETTES, WORLDS } from "@/data/worlds";
 import { saveVenue, type PanelVenue, type Workspace } from "@/lib/panel/db";
@@ -122,9 +123,15 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
         <input type="checkbox" checked={f.published} onChange={(e) => set("published", e.target.checked)} />
         <span>
           <strong>{f.published ? "Yayında" : "Taslak"}</strong>
-          <small>{f.published ? "Misafirler QR kodla menünüzü açabilir." : "Menünüz yalnızca bu panelden görünür."}</small>
+          <small>{f.published ? "Misafirler QR kodla menünüzü açabilir." : "Misafirler göremez. Önizleme bağlantısını bilenler görebilir."}</small>
         </span>
       </label>
+
+      {!v.published && (
+        <p className="pn-hint">
+          Yayına almadan önce <Link href={`/panel/${v.id}/onizleme`}>önizlemede</Link> misafirin göreceği menüye ve basılı listeye bakın.
+        </p>
+      )}
 
       <div className="pn-actions pn-actions-tabbed">
         <button className="btn" disabled={busy}>

@@ -7,14 +7,14 @@ import { brandLang, pick } from "@/lib/i18n";
 import { qrSvg } from "@/lib/qr";
 import { HEAD } from "@/lib/worldMenu";
 import { siteOrigin } from "@/lib/siteUrl";
-import { getVenueMenu } from "@/repo";
+import { draftParam, getVenueMenu } from "@/repo";
 
 type Params = Promise<{ venue: string }>;
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const m = await getVenueMenu((await params).venue);
-  return m ? { title: `${m.venue.name} · Masa QR kartları` } : {};
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const m = await getVenueMenu((await params).venue, draftParam((await searchParams).taslak));
+  return m ? { title: `${m.venue.name} · Masa QR kartları`, robots: m.draft ? { index: false, follow: false } : undefined } : {};
 }
 
 /**
@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function TableCards({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { venue: slug } = await params;
   const sp = await searchParams;
-  const menu = await getVenueMenu(slug);
+  // a draft too, through its preview link: the cards can be printed before opening night
+  const menu = await getVenueMenu(slug, draftParam(sp.taslak));
   if (!menu) notFound();
   const v = menu.venue;
   const n = Math.min(60, Math.max(1, Number(sp.masa) || 8));

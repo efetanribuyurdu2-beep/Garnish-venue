@@ -101,4 +101,6 @@ export interface VenueMenu {
   venue: Venue;
   sections: MenuSection[];
   items: MenuItem[];
+  /** opened through a draft preview link: the venue is not published yet */
+  draft?: { token: string; until: string };
 }

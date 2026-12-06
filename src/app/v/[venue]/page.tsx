@@ -9,16 +9,15 @@ import { demoNeighbours } from "@/repo/demo";
 import { VenueFrame } from "@/components/VenueFrame";
 import { worldById } from "@/data/worlds";
 import { brandLang, pick, t } from "@/lib/i18n";
-import { loadVenue, type Search } from "@/lib/venuePage";
+import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import { menuView } from "@/lib/view";
 import { HEAD, JA_SECTIONS } from "@/lib/worldMenu";
-import { getVenueMenu } from "@/repo";
 
 type Params = Promise<{ venue: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const m = await getVenueMenu((await params).venue);
-  return m ? { title: `${m.venue.name} · ${t("menu", m.venue.languages[0])}`, description: pick(m.venue.tagline, m.venue.languages[0]) } : {};
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const { menu: m, robots } = await metaMenu((await params).venue, searchParams);
+  return m ? { title: `${m.venue.name} · ${t("menu", m.venue.languages[0])}`, description: pick(m.venue.tagline, m.venue.languages[0]), robots } : {};
 }
 
 export default async function VenuePage({ params, searchParams }: { params: Params; searchParams: Search }) {
@@ -53,7 +52,7 @@ export default async function VenuePage({ params, searchParams }: { params: Para
   // the key covers both versions of each drink: with "alcohol-free only" the menu shows the 0% recipe's allergens
   const legend = [...new Map(sections.flatMap((s) => s.items.flatMap((i) => [...i.allergens, ...(i.zeroVersion?.allergens ?? [])].map((a) => [a.id, a] as const)))).values()];
   return (
-    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}`} keep={keep} demo={demoNeighbours(slug)} illustrative={menu.items.some((i) => i.photo?.illustrative)}>
+    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}`} keep={keep} demo={demoNeighbours(slug)} illustrative={menu.items.some((i) => i.photo?.illustrative)} draft={menu.draft}>
       <div className={`wmenu wmenu-${world}`}>
         <article className="wm-card gm-card">
           <span className="wm-corner tl" aria-hidden />

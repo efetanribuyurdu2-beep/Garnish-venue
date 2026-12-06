@@ -282,3 +282,25 @@ a.pn-item-main:hover { background: color-mix(in srgb, var(--accent) 7%, transpar
 .pn-invite .pn-msg { text-align: left; }
 .pn-invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pn-invite-actions .btn { justify-content: center; }
+
+/* ───────────── preview: the guest's phone and the printed list side by side */
+.pn-preview-page { max-width: 1240px; }
+.pn-preview-share { margin: 0 0 24px; }
+.pn-preview-switch { display: none; margin: 0 0 18px; }
+.pn-preview-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 32px; align-items: start; }
+.pn-preview-pane { min-width: 0; }
+.pn-preview-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin: 0 0 16px; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.pn-preview-label a { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: none; }
+.pn-preview-links { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; }
+.pn-phone { margin: 0 auto; transform: none; }
+/* the page starts under the status bar, as on a real phone, not behind the island */
+.pn-phone .lp-phone-screen { padding-top: 38px; }
+.pn-paper { position: relative; height: calc(318px * 2.1); overflow: hidden; border: 1px solid var(--line); background: #1a1916; }
+.pn-paper iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+@media (max-width: 900px) {
+  .pn-preview-switch { display: inline-flex; }
+  .pn-preview-grid { grid-template-columns: minmax(0, 1fr); }
+  .pn-preview-grid[data-view="phone"] .pn-preview-paper,
+  .pn-preview-grid[data-view="paper"] .pn-preview-phone { display: none; }
+  .pn-paper { height: 72vh; }
+}

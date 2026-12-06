@@ -226,6 +226,7 @@ export async function seedWorldMenu(venueId: string, world: WorldId, startPositi
         price: price * 100,
         zeroPrice: sec.key === "sig" && !isZeroCocktail(c) && i < 3 ? Math.round((price * 0.62) / 10) * 1000 : undefined,
         recipe: { parts: c.parts, method: c.method, glass: c.glass, ice: c.ice, garnish: c.garnish },
+        kind: "cocktail",
         available: true,
         featured: sec.key === "sig" && i === 0,
         extraAllergens: [],
@@ -233,9 +234,9 @@ export async function seedWorldMenu(venueId: string, world: WorldId, startPositi
         position: i,
       });
     });
-    // the guest Atelier's line, last among the signatures (the bar can price it, or switch it off like any line)
+    // the guest Atelier's line, last among the signatures; rows may differ in columns, so missing ones take the table's default (defaultToNull: false) (the bar can price it, or switch it off like any line)
     if (sec.key === "sig" && !taken.has(atelierLine(world).slug)) rows.push(itemTo({ ...atelierLine(world), venueId, sectionId: section.id, available: true, extraAllergens: [], position: rows.length }));
-    must(await db().from("menu_items").insert(rows));
+    must(await db().from("menu_items").insert(rows, { defaultToNull: false }));
     count += rows.length;
   }
   for (const [ei, sec] of worldExtras(world).entries()) {
@@ -244,8 +245,28 @@ export async function seedWorldMenu(venueId: string, world: WorldId, startPositi
     const section = await addSection(venueId, sec.title, startPosition + starter.length + ei);
     if (sec.note) await saveSection(section.id, { note: sec.note });
     const rows = fresh.map((x, i) => itemTo({ ...x, venueId, sectionId: section.id, available: true, position: i }));
-    must(await db().from("menu_items").insert(rows));
+    must(await db().from("menu_items").insert(rows, { defaultToNull: false }));
     count += rows.length;
   }
   return count;
 }
+
+// ───────────── draft preview (0006_preview.sql)
+export interface PreviewLink {
+  token: string;
+  expiresAt: string;
+}
+/** The bar's private preview link (owners and managers): made when missing, kept while it has more than a day; `renew` ends the old one. */
+export async function previewLink(venueId: string, renew = false): Promise<PreviewLink> {
+  const rows = must(await db().rpc("preview_link", { p_venue: venueId, p_renew: renew })) as { token: string; expires_at: string }[];
+  return { token: rows[0].token, expiresAt: rows[0].expires_at };
+}
+/** Where a bar's menu, printed list and table cards open: the live addresses, or the draft's through its token. */
+export const menuUrls = (slug: string, token?: string) => {
+  const q = token ? `?taslak=${token}` : "";
+  return {
+    menu: `/v/${slug}${q}`,
+    print: `/yazdir/${slug}${q}`,
+    cards: `/yazdir/${slug}/qr${q}`,
+  };
+};

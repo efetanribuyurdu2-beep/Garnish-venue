@@ -5,13 +5,20 @@
  */
 import type { Venue, VenueMenu } from "@/domain/types";
 import { DEMO_MENUS, demoBySlug } from "./demo";
-import { supabaseConfigured, supabaseMenu } from "./supabase";
+import { draftMenu, supabaseConfigured, supabaseMenu } from "./supabase";
 
-export async function getVenueMenu(slug: string): Promise<VenueMenu | null> {
+/** a draft preview token from `?taslak=` (64 hex characters), or nothing */
+export const draftParam = (v: string | string[] | undefined) => (typeof v === "string" && /^[0-9a-f]{64}$/.test(v) ? v : undefined);
+
+/**
+ * The menu guests see. With a draft preview token, an unpublished venue opens
+ * too (`menu.draft` says so); once it is published the token changes nothing.
+ */
+export async function getVenueMenu(slug: string, draft?: string): Promise<VenueMenu | null> {
   const demo = demoBySlug(slug);
   if (demo) return demo;
-  if (supabaseConfigured()) return supabaseMenu(slug);
-  return null;
+  if (!supabaseConfigured()) return null;
+  return (await supabaseMenu(slug)) ?? (draft ? draftMenu(slug, draft) : null);
 }
 
 export async function demoVenues(): Promise<Venue[]> {
