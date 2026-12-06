@@ -43,6 +43,48 @@ export async function signUp(email: string, password: string, next = "/panel") {
 export async function signOut() {
   await db().auth.signOut();
 }
+/** a password reset link to this address (if it has an account; Supabase does not say) */
+export async function requestPasswordReset(email: string) {
+  const { error } = await db().auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/panel/sifre` });
+  if (error) throw new Error(error.message);
+}
+export type LinkType = "email" | "recovery" | "email_change" | "signup" | "magiclink" | "invite";
+/** an email's link (our templates: a token hash), on any device; signs the member in */
+export async function verifyLink(tokenHash: string, type: LinkType) {
+  const { error } = await db().auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) throw new Error(error.message);
+}
+/** whether the server can send email (Resend configured); until then invitations go by link */
+export async function emailConfigured() {
+  return fetch("/api/davet-epostasi")
+    .then((r) => r.json())
+    .then((j) => Boolean(j.configured))
+    .catch(() => false);
+}
+const SEND_ERR: Record<string, string> = {
+  not_configured: "E-posta gönderimi henüz açık değil.",
+  not_owner: "Davetleri yalnızca barın sahibi gönderebilir.",
+  closed: "Bu davet kullanılmış ya da süresi dolmuş.",
+  send_failed: "E-posta gönderilemedi. Bağlantıyı kopyalayıp gönderin.",
+  signed_out: "Oturumunuz kapanmış. Yeniden giriş yapın.",
+};
+/** the invitation by email, to the invited address (owners only; the server checks) */
+export async function sendInviteEmail(token: string) {
+  const { data } = await db().auth.getSession();
+  const r = await fetch("/api/davet-epostasi", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
+    body: JSON.stringify({ token }),
+  }).catch(() => null);
+  if (!r?.ok) {
+    const code = r ? ((await r.json().catch(() => ({}))) as { error?: string }).error : undefined;
+    throw new Error(SEND_ERR[code ?? "send_failed"] ?? SEND_ERR.send_failed);
+  }
+}
+export async function setPassword(password: string) {
+  const { error } = await db().auth.updateUser({ password });
+  if (error) throw new Error(error.message);
+}
 
 // ───────────── venues
 export async function myVenues(): Promise<{ venue: PanelVenue; role: Role }[]> {

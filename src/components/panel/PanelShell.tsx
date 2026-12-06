@@ -28,8 +28,9 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const onSignIn = path.startsWith("/panel/giris");
-  // an invitation link opens for everyone: it says what it is before asking anyone to sign in
-  const open = onSignIn || path.startsWith("/panel/davet/");
+  // an invitation link opens for everyone: it says what it is before asking anyone to sign in;
+  // an email's link and the new-password page say themselves when the link did not work
+  const open = onSignIn || path.startsWith("/panel/davet/") || path.startsWith("/panel/dogrula") || path.startsWith("/panel/sifre");
   useEffect(() => {
     if (user === null && !open) router.replace("/panel/giris");
     // after signing in, go where the sign-in page was asked to send you (an invitation, say)
@@ -48,6 +49,9 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
         {user && (
           <div className="pn-who">
             <span className="pn-email">{user.email}</span>
+            <Link className="pn-link" href="/panel/sifre">
+              Şifre
+            </Link>
             <button
               className="pn-link"
               onClick={async () => {

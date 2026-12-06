@@ -107,7 +107,8 @@ const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   await owner.evaluate(() => window.dispatchEvent(new Event('focus')));
   await owner.locator('.pn-printstate[data-state="current"]').waitFor();
   ok((await owner.locator('.pn-printstate-last').textContent()).includes(EMAIL), 'Denetim shows the list as current, printed by the owner');
-  ok((await owner.locator('.pn-log').textContent()).includes('Basım'), 'the record lists the print');
+  // the record reloads after the status card does
+  ok(await owner.locator('.pn-log', { hasText: 'Basım' }).waitFor({ timeout: 8000 }).then(() => true, () => false), 'the record lists the print');
 
   // ── a price changes: the list at the door is out of date
   const drink = rows.find((r) => r.kind === 'cocktail');
@@ -140,6 +141,7 @@ const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   await owner.getByRole('button', { name: 'Kaydet' }).click();
   await owner.waitForURL(`${BASE}/panel/${venueId}`);
   ok(Boolean((await api.from('menu_items').select('checked_at').eq('id', a.id).single()).data.checked_at), 'ticking the box confirms it again on save');
+  ok((await api.from('menu_items').select('slug').eq('id', a.id).single()).data.slug === a.slug, `saving keeps the drink’s address (${a.slug})`);
   const bLine = confirmed[1];
   await owner.goto(`${BASE}/panel/${venueId}/icki/${bLine.id}`);
   await owner.locator('.pn-verify-line[data-state="ok"]').waitFor();

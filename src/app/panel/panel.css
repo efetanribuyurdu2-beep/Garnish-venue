@@ -505,3 +505,8 @@ a.pn-item-main:hover { background: color-mix(in srgb, var(--accent) 7%, transpar
 .pn-costpeek-line b { font-weight: 500; color: var(--h); }
 .pn-costpeek-sug { color: var(--pn-warn); }
 .pn-costpeek-missing { margin: 8px 0 0; font-size: 0.78rem; color: var(--pn-warn); }
+
+/* sign-in: forgotten password, and the pages an email's link opens */
+.pn-forgot { display: block; margin: 18px auto 0; font-size: 0.86rem; }
+.pn-auth .pn-msg { text-align: left; }
+.pn-auth-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; margin-top: 22px; }
