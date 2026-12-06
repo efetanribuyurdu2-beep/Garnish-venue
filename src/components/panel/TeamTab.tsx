@@ -4,11 +4,13 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { usePanelUser } from "@/components/panel/PanelShell";
 import {
+  emailConfigured,
   inviteLink,
   inviteMember,
   openInvites,
   removeMember,
   revokeInvite,
+  sendInviteEmail,
   setMemberRole,
   team,
   teamError,
@@ -41,7 +43,12 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
   const [invites, setInvites] = useState<Invite[]>([]);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<"manager" | "staff">("staff");
-  const [fresh, setFresh] = useState<{ email: string; role: Role; link: string } | null>(null);
+  // `sent`: only when the server can send email (Resend); otherwise the link is shared by hand
+  const [fresh, setFresh] = useState<{ email: string; role: Role; link: string; token: string; sent?: "sending" | "sent" | "failed"; why?: string } | null>(null);
+  const [mailer, setMailer] = useState(false);
+  useEffect(() => {
+    if (isOwner) emailConfigured().then(setMailer);
+  }, [isOwner]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [copied, setCopied] = useState("");
@@ -75,13 +82,29 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
     setTimeout(() => setCopied(""), 1800);
   };
 
+  /** the invitation by email; the link stays on screen whatever happens */
+  const mail = async (f: { email: string; role: Role; link: string; token: string }) => {
+    setFresh({ ...f, sent: "sending" });
+    try {
+      await sendInviteEmail(f.token);
+      setFresh({ ...f, sent: "sent" });
+    } catch (e) {
+      setFresh({ ...f, sent: "failed", why: (e as Error).message });
+    }
+  };
+  const share = (f: { email: string; role: Role; token: string }) => {
+    const next = { ...f, link: inviteLink(f.token) };
+    if (mailer) return mail(next);
+    setFresh(next);
+  };
+
   const invite = (e: React.FormEvent) => {
     e.preventDefault();
     const addr = email.trim().toLowerCase();
     act(async () => {
       const token = await inviteMember(v.id, addr, role);
-      setFresh({ email: addr, role, link: inviteLink(token) });
       setEmail("");
+      await share({ email: addr, role, token });
     });
   };
 
@@ -178,7 +201,11 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
         <section className="pn-card">
           <p className="pn-eyebrow">Davet</p>
           <h2>Ekibe birini ekleyin</h2>
-          <p className="pn-hint">Kişiye özel bir bağlantı oluşur. WhatsApp ya da e-postayla gönderin; o kişi bu adresle hesap açıp ya da giriş yapıp daveti kabul eder. Bağlantı 14 gün geçerlidir.</p>
+          <p className="pn-hint">
+            {mailer
+              ? "Davet, barınızın dünyasında bir e-postayla o adrese gider; bağlantıyı ayrıca WhatsApp’tan da gönderebilirsiniz. O kişi bu adresle hesap açıp ya da giriş yapıp daveti kabul eder. Davet 14 gün geçerlidir."
+              : "Kişiye özel bir bağlantı oluşur. WhatsApp ya da e-postayla gönderin; o kişi bu adresle hesap açıp ya da giriş yapıp daveti kabul eder. Bağlantı 14 gün geçerlidir."}
+          </p>
           <form className="pn-form" onSubmit={invite}>
             <label className="pn-field">
               <span>E-posta</span>
@@ -200,7 +227,7 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
             </fieldset>
             <div>
               <button className="btn" disabled={busy}>
-                {busy ? "Bekleyin…" : "Davet bağlantısı oluştur"}
+                {busy ? "Bekleyin…" : mailer ? "Davet gönder" : "Davet bağlantısı oluştur"}
               </button>
             </div>
           </form>
@@ -208,8 +235,10 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
           {fresh && (
             <div className="pn-share" role="status">
               <p className="pn-share-title">
-                Bağlantı hazır: <strong>{fresh.email}</strong> · {ROLE_LABEL[fresh.role]}
+                {fresh.sent === "sent" ? "Davet e-postası gönderildi: " : fresh.sent === "sending" ? "Davet e-postası gidiyor: " : "Bağlantı hazır: "}
+                <strong>{fresh.email}</strong> · {ROLE_LABEL[fresh.role]}
               </p>
+              {fresh.sent === "failed" && <p className="pn-msg err">{fresh.why}</p>}
               <code className="pn-url">{fresh.link}</code>
               <div className="pn-row">
                 <button className="btn small" onClick={() => copy(fresh.link)}>
@@ -218,12 +247,18 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
                 <a className="btn small ghost" href={`https://wa.me/?text=${encodeURIComponent(invitation(v.name, fresh.role, fresh.email, fresh.link))}`} target="_blank" rel="noreferrer">
                   WhatsApp’ta gönder
                 </a>
-                <a
-                  className="btn small ghost"
-                  href={`mailto:${fresh.email}?subject=${encodeURIComponent(`${v.name} · ekip daveti`)}&body=${encodeURIComponent(invitation(v.name, fresh.role, fresh.email, fresh.link))}`}
-                >
-                  E-postayla gönder
-                </a>
+                {mailer ? (
+                  <button className="btn small ghost" disabled={fresh.sent === "sending"} onClick={() => mail(fresh)}>
+                    {fresh.sent === "sent" ? "E-postayı yeniden gönder" : "E-postayla gönder"}
+                  </button>
+                ) : (
+                  <a
+                    className="btn small ghost"
+                    href={`mailto:${fresh.email}?subject=${encodeURIComponent(`${v.name} · ekip daveti`)}&body=${encodeURIComponent(invitation(v.name, fresh.role, fresh.email, fresh.link))}`}
+                  >
+                    E-postayla gönder
+                  </a>
+                )}
               </div>
               <small className="pn-hint">Daveti yalnızca {fresh.email} adresiyle giriş yapan biri kabul edebilir.</small>
             </div>
@@ -251,14 +286,21 @@ export function TeamTab({ ws, reload }: { ws: Workspace; reload: () => Promise<u
                   </span>
                   <span className="pn-member-tools">
                     {left > 0 ? (
-                      <button className="pn-link" onClick={() => copy(inviteLink(i.token))}>
-                        {copied === inviteLink(i.token) ? "Kopyalandı" : "Bağlantıyı kopyala"}
-                      </button>
+                      <>
+                        <button className="pn-link" onClick={() => copy(inviteLink(i.token))}>
+                          {copied === inviteLink(i.token) ? "Kopyalandı" : "Bağlantıyı kopyala"}
+                        </button>
+                        {mailer && (
+                          <button className="pn-link" disabled={busy} onClick={() => mail({ email: i.email, role: i.role, token: i.token, link: inviteLink(i.token) })}>
+                            E-postayla gönder
+                          </button>
+                        )}
+                      </>
                     ) : (
                       <button
                         className="pn-link"
                         disabled={busy}
-                        onClick={() => act(async () => setFresh({ email: i.email, role: i.role, link: inviteLink(await inviteMember(v.id, i.email, i.role as "manager" | "staff")) }), "Yeni bağlantı oluşturuldu.")}
+                        onClick={() => act(async () => share({ email: i.email, role: i.role, token: await inviteMember(v.id, i.email, i.role as "manager" | "staff") }), "Yeni bağlantı oluşturuldu.")}
                       >
                         Yenile
                       </button>

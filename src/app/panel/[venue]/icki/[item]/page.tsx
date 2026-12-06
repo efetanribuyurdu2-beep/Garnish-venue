@@ -186,7 +186,9 @@ export default function ItemEditor() {
     );
   const setRecipe = (r: Partial<Recipe>) => set("recipe", { ...d.recipe, ...r });
   const setPart = (i: number, p: Partial<Part>) => setRecipe({ parts: d.recipe.parts.map((x, j) => (j === i ? { ...x, ...p } : x)) });
-  const slug = (() => {
+  // A saved drink keeps its address: renaming it must not break links guests already have.
+  const kept = ws.items.find((i) => i.id === itemId)?.slug;
+  const slug = kept || (() => {
     const base = slugify(d.name.tr || d.name.en) || "icki";
     const taken = new Set(ws.items.filter((i) => i.id !== itemId).map((i) => i.slug));
     let s = base;

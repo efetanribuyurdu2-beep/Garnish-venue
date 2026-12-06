@@ -18,7 +18,7 @@ export default function Worlds() {
       <Fonts />
       <SiteNav worlds={NAV_WORLDS()} />
       <header className="dw-head">
-        <p className="lp-eyebrow">Garnish · dokuz dünya</p>
+        <p className="lp-eyebrow"><span lang="en">Garnish</span> · dokuz dünya</p>
         <h1>Dokuz dünya, dokuz bar.</h1>
         <p>
           Her dünyanın kendi barı, kendi imza kokteylleri ve kendi menü dili var: Art Deco bir salon, bir meyhane, bir yörünge salonu, bir speakeasy, bir izakaya, bir simyacı
