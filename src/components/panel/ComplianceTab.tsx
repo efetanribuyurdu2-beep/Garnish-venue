@@ -16,7 +16,7 @@ import { PAPER_LABEL, PrintStatusCard, when } from "./PrintStatus";
  * changed since it was printed; every line's ingredients and allergens, confirmed by the bar
  * (who, when, what they saw); the record of prints and confirmations; the price history.
  */
-export function ComplianceTab({ ws, reload, print }: { ws: Workspace; reload: () => Promise<unknown>; print: { status: PrintStatus | null; refresh: () => unknown } }) {
+export function ComplianceTab({ ws, reload, print }: { ws: Workspace; reload: () => Promise<unknown>; print: { status: PrintStatus | null | false; refresh: () => unknown } }) {
   const [log, setLog] = useState<CheckRow[] | null>(null);
   const [runs, setRuns] = useState<PrintRun[]>([]);
   const [who, setWho] = useState<Map<string, string>>(new Map());

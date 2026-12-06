@@ -1,7 +1,9 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { MenuItem } from "@/domain/types";
+import { CostUnavailable, MarginView, ShelfView, useCosts } from "./CostTab";
 import { reprice, saveItem, type Workspace } from "@/lib/panel/db";
 import { kurusToTl, tl, tlToKurus } from "@/lib/panel/labels";
 
@@ -14,8 +16,41 @@ const STEPS = [
 
 const round = (k: number, pct: number, step: number) => Math.max(0, Math.round((k * (1 + pct / 100)) / step) * step);
 
-/** Bulk price change with a preview, and every price editable in one list. */
+const VIEWS = [
+  ["fiyat", "Fiyatlar"],
+  ["marj", "Maliyet ve marj"],
+  ["sise", "Şişe fiyatları"],
+] as const;
+type View = (typeof VIEWS)[number][0];
+
+/** Prices, and (owners and managers only, like the tab) what each line costs and earns. `?v=marj|sise` */
 export function PricesTab({ ws, reload }: { ws: Workspace; reload: () => Promise<unknown> }) {
+  const search = useSearchParams();
+  const router = useRouter();
+  const path = usePathname();
+  const view = (VIEWS.find(([k]) => k === search.get("v"))?.[0] ?? "fiyat") as View;
+  const { costs, refresh } = useCosts(ws.venue.id);
+  const go = (v: View) => router.replace(`${path}?t=fiyat${v === "fiyat" ? "" : `&v=${v}`}`, { scroll: false });
+  return (
+    <>
+      <div className="pn-subnav pn-seg" role="group" aria-label="Fiyatlar">
+        {VIEWS.map(([k, label]) => (
+          <button key={k} className={view === k ? "on" : ""} aria-pressed={view === k} onClick={() => go(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {view === "fiyat" && <PriceList ws={ws} reload={reload} />}
+      {view !== "fiyat" && costs === null && <div className="pn-loading" aria-busy="true" />}
+      {view !== "fiyat" && costs === false && <CostUnavailable />}
+      {view === "marj" && costs && <MarginView ws={ws} costs={costs} refresh={refresh} reload={reload} toShelf={() => go("sise")} />}
+      {view === "sise" && costs && <ShelfView ws={ws} costs={costs} refresh={refresh} toMargins={() => go("marj")} />}
+    </>
+  );
+}
+
+/** Bulk price change with a preview, and every price editable in one list. */
+function PriceList({ ws, reload }: { ws: Workspace; reload: () => Promise<unknown> }) {
   const [pct, setPct] = useState("10");
   const [step, setStep] = useState(1000);
   const [scope, setScope] = useState<string>("all");

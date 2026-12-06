@@ -12,6 +12,7 @@ import { WORLDS } from "@/data/worlds";
 import type { ItemDetails, ItemKind, MenuItem, Photo, Recipe } from "@/domain/types";
 import { ALLERGENS } from "@/lib/allergens";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
+import { CostPeek, useCosts } from "@/components/panel/CostTab";
 import { KIND_LABEL, STYLES } from "@/lib/itemLook";
 import { nameLang, percent } from "@/lib/i18n";
 import { changesContent } from "@/lib/compliance";
@@ -127,6 +128,7 @@ export default function ItemEditor() {
   const [d, setD] = useState<Draft | null>(null);
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
+  const { costs } = useCosts(venueId);
 
   useEffect(() => {
     loadWorkspace(venueId).then((w) => {
@@ -731,6 +733,17 @@ export default function ItemEditor() {
               {!facts && <p className="pn-hint">Reçeteyi girdikçe alkol, kalori ve alerjenler burada belirir.</p>}
             </div>
           </div>
+          {cocktail && costs && ws.role !== "staff" && d.recipe.parts.length > 0 && (
+            <CostPeek
+              parts={d.recipe.parts}
+              zeroParts={d.hasZero && facts && !facts.zero ? zeroRecipe(d.recipe).parts : null}
+              price={priceK > 0 ? priceK : 0}
+              zeroPrice={d.hasZero && zeroK && zeroK > 0 ? zeroK : null}
+              alcoholFree={Boolean(facts?.zero)}
+              costs={costs}
+              shelfHref={`/panel/${venueId}?t=fiyat&v=sise`}
+            />
+          )}
         </aside>
       </div>
     </div>
