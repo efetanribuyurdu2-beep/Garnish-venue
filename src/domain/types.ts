@@ -86,6 +86,8 @@ export interface MenuItem {
   libraryId?: string; // Garnish catalogue cocktail it was started from
   photo?: Photo; // shown instead of the drawn glass when present
   position: number;
+  /** when the bar last confirmed this line's ingredients and allergens; cleared by the database when they change (0007) */
+  checkedAt?: string;
 }
 
 export interface PriceChange {

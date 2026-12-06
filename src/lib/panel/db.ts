@@ -11,6 +11,7 @@ import type { L, WorldId } from "@/lib/types";
 import { describe, suggestedPrice, worldExtras, worldStarter } from "@/repo/demo";
 import { isZeroCocktail } from "@/lib/zero";
 import { atelierLine } from "@/lib/atelier";
+import { shownOf, type PrintStatus, type Shown } from "@/lib/compliance";
 
 export type Role = "owner" | "manager" | "staff";
 export type PanelVenue = Venue & { published: boolean };
@@ -270,3 +271,42 @@ export const menuUrls = (slug: string, token?: string) => {
     cards: `/yazdir/${slug}/qr${q}`,
   };
 };
+
+// ───────────── compliance (0007_compliance.sql)
+/** Confirms lines' ingredients and allergens (owners and managers), recording what the panel showed. Returns how many. */
+export async function verifyItems(venueId: string, items: MenuItem[]) {
+  const checks = items.map((it) => ({ item: it.id, shown: shownOf(it) }));
+  return must(await db().rpc("verify_items", { p_venue: venueId, p_checks: checks })) as number;
+}
+export interface CheckRow {
+  id: number;
+  itemId: string;
+  at: string;
+  by: string | null;
+  shown: Shown;
+}
+/** Every confirmation, newest first. */
+export async function checkLog(venueId: string, limit = 1000): Promise<CheckRow[]> {
+  const rows = must(await db().from("item_checks").select("id, item_id, checked_at, checked_by, shown").eq("venue_id", venueId).order("checked_at", { ascending: false }).limit(limit));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return (rows as any[]).map((r) => ({ id: r.id, itemId: r.item_id, at: r.checked_at, by: r.checked_by, shown: r.shown }));
+}
+/** The printed list was printed (any member): the database keeps what it said. */
+export async function recordPrint(venueId: string, lang: "tr" | "en", paper: "world" | "light" | "elsewhere") {
+  return must(await db().rpc("record_print", { p_venue: venueId, p_lang: lang, p_paper: paper })) as string;
+}
+export async function printStatus(venueId: string): Promise<PrintStatus> {
+  return must(await db().rpc("print_status", { p_venue: venueId })) as PrintStatus;
+}
+export interface PrintRun {
+  id: number;
+  at: string;
+  by: string | null;
+  lang: "tr" | "en";
+  paper: "world" | "light" | "elsewhere";
+}
+export async function printRuns(venueId: string, limit = 100): Promise<PrintRun[]> {
+  const rows = must(await db().from("print_runs").select("id, printed_at, printed_by, lang, paper").eq("venue_id", venueId).order("printed_at", { ascending: false }).limit(limit));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return (rows as any[]).map((r) => ({ id: r.id, at: r.printed_at, by: r.printed_by, lang: r.lang, paper: r.paper }));
+}

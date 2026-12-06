@@ -28,8 +28,8 @@ export const ROLE_LABEL: Record<"owner" | "manager" | "staff", string> = { owner
 /** what each role may do, as the team tab and the invitation page explain it */
 export const ROLE_HINT: Record<"owner" | "manager" | "staff", string> = {
   owner: "Her şey: menü, fiyatlar, ayarlar, yayın, ekip ve davetler.",
-  manager: "Menü, fiyatlar, ayarlar, basılı menü ve fiyat geçmişi. Ekibi yönetemez.",
-  staff: "Yalnızca içkileri “bitti” ya da “var” olarak işaretler.",
+  manager: "Menü, fiyatlar, ayarlar, basılı menü, alerjen doğrulama ve denetim kayıtları. Ekibi yönetemez.",
+  staff: "İçkileri “bitti” ya da “var” olarak işaretler, basılı listeyi yeniden basar.",
 };
 
 /** a panel address to go to after signing in; anything else (another site, //host) falls back to /panel */

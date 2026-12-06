@@ -59,6 +59,7 @@ export const itemFrom = (r: any): MenuItem => ({
   libraryId: r.library_id ?? undefined,
   photo: r.photo ?? undefined,
   position: r.position,
+  checkedAt: r.checked_at ?? undefined,
 });
 
 export const itemTo = (i: Partial<MenuItem>) => {

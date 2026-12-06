@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { HistoryTab } from "@/components/panel/HistoryTab";
+import { ComplianceTab } from "@/components/panel/ComplianceTab";
 import { MenuTab } from "@/components/panel/MenuTab";
 import { PricesTab } from "@/components/panel/PricesTab";
+import { PrintBanner, usePrintStatus } from "@/components/panel/PrintStatus";
 import { PrintTab } from "@/components/panel/PrintTab";
 import { SettingsTab } from "@/components/panel/SettingsTab";
 import { TeamTab } from "@/components/panel/TeamTab";
@@ -17,17 +18,17 @@ const ICON: Record<string, React.ReactNode> = {
   fiyat: <path d="M4 13l8-8h7v7l-8 8zM15 9h.01" />,
   ayar: <path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />,
   baski: <path d="M7 8V3h10v5M6 18H4v-8h16v8h-2M7 14h10v7H7z" />,
-  gecmis: <path d="M12 7v5l3 2M3 12a9 9 0 109-9 9 9 0 00-7 3.3M3 4v4h4" />,
+  denetim: <path d="M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 13.5l2.5 2.5 4.5-5" />,
   ekip: <path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 010 6.4M18 14.8c2 .8 3.2 2.6 3.5 5.2" />,
 };
-const SHORT: Record<string, string> = { menu: "Menü", fiyat: "Fiyat", ayar: "Ayarlar", baski: "Baskı & QR", gecmis: "Geçmiş", ekip: "Ekip" };
+const SHORT: Record<string, string> = { menu: "Menü", fiyat: "Fiyat", ayar: "Ayarlar", baski: "Baskı & QR", denetim: "Denetim", ekip: "Ekip" };
 
 const TABS = [
   ["menu", "Menü"],
   ["fiyat", "Fiyatlar"],
   ["ayar", "Ayarlar"],
   ["baski", "Basılı menü & QR"],
-  ["gecmis", "Fiyat geçmişi"],
+  ["denetim", "Denetim"],
   ["ekip", "Ekip"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -36,7 +37,9 @@ export default function VenueWorkspace() {
   const { venue: id } = useParams<{ venue: string }>();
   const search = useSearchParams();
   const router = useRouter();
-  const tab = (TABS.find(([k]) => k === search.get("t"))?.[0] ?? "menu") as Tab;
+  // "gecmis" (the price history) is part of Denetim now; old links still land there
+  const asked = search.get("t") === "gecmis" ? "denetim" : search.get("t");
+  const tab = (TABS.find(([k]) => k === asked)?.[0] ?? "menu") as Tab;
   const [ws, setWs] = useState<Workspace | null | undefined>(undefined);
 
   const reload = useCallback(() => loadWorkspace(id).then(setWs), [id]);
@@ -55,8 +58,14 @@ export default function VenueWorkspace() {
       </div>
     );
 
+  return <VenueView ws={ws} reload={reload} tab={tab} go={(k) => router.replace(`/panel/${id}${k === "menu" ? "" : `?t=${k}`}`, { scroll: false })} />;
+}
+
+function VenueView({ ws, reload, tab, go }: { ws: Workspace; reload: () => Promise<unknown>; tab: Tab; go: (k: Tab) => void }) {
+  const id = ws.venue.id;
   const v = ws.venue;
   const canEdit = ws.role !== "staff";
+  const print = usePrintStatus(ws);
   return (
     <div className="pn-page" data-world-hint={v.world}>
       <header className="pn-head">
@@ -86,7 +95,7 @@ export default function VenueWorkspace() {
         </div>
         <nav className="pn-tabs" aria-label="Bölümler">
           {TABS.filter(([k]) => canEdit || k === "menu").map(([k, label]) => (
-            <button key={k} className={tab === k ? "on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => router.replace(`/panel/${id}${k === "menu" ? "" : `?t=${k}`}`, { scroll: false })}>
+            <button key={k} className={tab === k ? "on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => go(k)}>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className="pn-tab-icon">
                 <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   {ICON[k]}
@@ -98,11 +107,12 @@ export default function VenueWorkspace() {
           ))}
         </nav>
       </header>
+      {tab !== "denetim" && tab !== "baski" && <PrintBanner ws={ws} status={print.status} canEdit={canEdit} />}
       {tab === "menu" && <MenuTab ws={ws} reload={reload} canEdit={canEdit} />}
       {tab === "fiyat" && canEdit && <PricesTab ws={ws} reload={reload} />}
       {tab === "ayar" && canEdit && <SettingsTab ws={ws} reload={reload} />}
-      {tab === "baski" && canEdit && <PrintTab ws={ws} />}
-      {tab === "gecmis" && canEdit && <HistoryTab ws={ws} />}
+      {tab === "baski" && canEdit && <PrintTab ws={ws} print={print} />}
+      {tab === "denetim" && canEdit && <ComplianceTab ws={ws} reload={reload} print={print} />}
       {tab === "ekip" && canEdit && <TeamTab ws={ws} reload={reload} />}
     </div>
   );

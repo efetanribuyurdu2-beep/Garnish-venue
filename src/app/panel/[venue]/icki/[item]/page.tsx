@@ -14,7 +14,8 @@ import { ALLERGENS } from "@/lib/allergens";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
 import { KIND_LABEL, STYLES } from "@/lib/itemLook";
 import { nameLang, percent } from "@/lib/i18n";
-import { db, deleteItem, loadWorkspace, saveItem, type Workspace } from "@/lib/panel/db";
+import { changesContent } from "@/lib/compliance";
+import { db, deleteItem, loadWorkspace, saveItem, verifyItems, type Workspace } from "@/lib/panel/db";
 import { GLASS_LABEL, ICE_LABEL, METHOD_LABEL, kurusToTl, slugify, tl, tlToKurus } from "@/lib/panel/labels";
 import { uploadDrinkPhoto } from "@/lib/photoUpload";
 import type { Glass, Ice, IngredientCategory, L, Method, Part } from "@/lib/types";
@@ -93,6 +94,8 @@ interface Draft {
   available: boolean;
   photo?: Photo;
   libraryId?: string;
+  /** "I checked the ingredients and allergens": confirm the line when saving (0007) */
+  verify: boolean;
 }
 
 const fromItem = (i: MenuItem): Draft => ({
@@ -111,6 +114,7 @@ const fromItem = (i: MenuItem): Draft => ({
   available: i.available,
   photo: i.photo,
   libraryId: i.libraryId,
+  verify: false,
 });
 
 /** One drink: recipe in, everything the guest sees out, previewed live. */
@@ -145,6 +149,7 @@ export default function ItemEditor() {
           extraAllergens: [],
           featured: false,
           available: true,
+          verify: false,
         });
     });
   }, [venueId, itemId, search]);
@@ -234,33 +239,41 @@ export default function ItemEditor() {
     !cocktail && d.details.altPrice.trim() !== "" && !(tlToKurus(d.details.altPrice) > 0) && "İkinci boyun fiyatını kontrol edin.",
   ].filter(Boolean) as string[];
 
+  const existing = ws.items.find((i) => i.id === itemId);
+  // what is saved; also what tells whether saving drops the line's confirmation
+  const toItem = (): Partial<MenuItem> & { venueId: string } => {
+    const sectionItems = ws.items.filter((i) => i.sectionId === d.sectionId && i.id !== itemId);
+    return {
+      ...(isNew ? {} : { id: itemId }),
+      venueId,
+      sectionId: d.sectionId,
+      slug,
+      name: { tr: d.name.tr.trim(), en: (d.name.en || d.name.tr).trim() },
+      description: { tr: d.description.tr.trim(), en: (d.description.en || d.description.tr).trim() },
+      story: d.story.tr.trim() || d.story.en.trim() ? { tr: d.story.tr.trim(), en: (d.story.en || d.story.tr).trim() } : undefined,
+      price: priceK,
+      zeroPrice: cocktail ? zeroK : undefined,
+      kind: d.kind,
+      recipe: cocktail ? { ...d.recipe, parts: d.recipe.parts.filter((p) => p.id && p.ml > 0) } : undefined,
+      details: cocktail ? undefined : detailsTo(d.details, d.kind),
+      extraAllergens: d.extraAllergens.filter((a) => !computed.includes(a as never)),
+      featured: d.featured,
+      available: d.available,
+      photo: d.photo,
+      libraryId: cocktail ? d.libraryId : undefined,
+      position: existing && existing.sectionId === d.sectionId ? existing.position : sectionItems.length,
+    };
+  };
+  const confirmed = Boolean(existing?.checkedAt);
+  const drops = confirmed && !problems.length && changesContent(existing!, toItem());
+
   const save = async () => {
     if (problems.length) return setErr(problems[0]);
     setBusy("save");
     setErr("");
     try {
-      const sectionItems = ws.items.filter((i) => i.sectionId === d.sectionId && i.id !== itemId);
-      const existing = ws.items.find((i) => i.id === itemId);
-      await saveItem({
-        ...(isNew ? {} : { id: itemId }),
-        venueId,
-        sectionId: d.sectionId,
-        slug,
-        name: { tr: d.name.tr.trim(), en: (d.name.en || d.name.tr).trim() },
-        description: { tr: d.description.tr.trim(), en: (d.description.en || d.description.tr).trim() },
-        story: d.story.tr.trim() || d.story.en.trim() ? { tr: d.story.tr.trim(), en: (d.story.en || d.story.tr).trim() } : undefined,
-        price: priceK,
-        zeroPrice: cocktail ? zeroK : undefined,
-        kind: d.kind,
-        recipe: cocktail ? { ...d.recipe, parts: d.recipe.parts.filter((p) => p.id && p.ml > 0) } : undefined,
-        details: cocktail ? undefined : detailsTo(d.details, d.kind),
-        extraAllergens: d.extraAllergens.filter((a) => !computed.includes(a as never)),
-        featured: d.featured,
-        available: d.available,
-        photo: d.photo,
-        libraryId: cocktail ? d.libraryId : undefined,
-        position: existing && existing.sectionId === d.sectionId ? existing.position : sectionItems.length,
-      });
+      const saved = await saveItem(toItem());
+      if (d.verify) await verifyItems(venueId, [saved]);
       router.push(`/panel/${venueId}`);
     } catch (e) {
       const m = (e as Error).message;
@@ -619,6 +632,22 @@ export default function ItemEditor() {
                   </label>
                 );
               })}
+            </div>
+            <div className="pn-verify-line" data-state={confirmed && !drops ? "ok" : drops ? "drops" : "open"}>
+              {confirmed && !drops ? (
+                <p>
+                  <strong>✓ Doğrulandı</strong> · {new Date(existing!.checkedAt!).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}. Fiyat, ad ya da sıra değişikliği doğrulamayı bozmaz.
+                </p>
+              ) : (
+                <>
+                  {drops && <p className="pn-bad">Bu değişiklik içeriği ya da alerjenleri etkiliyor: kaydedince doğrulama düşer.</p>}
+                  <label className="pn-check">
+                    <input type="checkbox" checked={d.verify} onChange={(e) => set("verify", e.target.checked)} />
+                    İçindekileri ve alerjenleri kontrol ettim; kaydederken doğrula
+                  </label>
+                  <small>Kimin, ne zaman doğruladığı kaydedilir; misafir içkinin sayfasında doğrulama tarihini görür.</small>
+                </>
+              )}
             </div>
           </section>
 

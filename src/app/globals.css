@@ -334,6 +334,10 @@
 .gi-inside { margin: 0; font-size: 0.92rem; }
 .gi-allergens { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; font-size: 0.92rem; }
 .gi-allergens li { display: inline-flex; align-items: center; gap: 6px; }
+/* the bar confirmed this line's ingredients and allergens (0007) */
+.gi-checked { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0; font-size: 0.82rem; color: var(--wm-soft); font-style: italic; font-family: var(--font-prose, var(--font-body)); }
+.gi-checked span { font-style: normal; color: var(--wm-rule); }
+@media (max-width: 720px) { .gi-checked { justify-content: center; } }
 @media (max-width: 720px) {
   .gi { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .gi-visual { display: contents; }

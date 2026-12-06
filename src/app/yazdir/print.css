@@ -151,3 +151,8 @@
 .pr-embedded { min-height: 0; padding: 18px 0 24px; }
 .pr-embedded .pr-doc { margin: 0 auto; }
 @media print { .pr-draft { display: none !important; } }
+
+/* the print was recorded in the panel (0007) */
+.pr-bar .pr-recorded { font-size: 0.82rem; color: #7fc79a; }
+/* every line on the list was confirmed by the bar */
+.pr-checked { color: var(--pr-ink); }

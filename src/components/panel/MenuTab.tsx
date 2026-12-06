@@ -62,6 +62,15 @@ export function MenuTab({ ws, reload, canEdit }: { ws: Workspace; reload: () => 
         </div>
       )}
 
+      {canEdit && ws.items.length > 0 && ws.items.some((i) => !i.checkedAt) && (
+        <Link className="pn-nudge" href={`/panel/${ws.venue.id}?t=denetim`}>
+          <span className="pn-eyebrow">İçerik ve alerjen</span>
+          <span>
+            <strong>{ws.items.filter((i) => !i.checkedAt).length} satır</strong> henüz doğrulanmadı. Denetim&apos;de kontrol edin →
+          </span>
+        </Link>
+      )}
+
       {sections.length === 0 && (
         <div className="pn-card pn-start">
           <h2>Ya da kendiniz kurun</h2>
@@ -189,6 +198,11 @@ function ItemRow({ it, ws, canEdit, busy, first, last, onMove, onToggle }: { it:
         <span className="pn-item-name" lang={nameLang(it.name)}>
           {it.featured && <span className="pn-star" title="Barmenin seçimi">✦ </span>}
           {it.name.tr}
+          {it.checkedAt && (
+            <span className="pn-checked" title="İçerik ve alerjenler doğrulandı">
+              {" "}✓<span className="sr-only"> doğrulandı</span>
+            </span>
+          )}
         </span>
         <span className="pn-item-meta">
           {tl(it.price)}
