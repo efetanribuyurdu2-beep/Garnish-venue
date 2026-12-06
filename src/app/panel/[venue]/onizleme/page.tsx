@@ -44,7 +44,7 @@ export default function PreviewPage() {
     const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / PAPER_W)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ws, view]);
+  }, [ws, view, link]);
 
   if (ws === undefined && !err) return <div className="pn-loading" aria-busy="true" />;
   if (!ws)
