@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { PrintStatus } from "@/lib/compliance";
 import type { Workspace } from "@/lib/panel/db";
+import { PrintStatusCard } from "./PrintStatus";
 
 /** The printed price list (a legal requirement next to a QR menu) and the table cards. */
-export function PrintTab({ ws }: { ws: Workspace }) {
+export function PrintTab({ ws, print }: { ws: Workspace; print: { status: PrintStatus | null; refresh: () => unknown } }) {
   const v = ws.venue;
   const [tables, setTables] = useState("8");
   const [copied, setCopied] = useState(false);
@@ -33,12 +35,13 @@ export function PrintTab({ ws }: { ws: Workspace }) {
 
   return (
     <div className="pn-print">
+      <PrintStatusCard ws={ws} status={print.status} refresh={print.refresh} />
       <section className="pn-card">
         <p className="pn-eyebrow">Basılı menü</p>
         <h2>Fiyat listesi, A4</h2>
         <p className="pn-hint">
           QR menünün yanında basılı bir fiyat listesi bulunması zorunlu. Bu sayfa her içkiyi fiyatı, içindekiler, alkol oranı, kalori ve alerjenleriyle; alerjen açıklamaları, yasal notlar,
-          fiyatların geçerlilik tarihi ve menünüze giden bir QR kodla birlikte hazırlar. Fiyat değiştirdiğinizde yeniden yazdırın, tarih kendiliğinden güncellenir.
+          fiyatların geçerlilik tarihi ve menünüze giden bir QR kodla birlikte hazırlar. Fiyat değiştirdiğinizde panel sizi uyarır; yeniden yazdırın, tarih kendiliğinden güncellenir.
         </p>
         <div className="pn-row">
           <a className="btn" href={`/yazdir/${v.slug}`} target="_blank" rel="noreferrer">

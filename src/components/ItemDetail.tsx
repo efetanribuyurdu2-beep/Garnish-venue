@@ -11,6 +11,11 @@ type D = ReturnType<typeof itemDetail>;
 type V = D["original"];
 
 const ORIGIN: Record<Lang, string> = { tr: "Köken", en: "Origin" };
+/** the bar confirmed this line's ingredients and allergens (0007); without it the page's general note stands */
+const CHECKED: Record<Lang, string> = {
+  tr: "İçindekiler ve alerjenler işletme tarafından {d} tarihinde doğrulandı.",
+  en: "Ingredients and allergens confirmed by the venue on {d}.",
+};
 
 function version(key: VersionView["key"], label: string, v: V, lang: Lang, d: D, food: boolean): VersionView {
   const f = v.facts;
@@ -96,6 +101,11 @@ export function ItemDetail({ it, venue, lang, world, section, version: asked }: 
           alt={d.alt}
           text={{ inside: d.simple ? ORIGIN[lang] : t("inside", lang), allergens: t("allergens", lang), noAllergens: t("noAllergens", lang) }}
         />
+        {it.checkedAt && (
+          <p className="gi-checked">
+            <span aria-hidden>✓</span> {CHECKED[lang].replace("{d}", new Date(it.checkedAt).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }))}
+          </p>
+        )}
       </div>
     </div>
   );

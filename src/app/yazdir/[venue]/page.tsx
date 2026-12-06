@@ -23,9 +23,12 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   return m ? { title: `${m.venue.name} · Basılı menü`, robots: m.draft ? { index: false, follow: false } : undefined } : {};
 }
 
+/** venues from the database (demo bars are not: nothing to record) */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 const T = {
-  tr: { menu: "Menü", inside: "İçindekiler", zero: "Alkolsüz", allergens: "Alerjenler", valid: "Fiyatlar {d} tarihinden itibaren geçerlidir.", estimate: "Alkol oranı ve enerji değerleri tarifinden hesaplanmış tahminlerdir. Alerjenler hakkında personelimize danışabilirsiniz.", online: "Menünün tamamı, fotoğraflar ve alkolsüz seçenekler için okutun", none: "Bildirilmesi gereken alerjen yok", atelier: "Tarif misafirin: alkol, enerji ve alerjenler seçilen şişelere göre değişir; personelimize danışın." },
-  en: { menu: "Menu", inside: "Ingredients", zero: "Alcohol-free", allergens: "Allergens", valid: "Prices valid from {d}.", estimate: "Strength and energy are estimates calculated from the recipe. Please ask our staff about allergens.", online: "Scan for the full menu, photographs and alcohol-free options", none: "No declarable allergens", atelier: "The guest's own recipe: strength, energy and allergens depend on the bottles chosen; please ask our staff." },
+  tr: { menu: "Menü", inside: "İçindekiler", zero: "Alkolsüz", allergens: "Alerjenler", valid: "Fiyatlar {d} tarihinden itibaren geçerlidir.", estimate: "Alkol oranı ve enerji değerleri tarifinden hesaplanmış tahminlerdir. Alerjenler hakkında personelimize danışabilirsiniz.", online: "Menünün tamamı, fotoğraflar ve alkolsüz seçenekler için okutun", none: "Bildirilmesi gereken alerjen yok", checked: "İçindekiler ve alerjen bilgileri işletme tarafından doğrulanmıştır (son doğrulama {d}).", atelier: "Tarif misafirin: alkol, enerji ve alerjenler seçilen şişelere göre değişir; personelimize danışın." },
+  en: { menu: "Menu", inside: "Ingredients", zero: "Alcohol-free", allergens: "Allergens", valid: "Prices valid from {d}.", estimate: "Strength and energy are estimates calculated from the recipe. Please ask our staff about allergens.", online: "Scan for the full menu, photographs and alcohol-free options", none: "No declarable allergens", checked: "Ingredients and allergens confirmed by the venue (last confirmed {d}).", atelier: "The guest's own recipe: strength, energy and allergens depend on the bottles chosen; please ask our staff." },
 };
 
 /**
@@ -70,6 +73,10 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
     .filter((x) => x.items.length);
   const legend = [...new Set(sections.flatMap((x) => x.items.flatMap((i) => [...i.f.allergens, ...(i.z?.allergens ?? [])])))];
   const count = sections.reduce((n, x) => n + x.items.length, 0);
+  // the bar confirmed every line on the list (0007): say so, with the latest date
+  const lines = sections.flatMap((x) => x.items.map((i) => i.it));
+  const checked = lines.length > 0 && lines.every((i) => i.checkedAt) ? lines.map((i) => i.checkedAt!).sort().at(-1) : undefined;
+  const checkedOn = checked && new Date(checked).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" });
   const href = (l: Lang, paperLight: boolean) => {
     const p = new URLSearchParams();
     if (l === "en") p.set("lang", "en");
@@ -85,7 +92,7 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
       {/* the page background follows the world on paper too */}
       <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.world=${JSON.stringify(v.world)};document.documentElement.dataset.palette=${JSON.stringify(v.palette ?? "noir")};document.documentElement.classList.toggle("pr-light-root",${light});` }} />
       {!embedded && (
-      <PrintBar title={`${v.name} · basılı menü`} back="/panel">
+      <PrintBar title={`${v.name} · basılı menü`} back="/panel" record={UUID.test(v.id) ? { venueId: v.id, lang, paper: light ? "light" : "world" } : undefined}>
         <Link className={`chip${!light ? " on" : ""}`} href={href(lang, false)} replace>
           Dünyanın renkleri
         </Link>
@@ -197,6 +204,7 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
               <p>{t.none}</p>
             )}
             {v.serviceNote && <p className="pr-legal">{pick(v.serviceNote, lang)}</p>}
+            {checkedOn && <p className="pr-legal pr-checked">✓ {t.checked.replace("{d}", checkedOn)}</p>}
             <p className="pr-legal">{t.estimate}</p>
             <p className="pr-legal">
               <strong>{t.valid.replace("{d}", today)}</strong>
