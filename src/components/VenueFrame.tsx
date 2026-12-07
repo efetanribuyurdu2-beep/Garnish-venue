@@ -1,12 +1,11 @@
 import Link from "next/link";
 import type { Venue } from "@/domain/types";
 import type { Lang, WorldId } from "@/lib/types";
-import { brandLang, t } from "@/lib/i18n";
+import { brandLang, dir, LANG, locale, pick, t } from "@/lib/i18n";
 import { Fonts } from "./Fonts";
 import { LogoMark } from "./Logo";
 import { WorldBackdrop } from "./WorldBackdrop";
 
-const LANG_NAME: Record<Lang, string> = { tr: "TR", en: "EN" };
 
 /** The venue's world around every guest page: tokens, wall, language switch and the house notes. */
 export function VenueFrame({
@@ -37,28 +36,26 @@ export function VenueFrame({
   counted?: boolean;
 }) {
   const q = (l: Lang) => "?" + new URLSearchParams({ ...keep, lang: l }).toString();
-  const until = draft && new Date(draft.until).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
+  const until = draft && new Date(draft.until).toLocaleDateString(locale(lang), { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
   return (
-    <div className="venue" data-world={world} data-palette={venue.palette ?? "noir"} lang={lang}>
-      <Fonts worlds={[world]} />
+    <div className="venue" data-world={world} data-palette={venue.palette ?? "noir"} lang={lang} dir={dir(lang)}>
+      <Fonts worlds={[world]} lang={lang} />
       <WorldBackdrop world={world} />
       {draft && (
         <p className="venue-draft" role="note">
-          <strong>{lang === "tr" ? "Taslak önizleme" : "Draft preview"}</strong>
+          <strong>{t("draftTitle", lang)}</strong>
           <span>
-            {lang === "tr"
-              ? `Menü henüz yayında değil; bu bağlantıyı bilenler görebilir. ${until} tarihine kadar geçerli.`
-              : `Not published yet: only people with this link can see it. Valid until ${until}.`}
+            {t("draftBody", lang).replace("{d}", until || "")}
           </span>
         </p>
       )}
       {demo && (
-        <nav className="venue-demo" aria-label={lang === "tr" ? "Diğer dünyalar" : "Other worlds"}>
+        <nav className="venue-demo" aria-label={t("otherWorlds", lang)}>
           <Link href={`/v/${demo.prev.slug}`} lang={brandLang(demo.prev.name)}>
             ‹ {demo.prev.name}
           </Link>
           <Link href="/dunyalar" className="venue-demo-all">
-            {lang === "tr" ? "Dokuz dünya" : "Nine worlds"}
+            {t("nineWorlds", lang)}
           </Link>
           <Link href={`/v/${demo.next.slug}`} lang={brandLang(demo.next.name)}>
             {demo.next.name} ›
@@ -73,23 +70,42 @@ export function VenueFrame({
         ) : (
           <span className="venue-city">{venue.city}</span>
         )}
-        {venue.languages.length > 1 && (
-          <nav className="venue-langs" aria-label="Language">
+        {venue.languages.length === 2 && (
+          <nav className="venue-langs" aria-label={t("language", lang)}>
             {venue.languages.map((l) => (
-              <Link key={l} href={path + q(l)} className={l === lang ? "on" : ""} aria-current={l === lang ? "true" : undefined} replace>
-                {LANG_NAME[l]}
+              <Link key={l} href={path + q(l)} className={l === lang ? "on" : ""} aria-current={l === lang ? "true" : undefined} lang={l} title={LANG[l].native} replace>
+                {LANG[l].code}
               </Link>
             ))}
           </nav>
         )}
+        {venue.languages.length > 2 && (
+          // many languages: one button that opens the list, each language in its own name (no script needed)
+          <details className="venue-langmenu">
+            <summary aria-label={`${t("language", lang)}: ${LANG[lang].native}`}>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9z" />
+              </svg>
+              {LANG[lang].code}
+            </summary>
+            <nav aria-label={t("language", lang)}>
+              {venue.languages.map((l) => (
+                <Link key={l} href={path + q(l)} className={l === lang ? "on" : ""} aria-current={l === lang ? "true" : undefined} lang={l} dir={dir(l)} replace>
+                  {LANG[l].native}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        )}
       </header>
       <main className="venue-main">{children}</main>
       <footer className="venue-foot">
-        {venue.serviceNote && <p>{venue.serviceNote[lang]}</p>}
+        {venue.serviceNote && <p>{pick(venue.serviceNote, lang)}</p>}
         <p>{t("estimate", lang)}</p>
         <p>{t("printed", lang)}</p>
-        {counted && <p>{lang === "tr" ? "Menünün kullanımı anonim olarak sayılır; kişisel veri tutulmaz." : "Use of this menu is counted anonymously; no personal data is kept."}</p>}
-        {illustrative && <p>{lang === "tr" ? "Fotoğraflar temsilidir." : "Photographs are illustrative."}</p>}
+        {counted && <p>{t("counted", lang)}</p>}
+        {illustrative && <p>{t("photosIllustrative", lang)}</p>}
         <a className="venue-powered" href="/" aria-label="Garnish">
           <LogoMark size={22} /> {t("poweredBy", lang)}
         </a>

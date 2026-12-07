@@ -1139,3 +1139,56 @@
 .at-show-time { margin: 12px 0 14px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .at-show-close { width: 100%; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .at-show[open] .at-show-inner { animation: none; } .at-meter-needle { transition: none; } }
+
+/* ═════════════════════════════════════════════ MORE LANGUAGES
+   Russian and Arabic menus: each world's face keeps its Latin letters and hands the rest to a
+   partner that fits its mood (fonts.ts → SCRIPT loads them). Arabic reads right to left
+   (VenueFrame sets dir) and never takes letter-spacing: spaced Arabic letters fall apart. */
+:is(.venue, .venue-sheet)[lang="ru"][data-world="maison"] { --font-display: "Bodoni Moda", "Playfair Display", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="anatolia"] { --font-display: "Aref Ruqaa", "Cormorant Garamond", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="cosmos"] { --font-display: "Syncopate", "Russo One", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="jazz"] { --font-display: "Limelight", "Poiret One", Georgia, serif; --font-body: "Josefin Sans", "Jost", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="alchemist"] { --font-display: "Grenze Gotisch", "Ruslan Display", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="tiki"] { --font-display: "Kavoon", "Lobster", Georgia, serif; --font-body: "Karla", "Jost", system-ui, sans-serif; --font-prose: "Karla", "Jost", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ru"][data-world="riviera"] { --font-display: "Aboreto", "Forum", Georgia, serif; }
+
+:is(.venue, .venue-sheet)[lang="ar"] { --font-body: "Jost", "Noto Naskh Arabic", system-ui, sans-serif; --font-prose: "Cormorant Garamond", "Noto Naskh Arabic", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="maison"] { --font-display: "Bodoni Moda", "Reem Kufi", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="anatolia"] { --font-display: "Aref Ruqaa", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="cosmos"] { --font-display: "Syncopate", "Reem Kufi", system-ui, sans-serif; --font-body: "Exo 2", "Noto Naskh Arabic", system-ui, sans-serif; --font-prose: "Exo 2", "Noto Naskh Arabic", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="jazz"] { --font-display: "Limelight", "Reem Kufi", Georgia, serif; --font-body: "Josefin Sans", "Noto Naskh Arabic", system-ui, sans-serif; --font-prose: "Poiret One", "Noto Naskh Arabic", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="sakura"] { --font-display: "Zen Antique", "Amiri", Georgia, serif; --font-body: "Zen Kaku Gothic New", "Noto Naskh Arabic", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="alchemist"] { --font-display: "Grenze Gotisch", "Aref Ruqaa", Georgia, serif; --font-body: "Cormorant Garamond", "Noto Naskh Arabic", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="tiki"] { --font-display: "Kavoon", "Lalezar", Georgia, serif; --font-body: "Karla", "Noto Naskh Arabic", system-ui, sans-serif; --font-prose: "Karla", "Noto Naskh Arabic", system-ui, sans-serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="boreal"] { --font-display: "Ruslan Display", "Reem Kufi", Georgia, serif; --font-prose: "Forum", "Noto Naskh Arabic", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"][data-world="riviera"] { --font-display: "Aboreto", "Amiri", Georgia, serif; --font-body: "Lora", "Amiri", Georgia, serif; --font-prose: "Lora", "Amiri", Georgia, serif; }
+:is(.venue, .venue-sheet)[lang="ar"] .wmenu-riviera :is(.wm-title, .wm-name, .wm-mark) { font-family: "Lora", "Amiri", serif; }
+:is(.venue, .venue-sheet)[lang="ar"] :not(svg, svg *) { letter-spacing: normal !important; }
+:is(.venue, .venue-sheet)[lang="ar"] { line-height: 1.7; }
+
+/* the language list (more than two languages): a globe and the current code, the list under it */
+.venue-langmenu { position: relative; margin-inline-start: auto; }
+.venue-langmenu summary {
+  display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer;
+  padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.72rem; letter-spacing: 0.14em; color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.venue-langmenu summary::-webkit-details-marker { display: none; }
+.venue-langmenu summary svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.venue-langmenu[open] summary { border-color: var(--accent); }
+.venue-langmenu nav {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 40; min-width: 168px;
+  display: grid; padding: 6px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+.venue-langmenu nav a { text-transform: none; letter-spacing: normal; padding: 9px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 0.95rem; text-align: start; }
+.venue-langmenu nav a:hover, .venue-langmenu nav a:focus-visible { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.venue-langmenu nav a.on { color: var(--accent); }
+.venue-langmenu nav a.on::after { content: " ✓"; }
+.pn-langs .chip small { opacity: 0.7; margin-inline-start: 4px; }
+.pn-langs .chip:disabled { opacity: 1; cursor: default; }
+/* right to left: each piece of text finds its own direction, so an English fallback line keeps its
+   full stop at the end and "0%" or "₺620" stay whole inside an Arabic sentence */
+:is(.venue, .venue-sheet)[dir="rtl"] :is(p, h1, h2, h3, h4, li, dd, dt, figcaption, blockquote, label, strong, b, em, span, small, a, button, summary) { unicode-bidi: plaintext; }
+.venue-bar { z-index: 5; }

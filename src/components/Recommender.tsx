@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { itemHref, recommend } from "@/lib/guestChoice";
 import { useGuestPrefs } from "@/lib/guestPrefs";
-import { pick } from "@/lib/i18n";
+import { pick, tx } from "@/lib/i18n";
 import { AXES, MOODS, match, type Mood } from "@/lib/moods";
 import type { Lang } from "@/lib/types";
 import type { SectionView } from "@/lib/view";
@@ -48,6 +48,96 @@ const T = {
     fewer: (n: number) => (n === 1 ? "Only one drink fits your preferences." : `Only ${n} drinks fit your preferences.`),
     axes: ["Sweet", "Sour", "Bitter", "Strong", "Fresh", "Aromatic"],
   },
+  ru: {
+    title: "Не можете выбрать?",
+    body: "Скажите, какое у вас сегодня настроение, и наш бармен подберёт три напитка из этого меню.",
+    open: "Посоветуйте напиток",
+    ask: "Чего вам хочется сегодня?",
+    zero: "Без алкоголя",
+    zeroOn: "0% · Без алкоголя",
+    result: "Бармен советует",
+    fit: "совпадение",
+    again: "Что-нибудь другое",
+    close: "Закрыть",
+    using: "Учтены ваши предпочтения в меню",
+    without: (a: string) => `${a} — нет`,
+    edit: "Изменить предпочтения",
+    none: "В этом меню нет напитка, который подходит под выбранные предпочтения. Вы можете их изменить; сами мы их не меняем.",
+    fewer: (n: number) => (n === 1 ? "Вашим предпочтениям подходит только один напиток." : `Вашим предпочтениям подходят только ${n} ${new Intl.PluralRules("ru").select(n) === "few" ? "напитка" : "напитков"}.`),
+    axes: ["Сладкий", "Кислый", "Горький", "Крепкий", "Свежий", "Ароматный"],
+  },
+  de: {
+    title: "Unentschlossen?",
+    body: "Sagen Sie uns, worauf Sie Lust haben; unser Barkeeper wählt drei Drinks von dieser Karte.",
+    open: "Drink vorschlagen",
+    ask: "Worauf haben Sie heute Lust?",
+    zero: "Alkoholfrei",
+    zeroOn: "0% · Alkoholfrei",
+    result: "Der Barkeeper empfiehlt",
+    fit: "passend",
+    again: "Etwas anderes",
+    close: "Schließen",
+    using: "Ihre Vorlieben auf der Karte gelten",
+    without: (a: string) => `ohne ${a}`,
+    edit: "Vorlieben ändern",
+    none: "Auf dieser Karte passt kein Drink zu Ihren Vorlieben. Sie können sie ändern; wir ändern sie nicht für Sie.",
+    fewer: (n: number) => (n === 1 ? "Nur ein Drink passt zu Ihren Vorlieben." : `Nur ${n} Drinks passen zu Ihren Vorlieben.`),
+    axes: ["Süß", "Sauer", "Bitter", "Kräftig", "Frisch", "Aromatisch"],
+  },
+  ar: {
+    title: "محتار؟",
+    body: "أخبرنا بما تشتهيه الليلة، وسيختار لك الساقي ثلاثة مشروبات من هذه القائمة.",
+    open: "اقترح لي مشروبًا",
+    ask: "ماذا تشتهي الليلة؟",
+    zero: "بدون كحول",
+    zeroOn: "0% · بدون كحول",
+    result: "اقتراحات الساقي",
+    fit: "توافق",
+    again: "شيء آخر",
+    close: "إغلاق",
+    using: "تُطبَّق تفضيلاتك في القائمة",
+    without: (a: string) => `بدون ${a}`,
+    edit: "تعديل التفضيلات",
+    none: "لا يوجد في هذه القائمة مشروب يناسب التفضيلات التي اخترتها. يمكنك تعديلها إن شئت؛ لن نغيّرها نيابةً عنك.",
+    fewer: (n: number) => (n === 1 ? "مشروب واحد فقط يناسب تفضيلاتك." : `${n} مشروبات فقط تناسب تفضيلاتك.`),
+    axes: ["حلو", "حامض", "مُرّ", "قوي", "منعش", "عطري"],
+  },
+  fr: {
+    title: "Vous hésitez ?",
+    body: "Dites-nous de quoi vous avez envie ; notre barman choisira trois boissons sur cette carte.",
+    open: "Suggérez-moi une boisson",
+    ask: "De quoi avez-vous envie ce soir ?",
+    zero: "Sans alcool",
+    zeroOn: "0% · Sans alcool",
+    result: "Le barman vous suggère",
+    fit: "affinité",
+    again: "Autre chose",
+    close: "Fermer",
+    using: "Vos préférences sur la carte s'appliquent",
+    without: (a: string) => `sans ${a.toLocaleLowerCase("fr")}`,
+    edit: "Modifier les préférences",
+    none: "Aucune boisson de cette carte ne correspond à vos préférences. Vous pouvez les modifier ; nous ne le ferons pas à votre place.",
+    fewer: (n: number) => (n === 1 ? "Une seule boisson correspond à vos préférences." : `Seules ${n} boissons correspondent à vos préférences.`),
+    axes: ["Sucré", "Acidulé", "Amer", "Corsé", "Frais", "Aromatique"],
+  },
+  es: {
+    title: "¿No se decide?",
+    body: "Díganos qué le apetece; nuestro bartender elegirá tres bebidas de esta carta.",
+    open: "Sugiérame una bebida",
+    ask: "¿Qué le apetece esta noche?",
+    zero: "Sin alcohol",
+    zeroOn: "0% · Sin alcohol",
+    result: "El bartender sugiere",
+    fit: "afinidad",
+    again: "Otra cosa",
+    close: "Cerrar",
+    using: "Se aplican sus preferencias de la carta",
+    without: (a: string) => `sin ${a.toLocaleLowerCase("es")}`,
+    edit: "Editar preferencias",
+    none: "Ninguna bebida de esta carta se ajusta a sus preferencias. Puede cambiarlas si lo desea; nosotros no las cambiamos por usted.",
+    fewer: (n: number) => (n === 1 ? "Solo una bebida se ajusta a sus preferencias." : `Solo ${n} bebidas se ajustan a sus preferencias.`),
+    axes: ["Dulce", "Ácido", "Amargo", "Fuerte", "Fresco", "Aromático"],
+  },
 };
 
 /**
@@ -57,7 +147,7 @@ const T = {
  * fits it says so instead of relaxing them.
  */
 export function Recommender({ sections, lang, base, query }: { sections: SectionView[]; lang: Lang; base: string; query: string }) {
-  const t = T[lang];
+  const t = tx(T, lang);
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const open = () => sheet.current?.showModal();

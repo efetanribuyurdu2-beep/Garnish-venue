@@ -1,5 +1,7 @@
 "use client";
 
+import { LANG } from "@/lib/i18n";
+
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { CHANGE_LABEL, CHANGE_ORDER, isStale, staleSummary, type PrintChange, type PrintStatus } from "@/lib/compliance";
@@ -128,7 +130,7 @@ export function PrintStatusCard({ ws, status, refresh }: { ws: Workspace; status
       </p>
       {last && (
         <p className="pn-printstate-last">
-          Son basım <strong>{when(last.at)}</strong> · {last.by ?? "eski bir ekip üyesi"} · {last.lang === "en" ? "İngilizce" : "Türkçe"} · {PAPER_LABEL[last.paper]}
+          Son basım <strong>{when(last.at)}</strong> · {last.by ?? "eski bir ekip üyesi"} · {LANG[last.lang]?.tr ?? last.lang} · {PAPER_LABEL[last.paper]}
         </p>
       )}
       {groups.length > 0 && (

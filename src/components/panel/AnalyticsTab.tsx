@@ -1,5 +1,7 @@
 "use client";
 
+import { LANG } from "@/lib/i18n";
+
 import { useEffect, useMemo, useState } from "react";
 import { AllergenIcon } from "@/components/AllergenIcon";
 import { allergenById } from "@/lib/allergens";
@@ -21,7 +23,7 @@ const PERIODS = [
 const DAYS = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 const DAY_LONG = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 const FRAME: Record<string, string> = { sour: "Sour", daisy: "Daisy", martini: "Martini", oldfashioned: "Old Fashioned", highball: "Highball", spritz: "Spritz" };
-const LANG: Record<string, string> = { tr: "Türkçe", en: "İngilizce" };
+const LANG_TR: Record<string, string> = Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, v.tr]));
 
 const n = (x: number) => x.toLocaleString("tr-TR");
 const share = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
@@ -211,9 +213,22 @@ function Report({ ws, s }: { ws: Workspace; s: VenueStats }) {
         <section className="pn-card">
           <p className="pn-eyebrow">Diller</p>
           <h2>Menüyü hangi dilde okudular</h2>
-          {langTotal ? (
+          {langTotal && langs.length > 3 ? (
+            // many languages: one bar each, longest first (a split of seven greys would not read)
+            <ol className="an-bars an-bars-tight">
+              {langs.map((l) => (
+                <li key={l.lang}>
+                  <span className="an-bar-name">{LANG_TR[l.lang] ?? l.lang}</span>
+                  <span className="an-bar-track" aria-hidden>
+                    <span className="an-bar" style={{ width: `${(l.visits / Math.max(...langs.map((x) => x.visits))) * 100}%` }} />
+                  </span>
+                  <span className="an-bar-value">%{share(l.visits, langTotal)}</span>
+                </li>
+              ))}
+            </ol>
+          ) : langTotal ? (
             <>
-              <div className="an-split" role="img" aria-label={langs.map((l) => `${LANG[l.lang] ?? l.lang} %${share(l.visits, langTotal)}`).join(", ")}>
+              <div className="an-split" role="img" aria-label={langs.map((l) => `${LANG_TR[l.lang] ?? l.lang} %${share(l.visits, langTotal)}`).join(", ")}>
                 {langs.map((l, k) => (
                   <span key={l.lang} className={`an-split-part an-split-${k}`} style={{ flexGrow: l.visits }} />
                 ))}
@@ -221,7 +236,7 @@ function Report({ ws, s }: { ws: Workspace; s: VenueStats }) {
               <ul className="an-legend">
                 {langs.map((l, k) => (
                   <li key={l.lang}>
-                    <span className={`an-swatch an-split-${k}`} aria-hidden /> {LANG[l.lang] ?? l.lang} <strong>%{share(l.visits, langTotal)}</strong> <small>{n(l.visits)} ziyaret</small>
+                    <span className={`an-swatch an-split-${k}`} aria-hidden /> {LANG_TR[l.lang] ?? l.lang} <strong>%{share(l.visits, langTotal)}</strong> <small>{n(l.visits)} ziyaret</small>
                   </li>
                 ))}
               </ul>

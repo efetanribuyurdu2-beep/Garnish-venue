@@ -5,6 +5,7 @@
  *  - shownOf(): what the panel records next to a confirmation (name, ingredients, allergens, the 0% version's).
  *  - the printed list's changes since it was last printed, counted and worded for the panel.
  */
+import type { Lang } from "@/lib/types";
 import type { MenuItem } from "@/domain/types";
 import { GARNISHES } from "@/data/cocktails";
 import { ingredientById } from "@/data/ingredients";
@@ -76,7 +77,7 @@ export interface PrintChange {
   to: number | null;
 }
 export interface PrintStatus {
-  last: { at: string; by: string | null; lang: "tr" | "en"; paper: "world" | "light" | "elsewhere" } | null;
+  last: { at: string; by: string | null; lang: Lang; paper: "world" | "light" | "elsewhere" } | null;
   changes: PrintChange[];
 }
 

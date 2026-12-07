@@ -1,10 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { LANG, tx } from "@/lib/i18n";
+import type { Lang } from "@/lib/types";
 
 const T = {
   tr: { menu: "Menü", suggest: "Bana öner", atelier: "Kendi kokteylin", prefs: "Tercihler" },
   en: { menu: "Menu", suggest: "Suggest", atelier: "Your cocktail", prefs: "Preferences" },
+  ru: { menu: "Меню", suggest: "Совет", atelier: "Свой коктейль", prefs: "Выбор" },
+  de: { menu: "Karte", suggest: "Vorschlag", atelier: "Eigener Drink", prefs: "Vorlieben" },
+  ar: { menu: "القائمة", suggest: "اقترح", atelier: "كوكتيلك", prefs: "التفضيلات" },
+  fr: { menu: "Carte", suggest: "Suggestion", atelier: "Votre cocktail", prefs: "Préférences" },
+  es: { menu: "Carta", suggest: "Sugerir", atelier: "Su cóctel", prefs: "Preferencias" },
 };
 
 const I = {
@@ -23,20 +30,24 @@ export function GuestDock({
   lang,
   langHref,
   langLabel,
+  langMenu,
   suggest,
   atelierHref,
   menuHref,
 }: {
-  lang: "tr" | "en";
+  lang: Lang;
+  /** two languages: a link to the other one */
   langHref?: string;
   langLabel?: string;
+  /** more than two: open the language list at the top of the page (VenueFrame's `.venue-langmenu`) */
+  langMenu?: boolean;
   suggest: boolean;
   /** the Atelier, when the bar's menu offers it (a plain link: it is its own page, never a sheet over the menu) */
   atelierHref?: string;
   /** off the menu page (the Atelier): "Menu" goes back to it, and the preferences live there */
   menuHref?: string;
 }) {
-  const t = T[lang];
+  const t = tx(T, lang);
   const icon = (k: keyof typeof I) => (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
       <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -75,7 +86,22 @@ export function GuestDock({
           <span>{t.prefs}</span>
         </button>
       )}
-      {langHref && (
+      {langMenu && (
+        <button
+          className="gd-lang"
+          aria-label={LANG[lang].native}
+          onClick={() => {
+            const menu = document.querySelector<HTMLDetailsElement>(".venue-langmenu");
+            if (!menu) return;
+            menu.open = true;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            menu.querySelector<HTMLElement>("nav a")?.focus({ preventScroll: true });
+          }}
+        >
+          <b>{LANG[lang].code}</b>
+        </button>
+      )}
+      {!langMenu && langHref && (
         <Link href={langHref} replace className="gd-lang">
           <b>{langLabel}</b>
         </Link>

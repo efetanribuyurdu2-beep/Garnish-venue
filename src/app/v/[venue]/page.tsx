@@ -9,7 +9,7 @@ import { Recommender } from "@/components/Recommender";
 import { demoNeighbours } from "@/repo/demo";
 import { VenueFrame } from "@/components/VenueFrame";
 import { worldById } from "@/data/worlds";
-import { brandLang, pick, t } from "@/lib/i18n";
+import { brandLang, LANG, pick, t } from "@/lib/i18n";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import { menuView } from "@/lib/view";
 import { HEAD, JA_SECTIONS } from "@/lib/worldMenu";
@@ -94,7 +94,7 @@ export default async function VenuePage({ params, searchParams }: { params: Para
               chosen: t("chosen", lang),
               close: t("close", lang),
               without: t("without", lang),
-              design: lang === "tr" ? "Tasarlamaya başla" : "Start designing",
+              design: t("startDesign", lang),
             }}
           />
           {legend.length > 0 && (
@@ -127,7 +127,8 @@ export default async function VenuePage({ params, searchParams }: { params: Para
         suggest={cocktails >= 3}
         atelierHref={atelierHref}
         langHref={other ? `/v/${v.slug}?${new URLSearchParams({ ...keep, lang: other })}` : undefined}
-        langLabel={other?.toUpperCase()}
+        langLabel={other && LANG[other].code}
+        langMenu={v.languages.length > 2}
       />
     </VenueFrame>
   );

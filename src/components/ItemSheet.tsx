@@ -2,13 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { dir } from "@/lib/i18n";
+import type { Lang } from "@/lib/types";
 
 /**
  * A drink opened from the menu slides up over it (an intercepted route), so
  * closing returns the guest to the same place in the menu. Opened directly
  * (shared link, refresh), the same drink is a full page instead.
  */
-export function ItemSheet({ world, palette, closeLabel, children }: { world: string; palette: string; closeLabel: string; children: React.ReactNode }) {
+export function ItemSheet({ world, palette, lang, closeLabel, children }: { world: string; palette: string; lang: Lang; closeLabel: string; children: React.ReactNode }) {
   const router = useRouter();
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -23,7 +25,7 @@ export function ItemSheet({ world, palette, closeLabel, children }: { world: str
     };
   }, [router]);
   return (
-    <div className="gi-sheet-root venue-sheet" data-world={world} data-palette={palette}>
+    <div className="gi-sheet-root venue-sheet" data-world={world} data-palette={palette} lang={lang} dir={dir(lang)}>
       <div className="gi-scrim" onClick={() => router.back()} aria-hidden />
       <div className="gi-sheet" role="dialog" aria-modal="true" tabIndex={-1} ref={panel}>
         <span className="gi-grip" aria-hidden />
