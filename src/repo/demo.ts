@@ -15,6 +15,7 @@ import type { MenuItem, MenuSection, Photo, Venue, VenueMenu } from "@/domain/ty
 import { analyse } from "@/lib/balance";
 import { atelierLine } from "@/lib/atelier";
 import type { Cocktail, L, WorldId } from "@/lib/types";
+import { LANGS } from "@/lib/i18n";
 import { illustrativePhoto } from "@/lib/photos";
 import { HEAD } from "@/lib/worldMenu";
 import { isZeroCocktail } from "@/lib/zero";
@@ -205,7 +206,7 @@ function demoVenue(world: WorldId): VenueMenu {
     world,
     palette: "noir",
     currency: "TRY",
-    languages: ["tr", "en"],
+    languages: [...LANGS],
     footer: HEAD[world].foot,
     serviceNote: l("Fiyatlara KDV dahildir. Servis ücreti alınmaz.", "Prices include VAT. No service charge."),
   };

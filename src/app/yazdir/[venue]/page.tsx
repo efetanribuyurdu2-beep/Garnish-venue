@@ -6,6 +6,7 @@ import { LogoMark } from "@/components/Logo";
 import { PrintBar } from "@/components/PrintBar";
 import { ingredientById } from "@/data/ingredients";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
+import "@/lib/library";
 import { brandLang, isLang, LANG, locale, money, nameLang, percent, pick, tx } from "@/lib/i18n";
 import { allergenById } from "@/lib/allergens";
 import { isAtelierLine } from "@/lib/atelier";

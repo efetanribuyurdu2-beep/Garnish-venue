@@ -5,7 +5,7 @@ import { GuestDock } from "@/components/GuestDock";
 import { VenueFrame } from "@/components/VenueFrame";
 import { ALLERGENS } from "@/lib/allergens";
 import { ATELIER_INTRO, atelierLineOf, shelfOf } from "@/lib/atelier";
-import { LANG, money, pick, t } from "@/lib/i18n";
+import { LANG, localise, money, pick, t } from "@/lib/i18n";
 import { Tally } from "@/components/Tally";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import type { L } from "@/lib/types";
@@ -29,7 +29,14 @@ export default async function AtelierPage({ params, searchParams }: { params: Pa
   const line = atelierLineOf(menu);
   if (!line) notFound();
   const v = menu.venue;
-  const shelf = shelfOf(menu);
+  // the client picks these names itself: give it the guest's and the bar's language from the library
+  const langs = [lang, v.languages[0]];
+  const raw = shelfOf(menu);
+  const shelf = {
+    ...raw,
+    bottles: raw.bottles.map((b) => ({ ...b, name: localise(b.name, langs) })),
+    garnishes: raw.garnishes.map((g) => ({ ...g, name: localise(g.name, langs) })),
+  };
   const present = new Set([...shelf.bottles.flatMap((b) => b.allergens), ...shelf.garnishes.flatMap((g) => g.allergens)]);
   const allergenNames: Record<string, L> = Object.fromEntries(ALLERGENS.filter((a) => present.has(a.id)).map((a) => [a.id, a.name]));
   const other = v.languages.find((l) => l !== lang);
@@ -48,7 +55,7 @@ export default async function AtelierPage({ params, searchParams }: { params: Pa
             lang={lang}
             barLang={v.languages[0]}
             venueName={v.name}
-            lineName={line.name}
+            lineName={localise(line.name, langs)}
             price={money(line.price, v.currency, lang)}
             intro={pick(ATELIER_INTRO[world], lang)}
             base={`/v/${v.slug}`}

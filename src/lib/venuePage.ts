@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { WORLDS } from "@/data/worlds";
 import { draftParam, getVenueMenu } from "@/repo";
 import { demoForWorld, isDemoSlug } from "@/repo/demo";
+import "./library";
 import { readLang } from "./i18n";
 import type { WorldId } from "./types";
 

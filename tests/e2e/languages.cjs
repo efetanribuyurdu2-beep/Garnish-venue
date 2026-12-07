@@ -111,6 +111,7 @@ const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   await d.goto(`${BASE}/v/${SLUG}?lang=de`, { waitUntil: 'networkidle' });
   ok((await d.locator('.rc-invite').textContent()).includes('Unentschlossen'), 'the suggestion card is German');
   ok((await d.locator('.gm-price').first().textContent()).includes('₺'), 'prices keep the lira');
+  ok(/die lese/i.test(await d.locator('body').innerText()), "the bar's lines copied from the library read in German (Die Lese)");
   await d.waitForTimeout(3000);
   await d.close({ runBeforeUnload: true });
 
@@ -118,6 +119,7 @@ const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   await owner.goto(`${BASE}/yazdir/${SLUG}?lang=de`, { waitUntil: 'networkidle' });
   ok((await owner.locator('.pr-doc').getAttribute('lang')) === 'de', 'the printed list is German');
   ok((await owner.locator('.pr-doc').textContent()).includes('Preise gültig ab'), 'with the German validity line');
+  ok((await owner.locator('.pr-doc').textContent()).includes('Zitronensaft'), 'and German ingredients from the library');
   const langChips = await owner.locator('.pr-bar .chip[lang]').allTextContents().catch(() => []);
   ok(langChips.length === 5 || (await owner.locator('a.chip[lang]').count()) === 5, 'one button per language of the bar');
   await owner.evaluate(() => { window.print = () => {}; });
@@ -135,10 +137,16 @@ const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth 
   ok(langs.ru >= 1 || langs.tr >= 1, 'the phone visit counted in its first language');
   ok(s.tables.some((t) => t.table === '4'), 'table 4 is remembered across the language switch');
 
-  // ── a two-language bar keeps its two buttons
+  // ── the demo bars speak all seven, with the library translated
   const two = await page(ctx);
   await two.goto(`${BASE}/v/le-grand-bar`, { waitUntil: 'networkidle' });
-  ok(await two.locator('.venue-langs a').count() === 2 && await two.locator('.venue-langmenu').count() === 0, 'a demo bar keeps TR / EN');
+  ok(await two.locator('.venue-langmenu a').count() >= 6, 'a demo bar lists the seven languages');
+  await two.goto(`${BASE}/v/le-grand-bar?lang=ru`, { waitUntil: 'networkidle' });
+  const ruText = await two.locator('body').innerText();
+  ok(/Классика/i.test(ruText) && /Лондонский сухой джин/i.test(ruText), 'the demo menu in Russian: headings and ingredients from the library');
+  await two.goto(`${BASE}/v/garnish-meyhanesi?lang=ar`, { waitUntil: 'networkidle' });
+  const arText = await two.locator('body').innerText();
+  ok(/مزة باردة/.test(arText), 'the meyhane in Arabic: its cold meze heading');
   await two.close();
 
   ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
