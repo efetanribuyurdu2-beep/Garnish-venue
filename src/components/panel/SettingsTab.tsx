@@ -6,6 +6,7 @@ import { PALETTES, WORLDS } from "@/data/worlds";
 import { saveVenue, type PanelVenue, type Workspace } from "@/lib/panel/db";
 import { WORLD_LINE } from "@/lib/panel/labels";
 import { LANG, LANGS } from "@/lib/i18n";
+import { TranslateBar, useTranslate, type TField } from "@/components/panel/Translate";
 import type { L, Lang } from "@/lib/types";
 
 const blank = (l?: L): L => Object.fromEntries(LANGS.map((x) => [x, l?.[x] ?? ""])) as L;
@@ -44,6 +45,7 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const hasItems = ws.items.some((i) => i.available);
+  const tr = useTranslate(v.id);
   const set = <K extends keyof typeof f>(k: K, val: (typeof f)[K]) => setF((x) => ({ ...x, [k]: val }));
   const pair = (k: "tagline" | "footer" | "serviceNote", label: string, hint?: string) => (
     <div className="pn-field">
@@ -52,11 +54,14 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
         {LANGS.filter((x) => x === "tr" || f.languages.includes(x)).map((x) => (
           <input
             key={x}
-            className="input"
+            className={`input${tr.mark(k, x) ? " pn-drafted" : ""}`}
             lang={x}
             dir={LANG[x].dir}
             value={f[k][x] ?? ""}
-            onChange={(e) => set(k, { ...f[k], [x]: e.target.value })}
+            onChange={(e) => {
+              tr.unmark(k, x);
+              set(k, { ...f[k], [x]: e.target.value });
+            }}
             placeholder={LANG[x].native}
             aria-label={`${label} (${LANG[x].code})`}
           />
@@ -131,6 +136,16 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
           Türkçe her zaman açık. Seçtiğiniz diller misafirin dil düğmesinde çıkar. Bir satırı o dile çevirmediyseniz misafir İngilizcesini, o da yoksa Türkçesini görür.
         </small>
       </fieldset>
+      <TranslateBar
+        tr={tr}
+        langs={f.languages}
+        fields={[
+          { id: "tagline", label: "Alt başlık", kind: "section", value: f.tagline, set: (l) => setF((x) => ({ ...x, tagline: l })) },
+          { id: "footer", label: "Kapanış cümlesi", kind: "story", value: f.footer, set: (l) => setF((x) => ({ ...x, footer: l })) },
+          { id: "serviceNote", label: "Yasal not", kind: "note", value: f.serviceNote, set: (l) => setF((x) => ({ ...x, serviceNote: l })) },
+        ] satisfies TField[]}
+        hint="Alt başlık, kapanış cümlesi ve yasal notun boş dillerini yapay zekâ taslak olarak yazar; kaydetmeden önce okuyun."
+      />
       {pair("tagline", "Alt başlık", "Menünün en üstünde, adın üstünde durur. Ör. Kokteyl Salonu · Karaköy")}
 
       <fieldset className="pn-field">

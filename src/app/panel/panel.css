@@ -602,3 +602,17 @@ a.pn-item-main:hover { background: color-mix(in srgb, var(--accent) 7%, transpar
   .an-bars li .an-bar-track { grid-column: 1 / -1; grid-row: 2; }
   .an-cols { height: 140px; }
 }
+
+/* ───────────── "Çevir": drafts in the bar's other languages (Translate.tsx) */
+.pn-translate { display: grid; gap: 8px; margin: 0 0 18px; }
+.pn-translate > small { font-size: 0.78rem; color: var(--muted); }
+.pn-translate .pn-row { align-items: center; }
+.pn-inline .pn-msg { flex: 1 1 100%; }
+.pn-drafttag { font-style: normal; font-size: 0.66rem; letter-spacing: 0.12em; padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--pn-warn, #e3a062) 50%, transparent); color: var(--pn-warn, #e3a062); border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+.pn-drafttag[data-source="library"] { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.input.pn-drafted { border-color: color-mix(in srgb, var(--pn-warn, #e3a062) 60%, var(--line)); background-image: linear-gradient(90deg, color-mix(in srgb, var(--pn-warn, #e3a062) 9%, transparent), transparent 60%); }
+.pn-langblock { border: 0; border-top: 1px solid var(--line); margin: 18px 0 0; padding: 16px 0 0; min-width: 0; }
+.pn-langblock legend { padding: 0 10px 0 0; font-size: 1.05rem; font-style: italic; }
+.pn-langblock legend small { font-style: normal; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-inline-start: 6px; }
+.pn-langblock[dir="rtl"] .input { text-align: right; unicode-bidi: plaintext; }
+.pn-stale { margin: 0 0 6px; border-color: var(--pn-warn, #e3a062); background: color-mix(in srgb, var(--pn-warn, #e3a062) 7%, transparent); }

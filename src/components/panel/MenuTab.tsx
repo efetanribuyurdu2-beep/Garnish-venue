@@ -5,7 +5,9 @@ import { useState } from "react";
 import type { MenuItem, MenuSection } from "@/domain/types";
 import { worldById } from "@/data/worlds";
 import { addSection, deleteSection, saveSection, seedWorldMenu, setAvailable, setPositions, type Workspace } from "@/lib/panel/db";
-import { nameLang } from "@/lib/i18n";
+import { LANG, nameLang } from "@/lib/i18n";
+import { keepL } from "@/lib/translate";
+import { useTranslate } from "./Translate";
 import { tl } from "@/lib/panel/labels";
 import type { L } from "@/lib/types";
 import { ItemThumb } from "./ItemThumb";
@@ -29,7 +31,10 @@ export function MenuTab({ ws, reload, canEdit }: { ws: Workspace; reload: () => 
   const [busy, setBusy] = useState("");
   const [newTitle, setNewTitle] = useState({ tr: "", en: "" });
   const [editing, setEditing] = useState<string | null>(null);
-  const [draft, setDraft] = useState({ tr: "", en: "" });
+  const [draft, setDraft] = useState<L>({ tr: "", en: "" });
+  const tr = useTranslate(ws.venue.id);
+  const langs = ws.venue.languages;
+  const extras = langs.filter((x) => x !== "tr" && x !== "en");
   const sections = [...ws.sections].sort((a, b) => a.position - b.position);
   const itemsOf = (s: MenuSection) => ws.items.filter((i) => i.sectionId === s.id).sort((a, b) => a.position - b.position);
   const run = async (key: string, fn: () => Promise<unknown>) => {
@@ -95,15 +100,36 @@ export function MenuTab({ ws, reload, canEdit }: { ws: Workspace; reload: () => 
                   className="pn-inline"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    run(s.id, () => saveSection(s.id, { title: { tr: draft.tr.trim(), en: (draft.en || draft.tr).trim() } })).then(() => setEditing(null));
+                    run(s.id, () => saveSection(s.id, { title: keepL(draft, langs) })).then(() => setEditing(null));
                   }}
                 >
                   <input className="input" value={draft.tr} onChange={(e) => setDraft({ ...draft, tr: e.target.value })} aria-label="Bölüm adı (TR)" required />
                   <input className="input" value={draft.en} onChange={(e) => setDraft({ ...draft, en: e.target.value })} aria-label="Bölüm adı (EN)" placeholder="English" />
+                  {extras.map((x) => (
+                    <input
+                      key={x}
+                      className={`input${tr.mark("title", x) ? " pn-drafted" : ""}`}
+                      lang={x}
+                      dir={LANG[x].dir}
+                      value={draft[x] ?? ""}
+                      onChange={(e) => {
+                        tr.unmark("title", x);
+                        setDraft({ ...draft, [x]: e.target.value });
+                      }}
+                      aria-label={`Bölüm adı (${LANG[x].code})`}
+                      placeholder={LANG[x].native}
+                    />
+                  ))}
+                  {tr.configured && extras.length > 0 && (
+                    <button type="button" className="pn-link" disabled={tr.busy} onClick={() => tr.run([{ id: "title", label: "Bölüm adı", kind: "section", value: draft, set: setDraft }], langs)}>
+                      {tr.busy ? "Çevriliyor…" : "Çevir"}
+                    </button>
+                  )}
                   <button className="btn small">Kaydet</button>
                   <button type="button" className="pn-link" onClick={() => setEditing(null)}>
                     Vazgeç
                   </button>
+                  {tr.msg && <p className={`pn-msg ${tr.msg.kind}`} role="status">{tr.msg.text}</p>}
                 </form>
               ) : (
                 <>
@@ -122,7 +148,7 @@ export function MenuTab({ ws, reload, canEdit }: { ws: Workspace; reload: () => 
                         className="pn-link"
                         onClick={() => {
                           setEditing(s.id);
-                          setDraft({ tr: s.title.tr, en: s.title.en });
+                          setDraft({ ...s.title });
                         }}
                       >
                         Adını değiştir

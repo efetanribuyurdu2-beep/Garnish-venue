@@ -22,6 +22,9 @@ const SAME = new Set(
   [...INGREDIENTS.map((i) => i.name), ...COCKTAILS.map((c) => c.name), ...Object.values(GARNISHES)].filter((n) => n.tr === n.en).map((n) => n.en),
 );
 
+/** a library name that reads the same in every language (Negroni, Campari): nothing to translate */
+export const sameEverywhere = (en: string) => SAME.has(en.trim());
+
 export function libraryText(en: string, lang: MoreLang): string | undefined {
   const table = TABLES[lang];
   const whole = table[en.trim()];

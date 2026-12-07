@@ -14,6 +14,7 @@ import { isZeroCocktail } from "@/lib/zero";
 import { atelierLine } from "@/lib/atelier";
 import { shownOf, type PrintStatus, type Shown } from "@/lib/compliance";
 import { DEFAULT_SETTINGS, type CostSettings, type IngredientCost, type ItemCost } from "@/lib/cost";
+import type { Ask, Drafted } from "@/lib/translate";
 
 export type Role = "owner" | "manager" | "staff";
 export type PanelVenue = Venue & { published: boolean };
@@ -425,4 +426,32 @@ export async function loadStats(venueId: string, days: number): Promise<VenueSta
     throw new Error(error.message);
   }
   return data as VenueStats;
+}
+
+// ───────────── "Çevir": drafts of the bar's own texts (src/app/api/cevir)
+const TRANSLATE_ERR: Record<string, string> = {
+  not_configured: "Otomatik çeviri henüz açık değil.",
+  not_allowed: "Çeviriyi yalnızca barın sahibi ve yöneticileri kullanabilir.",
+  bad_request: "Bu metinler çevrilemedi. Uzun bir metni kısaltıp yeniden deneyin.",
+  too_many: "Bir saatte çok sayıda çeviri istendi. Biraz sonra yeniden deneyin.",
+  busy: "Çeviri hizmeti şu an yoğun. Bir dakika sonra yeniden deneyin.",
+  refused: "Bu metin otomatik çevrilemedi. Elle yazabilirsiniz.",
+  too_long: "Metinler çok uzun. Birkaç alanı ayrı ayrı çevirin.",
+  failed: "Çeviri yapılamadı. Yeniden deneyin.",
+  signed_out: "Oturumunuz kapanmış. Yeniden giriş yapın.",
+};
+export async function translateConfigured(): Promise<boolean> {
+  const r = await fetch("/api/cevir").catch(() => null);
+  return Boolean(r?.ok && ((await r.json().catch(() => ({}))) as { configured?: boolean }).configured);
+}
+export async function translateTexts(venueId: string, texts: Ask[]): Promise<Drafted[]> {
+  const { data } = await db().auth.getSession();
+  const r = await fetch("/api/cevir", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
+    body: JSON.stringify({ venue: venueId, texts }),
+  }).catch(() => null);
+  const j = r ? ((await r.json().catch(() => ({}))) as { drafts?: Drafted[]; error?: string }) : {};
+  if (!r?.ok || !j.drafts) throw new Error(TRANSLATE_ERR[j.error ?? "failed"] ?? TRANSLATE_ERR.failed);
+  return j.drafts;
 }
