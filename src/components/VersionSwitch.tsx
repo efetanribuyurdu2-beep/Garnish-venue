@@ -1,5 +1,6 @@
 "use client";
 
+import { tally } from "@/lib/tally";
 import { useRef, useState } from "react";
 import { AllergenIcon } from "./AllergenIcon";
 
@@ -21,11 +22,14 @@ export function VersionSwitch({
   initial = 0,
   text,
   alt,
+  item,
 }: {
   versions: VersionView[];
   initial?: number;
   text: { inside: string; allergens: string; noAllergens: string };
   alt?: { label: string; price: string };
+  /** the menu line, to count a switch to its alcohol-free version */
+  item?: string;
 }) {
   const [k, setK] = useState(initial);
   const card = useRef<HTMLDivElement>(null);
@@ -33,6 +37,7 @@ export function VersionSwitch({
   // switching keeps the address in step (`?v=zero`, or none for the original), so a refresh or a shared link opens the same version
   const choose = (i: number) => {
     setK(i);
+    if (item && versions[i].key === "zero" && i !== k) tally("view", { item, d: "zero" });
     // the parts of the page drawn for both versions (description, taste) follow the chosen one
     const page = card.current?.closest<HTMLElement>(".gi");
     if (page) page.dataset.version = versions[i].key;

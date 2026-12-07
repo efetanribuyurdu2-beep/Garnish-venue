@@ -396,3 +396,32 @@ export async function saveItemCost(venueId: string, itemId: string, cost: number
   if (cost === undefined && altCost === undefined) must(await db().from("item_costs").delete().eq("item_id", itemId));
   else must(await db().from("item_costs").upsert({ item_id: itemId, venue_id: venueId, cost: cost ?? null, alt_cost: altCost ?? null }));
 }
+
+// ───────────── menu analytics (0009_analytics.sql): owners and managers only
+export interface VenueStats {
+  days: number;
+  since: string;
+  first: string | null; // the bar's first counted event ever
+  visits: number;
+  qr: number;
+  views: number;
+  viewers: number;
+  prev: { visits: number; views: number };
+  daily: { day: string; visits: number; views: number }[];
+  heat: { dow: number; hour: number; visits: number }[]; // ISO weekday 1 = Monday, Istanbul time
+  items: { item: string; views: number; zero: number; visits: number }[];
+  tables: { table: string; visits: number }[];
+  langs: { lang: string; visits: number }[];
+  prefs: { pref: string; visits: number }[];
+  moods: { mood: string; n: number }[];
+  atelier: { visits: number; shown: number };
+}
+/** null: the database has no 0009 yet */
+export async function loadStats(venueId: string, days: number): Promise<VenueStats | null> {
+  const { data, error } = await db().rpc("venue_stats", { p_venue: venueId, p_days: days });
+  if (error) {
+    if (error.code === "PGRST202" || error.code === "42883") return null;
+    throw new Error(error.message);
+  }
+  return data as VenueStats;
+}

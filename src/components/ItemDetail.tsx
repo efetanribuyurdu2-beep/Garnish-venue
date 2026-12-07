@@ -96,6 +96,7 @@ export function ItemDetail({ it, venue, lang, world, section, version: asked }: 
         )}
         {it.story && <p className="gi-story">{pick(it.story, lang)}</p>}
         <VersionSwitch
+          item={it.id}
           versions={versions}
           initial={initial}
           alt={d.alt}

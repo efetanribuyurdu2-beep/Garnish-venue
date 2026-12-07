@@ -6,6 +6,7 @@ import { VenueFrame } from "@/components/VenueFrame";
 import { ALLERGENS } from "@/lib/allergens";
 import { ATELIER_INTRO, atelierLineOf, shelfOf } from "@/lib/atelier";
 import { money, pick } from "@/lib/i18n";
+import { Tally } from "@/components/Tally";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import type { L } from "@/lib/types";
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
  */
 export default async function AtelierPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { venue: slug } = await params;
-  const { menu, lang, world, keep, query } = await loadVenue(slug, searchParams);
+  const { menu, lang, world, keep, query, track } = await loadVenue(slug, searchParams);
   const line = atelierLineOf(menu);
   if (!line) notFound();
   const v = menu.venue;
@@ -33,7 +34,8 @@ export default async function AtelierPage({ params, searchParams }: { params: Pa
   const allergenNames: Record<string, L> = Object.fromEntries(ALLERGENS.filter((a) => present.has(a.id)).map((a) => [a.id, a.name]));
   const other = v.languages.find((l) => l !== lang);
   return (
-    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/atelier`} keep={keep} draft={menu.draft}>
+    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}/atelier`} keep={keep} draft={menu.draft} counted={track}>
+      {track && <Tally slug={v.slug} base={`/v/${v.slug}`} lang={lang} page="atelier" />}
       <div className={`wmenu wmenu-${world}`}>
         <article className="wm-card at-card">
           <span className="wm-corner tl" aria-hidden />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AllergenIcon } from "@/components/AllergenIcon";
 import { ItemVisual } from "@/components/ItemVisual";
 import { DrinkPhoto } from "@/components/DrinkPhoto";
+import { Tally } from "@/components/Tally";
 import { GuestMenu } from "@/components/GuestMenu";
 import { GuestDock } from "@/components/GuestDock";
 import { Recommender } from "@/components/Recommender";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
 
 export default async function VenuePage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { venue: slug } = await params;
-  const { menu, lang, world, keep, query } = await loadVenue(slug, searchParams);
+  const { menu, lang, world, keep, query, track } = await loadVenue(slug, searchParams);
   const v = menu.venue;
   const w = worldById(world);
   const sections = menuView(menu, lang, world);
@@ -52,7 +53,8 @@ export default async function VenuePage({ params, searchParams }: { params: Para
   // the key covers both versions of each drink: with "alcohol-free only" the menu shows the 0% recipe's allergens
   const legend = [...new Map(sections.flatMap((s) => s.items.flatMap((i) => [...i.allergens, ...(i.zeroVersion?.allergens ?? [])].map((a) => [a.id, a] as const)))).values()];
   return (
-    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}`} keep={keep} demo={demoNeighbours(slug)} illustrative={menu.items.some((i) => i.photo?.illustrative)} draft={menu.draft}>
+    <VenueFrame venue={v} world={world} lang={lang} path={`/v/${v.slug}`} keep={keep} demo={demoNeighbours(slug)} illustrative={menu.items.some((i) => i.photo?.illustrative)} draft={menu.draft} counted={track}>
+      {track && <Tally slug={v.slug} base={`/v/${v.slug}`} lang={lang} page="menu" />}
       <div className={`wmenu wmenu-${world}`}>
         <article className="wm-card gm-card">
           <span className="wm-corner tl" aria-hidden />

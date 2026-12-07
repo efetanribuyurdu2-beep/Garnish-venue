@@ -1,5 +1,6 @@
 "use client";
 
+import { tally } from "@/lib/tally";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { itemHref, recommend } from "@/lib/guestChoice";
@@ -110,7 +111,10 @@ export function Recommender({ sections, lang, base, query }: { sections: Section
             <>
               <div className="rc-moods">
                 {MOODS.map((m) => (
-                  <button key={m.id} className={`rc-mood rc-${m.id}`} onClick={() => setMood(m)}>
+                  <button key={m.id} className={`rc-mood rc-${m.id}`} onClick={() => {
+                      setMood(m);
+                      tally("suggest", { d: m.id });
+                    }}>
                     <strong>{pick(m.name, lang)}</strong>
                     <small>{pick(m.hint, lang)}</small>
                   </button>

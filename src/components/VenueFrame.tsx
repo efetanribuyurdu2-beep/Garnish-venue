@@ -19,6 +19,7 @@ export function VenueFrame({
   demo,
   illustrative,
   draft,
+  counted,
 }: {
   venue: Venue;
   world: WorldId;
@@ -32,6 +33,8 @@ export function VenueFrame({
   demo?: { prev: { slug: string; name: string }; next: { slug: string; name: string } };
   /** opened through a draft preview link: say that guests cannot see it yet */
   draft?: { until: string };
+  /** a real bar's page, counted anonymously (src/lib/tally.ts): say so */
+  counted?: boolean;
 }) {
   const q = (l: Lang) => "?" + new URLSearchParams({ ...keep, lang: l }).toString();
   const until = draft && new Date(draft.until).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
@@ -85,6 +88,7 @@ export function VenueFrame({
         {venue.serviceNote && <p>{venue.serviceNote[lang]}</p>}
         <p>{t("estimate", lang)}</p>
         <p>{t("printed", lang)}</p>
+        {counted && <p>{lang === "tr" ? "Menünün kullanımı anonim olarak sayılır; kişisel veri tutulmaz." : "Use of this menu is counted anonymously; no personal data is kept."}</p>}
         {illustrative && <p>{lang === "tr" ? "Fotoğraflar temsilidir." : "Photographs are illustrative."}</p>}
         <a className="venue-powered" href="/" aria-label="Garnish">
           <LogoMark size={22} /> {t("poweredBy", lang)}

@@ -25,7 +25,9 @@ export async function loadVenue(slug: string, search: Search) {
   // a draft preview link travels with every link on the page (drinks, Atelier, language)
   const keep: Record<string, string> = { ...(preview ? { world: preview } : {}), ...(menu.draft ? { taslak: menu.draft.token } : {}) };
   const query = "?" + new URLSearchParams({ ...keep, lang }).toString();
-  return { menu, lang, world, keep, query };
+  // only a real, published bar counts its guests (src/lib/tally.ts): never a demo bar or a draft preview
+  const track = !isDemoSlug(slug) && slug !== "demo" && !menu.draft;
+  return { menu, lang, world, keep, query, track };
 }
 
 /** For generateMetadata: the menu a page shows (a draft too), and robots kept out of drafts. */

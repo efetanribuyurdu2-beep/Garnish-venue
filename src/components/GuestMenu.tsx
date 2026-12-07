@@ -1,5 +1,6 @@
 "use client";
 
+import { tally } from "@/lib/tally";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { itemHref, shownVersion } from "@/lib/guestChoice";
@@ -79,6 +80,7 @@ export function GuestMenu({
   }, []);
   const setBigSaved = (v: boolean) => {
     setBig(v);
+    if (v) tally("prefs", { d: "large" });
     try {
       localStorage.setItem(BIG_KEY, v ? "1" : "0");
     } catch {}

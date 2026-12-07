@@ -1,5 +1,6 @@
 "use client";
 
+import { tally } from "@/lib/tally";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Shelf } from "@/lib/atelier";
 import {
@@ -273,6 +274,7 @@ export function Atelier(p: AtelierProps) {
       localStorage.setItem(storeKey, JSON.stringify(next));
     } catch {}
     setShownAt(new Date());
+    if (d) tally("atelier", { d: d.frame });
     card.current?.showModal();
   };
   const forget = (i: number) => {
