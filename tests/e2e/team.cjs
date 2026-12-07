@@ -103,7 +103,7 @@ async function signIn(p, email) {
   ok((await owner.locator('.pn-member', { hasText: mail('barman') }).textContent()).includes('Yönetici'), 'the owner makes them a manager');
   await barman.reload();
   await barman.locator('.pn-tabs').waitFor();
-  ok((await barman.locator('.pn-tabs button').count()) === 6, 'the manager now sees every tab, the team too');
+  ok((await barman.locator('.pn-tabs button').count()) === 7, 'the manager now sees every tab, the team and analytics too');
   await barman.getByRole('button', { name: 'Ekip' }).click();
   await barman.locator('.pn-member').first().waitFor();
   ok(await barman.getByPlaceholder('barmen@ornek.com').count() === 0, 'managers see the team but cannot invite');
