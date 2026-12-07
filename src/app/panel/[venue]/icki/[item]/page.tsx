@@ -14,11 +14,13 @@ import { ALLERGENS } from "@/lib/allergens";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
 import { CostPeek, useCosts } from "@/components/panel/CostTab";
 import { KIND_LABEL, STYLES } from "@/lib/itemLook";
-import { nameLang, percent } from "@/lib/i18n";
+import { LANGS, nameLang, percent } from "@/lib/i18n";
 import { changesContent } from "@/lib/compliance";
 import { db, deleteItem, loadWorkspace, saveItem, verifyItems, type Workspace } from "@/lib/panel/db";
 import { GLASS_LABEL, ICE_LABEL, METHOD_LABEL, kurusToTl, slugify, tl, tlToKurus } from "@/lib/panel/labels";
 import { uploadDrinkPhoto } from "@/lib/photoUpload";
+import { keepL } from "@/lib/translate";
+import { DraftTag, OtherLanguages, useTranslate, type TField } from "@/components/panel/Translate";
 import type { Glass, Ice, IngredientCategory, L, Method, Part } from "@/lib/types";
 
 const CATS = Object.keys(CATEGORY_LABEL) as IngredientCategory[];
@@ -63,7 +65,8 @@ const detailsFrom = (d?: ItemDetails): DetailsDraft => ({
   plate: d?.plate ?? "",
   color: d?.color,
 });
-const pair = (l: L) => (l.tr.trim() || l.en.trim() ? { tr: l.tr.trim(), en: (l.en || l.tr).trim() } : undefined);
+// keeps every language the bar wrote (Russian, Arabic…), not only Turkish and English
+const pair = (l: L) => (l.tr.trim() || l.en.trim() ? keepL(l, LANGS) : undefined);
 function detailsTo(x: DetailsDraft, kind: ItemKind): ItemDetails {
   const alt = tlToKurus(x.altPrice);
   const out: ItemDetails = {};
@@ -129,6 +132,7 @@ export default function ItemEditor() {
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
   const { costs } = useCosts(venueId);
+  const tr = useTranslate(venueId);
 
   useEffect(() => {
     loadWorkspace(venueId).then((w) => {
@@ -170,6 +174,7 @@ export default function ItemEditor() {
   if (!isNew && !ws.items.some((i) => i.id === itemId)) return <div className="pn-empty"><h1>İçki bulunamadı</h1></div>;
 
   const world = ws.venue.world;
+  const langs = ws.venue.languages;
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => (x ? { ...x, [k]: v } : x));
   const setDet = (p: Partial<DetailsDraft>) => setD((x) => (x ? { ...x, details: { ...x.details, ...p } } : x));
   const setKind = (k: ItemKind) =>
@@ -244,6 +249,21 @@ export default function ItemEditor() {
   ].filter(Boolean) as string[];
 
   const existing = ws.items.find((i) => i.id === itemId);
+  // the texts "Diğer diller" shows and "Çevir" drafts
+  const texts: TField[] = ([
+    { id: "name", label: "Adı", kind: "name", value: d.name, set: (l: L) => set("name", l), base: existing?.name },
+    { id: "description", label: "Kısa açıklama", kind: "description", value: d.description, set: (l: L) => set("description", l), base: existing?.description },
+    { id: "story", label: "Hikâyesi", kind: "story", value: d.story, set: (l: L) => set("story", l), multiline: true, base: existing?.story },
+    ...(cocktail
+      ? []
+      : ([
+          { id: "origin", label: "Köken", kind: "description", value: d.details.origin, set: (l: L) => setDet({ origin: l }), base: existing?.details?.origin },
+          { id: "serving", label: "Servis", kind: "short", value: d.details.serving, set: (l: L) => setDet({ serving: l }), base: existing?.details?.serving },
+          { id: "altLabel", label: "İkinci boyun adı", kind: "short", value: d.details.altLabel, set: (l: L) => setDet({ altLabel: l }), base: existing?.details?.alt?.label },
+        ] satisfies TField[])),
+  ] satisfies TField[]).filter((f) => f.value.tr.trim() || f.value.en.trim() || f.id === "name");
+  /** an English input: the draft tag and its class, cleared when the bar types */
+  const en = (id: string) => ({ className: `input${tr.mark(id, "en") ? " pn-drafted" : ""}`, onInput: () => tr.unmark(id, "en") });
   // what is saved; also what tells whether saving drops the line's confirmation
   const toItem = (): Partial<MenuItem> & { venueId: string } => {
     const sectionItems = ws.items.filter((i) => i.sectionId === d.sectionId && i.id !== itemId);
@@ -252,9 +272,9 @@ export default function ItemEditor() {
       venueId,
       sectionId: d.sectionId,
       slug,
-      name: { tr: d.name.tr.trim(), en: (d.name.en || d.name.tr).trim() },
-      description: { tr: d.description.tr.trim(), en: (d.description.en || d.description.tr).trim() },
-      story: d.story.tr.trim() || d.story.en.trim() ? { tr: d.story.tr.trim(), en: (d.story.en || d.story.tr).trim() } : undefined,
+      name: keepL(d.name, langs),
+      description: keepL(d.description, langs),
+      story: d.story.tr.trim() || d.story.en.trim() ? keepL(d.story, langs) : undefined,
       price: priceK,
       zeroPrice: cocktail ? zeroK : undefined,
       kind: d.kind,
@@ -395,8 +415,8 @@ export default function ItemEditor() {
                 <input className="input" value={d.name.tr} onChange={(e) => set("name", { ...d.name, tr: e.target.value })} placeholder="Türkçe" />
               </label>
               <label className="pn-field">
-                <span>Adı (İngilizce)</span>
-                <input className="input" value={d.name.en} onChange={(e) => set("name", { ...d.name, en: e.target.value })} placeholder="Aynıysa boş bırakın" />
+                <span>Adı (İngilizce) <DraftTag source={tr.mark("name", "en")} /></span>
+                <input {...en("name")} value={d.name.en} onChange={(e) => set("name", { ...d.name, en: e.target.value })} placeholder="Aynıysa boş bırakın" />
               </label>
             </div>
             <div className="pn-field">
@@ -407,17 +427,18 @@ export default function ItemEditor() {
                     Reçeteden yaz
                   </button>
                 )}
+                <DraftTag source={tr.mark("description", "en")} />
               </span>
               <div className="pn-pair">
                 <input className="input" value={d.description.tr} onChange={(e) => set("description", { ...d.description, tr: e.target.value })} placeholder={d.kind === "food" ? "İçindekiler: ör. Süzme yoğurt, sarımsak, dereotu" : d.kind === "wine" ? "Ör. Öküzgözü · Boğazkere" : "Ör. Cin · Campari · Tatlı Vermut"} aria-label="Kısa açıklama (TR)" />
-                <input className="input" value={d.description.en} onChange={(e) => set("description", { ...d.description, en: e.target.value })} placeholder="English" aria-label="Kısa açıklama (EN)" />
+                <input {...en("description")} value={d.description.en} onChange={(e) => set("description", { ...d.description, en: e.target.value })} placeholder="English" aria-label="Kısa açıklama (EN)" />
               </div>
             </div>
             <div className="pn-field">
-              <span>Hikâyesi (içki sayfasında)</span>
+              <span>Hikâyesi (içki sayfasında) <DraftTag source={tr.mark("story", "en")} /></span>
               <div className="pn-pair">
                 <textarea className="input" rows={3} value={d.story.tr} onChange={(e) => set("story", { ...d.story, tr: e.target.value })} placeholder="Bir iki cümle, barın sesiyle" aria-label="Hikâye (TR)" />
-                <textarea className="input" rows={3} value={d.story.en} onChange={(e) => set("story", { ...d.story, en: e.target.value })} placeholder="English" aria-label="Hikâye (EN)" />
+                <textarea {...en("story")} rows={3} value={d.story.en} onChange={(e) => set("story", { ...d.story, en: e.target.value })} placeholder="English" aria-label="Hikâye (EN)" />
               </div>
             </div>
             <div className="pn-grid3">
@@ -503,14 +524,14 @@ export default function ItemEditor() {
                 <span>{d.kind === "food" ? "Köken / not" : d.kind === "wine" ? "Üretici, bölge, yıl" : "Üretici, köken"}</span>
                 <div className="pn-pair">
                   <input className="input" value={d.details.origin.tr} onChange={(e) => setDet({ origin: { ...d.details.origin, tr: e.target.value } })} placeholder={d.kind === "wine" ? "Ör. Kavaklıdere · Elazığ · 2021" : "Türkçe"} aria-label="Köken (TR)" />
-                  <input className="input" value={d.details.origin.en} onChange={(e) => setDet({ origin: { ...d.details.origin, en: e.target.value } })} placeholder="English" aria-label="Köken (EN)" />
+                  <input {...en("origin")} value={d.details.origin.en} onChange={(e) => setDet({ origin: { ...d.details.origin, en: e.target.value } })} placeholder="English" aria-label="Köken (EN)" />
                 </div>
               </div>
               <div className="pn-field">
                 <span>Servis (fiyatın karşılığı)</span>
                 <div className="pn-pair">
                   <input className="input" value={d.details.serving.tr} onChange={(e) => setDet({ serving: { ...d.details.serving, tr: e.target.value } })} placeholder={d.kind === "wine" ? "Ör. Kadeh · 150 ml" : d.kind === "food" ? "Ör. Porsiyon · 2 kişilik" : "Ör. 4 cl"} aria-label="Servis (TR)" />
-                  <input className="input" value={d.details.serving.en} onChange={(e) => setDet({ serving: { ...d.details.serving, en: e.target.value } })} placeholder="English" aria-label="Servis (EN)" />
+                  <input {...en("serving")} value={d.details.serving.en} onChange={(e) => setDet({ serving: { ...d.details.serving, en: e.target.value } })} placeholder="English" aria-label="Servis (EN)" />
                 </div>
               </div>
               <div className="pn-grid3">
@@ -526,12 +547,14 @@ export default function ItemEditor() {
                   <span>İkinci boyun adı</span>
                   <div className="pn-pair pn-pair-tight">
                     <input className="input" value={d.details.altLabel.tr} onChange={(e) => setDet({ altLabel: { ...d.details.altLabel, tr: e.target.value } })} placeholder={d.kind === "wine" ? "Şişe" : "Duble"} aria-label="İkinci boy (TR)" />
-                    <input className="input" value={d.details.altLabel.en} onChange={(e) => setDet({ altLabel: { ...d.details.altLabel, en: e.target.value } })} placeholder={d.kind === "wine" ? "Bottle" : "Double"} aria-label="İkinci boy (EN)" />
+                    <input {...en("altLabel")} value={d.details.altLabel.en} onChange={(e) => setDet({ altLabel: { ...d.details.altLabel, en: e.target.value } })} placeholder={d.kind === "wine" ? "Bottle" : "Double"} aria-label="İkinci boy (EN)" />
                   </div>
                 </div>
               </div>
             </section>
           )}
+
+          <OtherLanguages tr={tr} fields={texts} langs={langs} venueId={venueId} />
 
           {cocktail && (
           <section className="pn-card">
