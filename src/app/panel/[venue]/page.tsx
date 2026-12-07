@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { AnalyticsTab } from "@/components/panel/AnalyticsTab";
 import { ComplianceTab } from "@/components/panel/ComplianceTab";
 import { MenuTab } from "@/components/panel/MenuTab";
 import { PricesTab } from "@/components/panel/PricesTab";
@@ -19,9 +20,10 @@ const ICON: Record<string, React.ReactNode> = {
   ayar: <path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />,
   baski: <path d="M7 8V3h10v5M6 18H4v-8h16v8h-2M7 14h10v7H7z" />,
   denetim: <path d="M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 13.5l2.5 2.5 4.5-5" />,
+  analiz: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   ekip: <path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 010 6.4M18 14.8c2 .8 3.2 2.6 3.5 5.2" />,
 };
-const SHORT: Record<string, string> = { menu: "Menü", fiyat: "Fiyat", ayar: "Ayarlar", baski: "Baskı & QR", denetim: "Denetim", ekip: "Ekip" };
+const SHORT: Record<string, string> = { menu: "Menü", fiyat: "Fiyat", ayar: "Ayarlar", baski: "Baskı & QR", denetim: "Denetim", analiz: "Analiz", ekip: "Ekip" };
 
 const TABS = [
   ["menu", "Menü"],
@@ -29,6 +31,7 @@ const TABS = [
   ["ayar", "Ayarlar"],
   ["baski", "Basılı menü & QR"],
   ["denetim", "Denetim"],
+  ["analiz", "Analiz"],
   ["ekip", "Ekip"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -113,6 +116,7 @@ function VenueView({ ws, reload, tab, go }: { ws: Workspace; reload: () => Promi
       {tab === "ayar" && canEdit && <SettingsTab ws={ws} reload={reload} />}
       {tab === "baski" && canEdit && <PrintTab ws={ws} print={print} />}
       {tab === "denetim" && canEdit && <ComplianceTab ws={ws} reload={reload} print={print} />}
+      {tab === "analiz" && canEdit && <AnalyticsTab ws={ws} />}
       {tab === "ekip" && canEdit && <TeamTab ws={ws} reload={reload} />}
     </div>
   );

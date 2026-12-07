@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { NO_PREFS, type GuestPrefs } from "./guestChoice";
+import { tally } from "./tally";
 
 /**
  * One set of guest preferences per menu, shared by the menu's filter sheet and
@@ -46,7 +47,17 @@ export function useGuestPrefs(menu: string) {
     () => read(menu),
     () => NO_PREFS,
   );
-  const set = useCallback((patch: Partial<GuestPrefs>) => write(menu, { ...read(menu), ...patch }), [menu]);
+  const set = useCallback(
+    (patch: Partial<GuestPrefs>) => {
+      const old = read(menu);
+      const next = { ...old, ...patch };
+      // what the guest switched on is counted (anonymously, on real bars only); switching off is not
+      if (next.zero && !old.zero) tally("prefs", { d: "zero" });
+      next.avoid.filter((a) => !old.avoid.includes(a)).forEach((a) => tally("prefs", { d: a }));
+      write(menu, next);
+    },
+    [menu],
+  );
   return [prefs, set] as const;
 }
 
