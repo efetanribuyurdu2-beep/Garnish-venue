@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LogoMark } from "@/components/Logo";
 import { PrintBar } from "@/components/PrintBar";
+import "@/lib/library";
 import { brandLang, pick } from "@/lib/i18n";
 import { qrSvg } from "@/lib/qr";
 import { HEAD } from "@/lib/worldMenu";

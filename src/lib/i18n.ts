@@ -1,4 +1,4 @@
-import type { L, Lang } from "./types";
+import type { L, Lang, MoreLang } from "./types";
 
 /**
  * The guest languages. Turkish is the bar's own; English is the fallback for
@@ -21,7 +21,36 @@ export const locale = (lang: Lang) => LANG[lang].locale;
 export const dir = (lang: Lang) => LANG[lang].dir;
 
 /** a text in this language, else English, else Turkish */
-export const pick = (l: L | undefined, lang: Lang) => (l ? l[lang] || l.en || l.tr : "");
+/**
+ * The Garnish library (ingredients, cocktails, kitchen, menu headings) is
+ * written in Turkish and English. Its other languages live in server-only
+ * tables keyed by the English text (`src/lib/library.ts` registers them), so a
+ * bar's line copied from the library is translated as long as its English is
+ * unchanged, and the tables never ship to the phone.
+ */
+let library: ((en: string, lang: MoreLang) => string | undefined) | undefined;
+export const registerLibrary = (f: typeof library) => {
+  library = f;
+};
+
+/** this language → the library's translation of the English → English → Turkish */
+export const pick = (l: L | undefined, lang: Lang): string => {
+  if (!l) return "";
+  const own = l[lang];
+  if (own) return own;
+  if (library && l.en && lang !== "tr" && lang !== "en") {
+    const lib = library(l.en, lang);
+    if (lib) return lib;
+  }
+  return l.en || l.tr;
+};
+
+/** `l` with `langs` filled from the library: for text a client component picks itself */
+export const localise = (l: L, langs: Lang[]): L => {
+  const out: L = { ...l };
+  for (const x of langs) if (x !== "tr" && x !== "en" && !out[x]) out[x] = pick(l, x);
+  return out;
+};
 /** a table of texts per language ({ tr: {...}, en: {...}, ru: {...} }): this language's, else English */
 export const tx = <T,>(table: { tr: T; en: T } & Partial<Record<Lang, T>>, lang: Lang): T => table[lang] ?? table.en;
 
