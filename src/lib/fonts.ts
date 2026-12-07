@@ -1,4 +1,4 @@
-import type { WorldId } from "./types";
+import type { Lang, WorldId } from "./types";
 
 /**
  * Google Fonts, per world. One stylesheet with all nine worlds' families was
@@ -28,6 +28,14 @@ const FAMILIES: Record<string, string> = {
   "Ruslan Display": "",
   Aboreto: "",
   Lora: "ital,wght@0,400;0,500;1,400",
+  // partners for Cyrillic and Arabic, where a world's own face has no such letters (SCRIPT below)
+  "Playfair Display": "ital,wght@0,400;0,600;1,400",
+  "Russo One": "",
+  Lobster: "",
+  "Reem Kufi": "wght@400;600",
+  Amiri: "ital,wght@0,400;0,700;1,400",
+  Lalezar: "",
+  "Noto Naskh Arabic": "wght@400;600",
 };
 
 /** the brand wordmark and the default body face: on every page */
@@ -46,9 +54,41 @@ const WORLD: Record<WorldId, string[]> = {
   riviera: ["Aboreto", "Lora", "Exo 2", "Karla", "Poiret One"],
 };
 
-/** the stylesheet address for these worlds' families, or for every family when none are given */
-export function fontsHref(worlds?: WorldId[]) {
-  const names = worlds ? [...new Set([...BASE, ...worlds.flatMap((w) => WORLD[w])])] : Object.keys(FAMILIES);
+/**
+ * Russian and Arabic guest menus: a partner face per world for the letters the world's own face
+ * lacks (Bodoni Moda, Limelight, Kavoon, Aboreto… are Latin only). The browser takes each letter
+ * from the first face that has it, so Latin names keep the world's face. The stacks are in
+ * globals.css ("MORE LANGUAGES"); keep the two in step.
+ */
+const SCRIPT: Partial<Record<Lang, Record<WorldId, string[]>>> = {
+  ru: {
+    maison: ["Playfair Display"],
+    anatolia: ["Cormorant Garamond"],
+    cosmos: ["Russo One"],
+    jazz: [],
+    sakura: [],
+    alchemist: ["Ruslan Display"],
+    tiki: ["Lobster"],
+    boreal: [],
+    riviera: ["Forum"],
+  },
+  ar: {
+    maison: ["Reem Kufi", "Noto Naskh Arabic"],
+    anatolia: ["Noto Naskh Arabic"],
+    cosmos: ["Reem Kufi", "Noto Naskh Arabic"],
+    jazz: ["Reem Kufi", "Noto Naskh Arabic"],
+    sakura: ["Amiri", "Noto Naskh Arabic"],
+    alchemist: ["Noto Naskh Arabic"],
+    tiki: ["Lalezar", "Noto Naskh Arabic"],
+    boreal: ["Reem Kufi", "Noto Naskh Arabic"],
+    riviera: ["Amiri", "Noto Naskh Arabic"],
+  },
+};
+
+/** the stylesheet address for these worlds' families (and the partners a language needs), or for every family when none are given */
+export function fontsHref(worlds?: WorldId[], lang?: Lang) {
+  const script = lang ? SCRIPT[lang] : undefined;
+  const names = worlds ? [...new Set([...BASE, ...worlds.flatMap((w) => [...WORLD[w], ...(script?.[w] ?? [])])])] : Object.keys(FAMILIES);
   const q = names.map((n) => `family=${n.replace(/ /g, "+")}${FAMILIES[n] ? `:${FAMILIES[n]}` : ""}`).join("&");
   return `https://fonts.googleapis.com/css2?${q}&display=swap`;
 }

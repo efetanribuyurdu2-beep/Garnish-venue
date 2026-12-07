@@ -1,12 +1,13 @@
 "use client";
 
+import type { Lang } from "@/lib/types";
 import Link from "next/link";
 import { useState } from "react";
 
 /** What a print records for the panel: which bar, in which language, on which paper (0007_compliance.sql). */
 export interface PrintRecord {
   venueId: string;
-  lang: "tr" | "en";
+  lang: Lang;
   paper: "world" | "light";
 }
 

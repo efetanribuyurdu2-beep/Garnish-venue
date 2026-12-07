@@ -5,7 +5,7 @@ import { GuestDock } from "@/components/GuestDock";
 import { VenueFrame } from "@/components/VenueFrame";
 import { ALLERGENS } from "@/lib/allergens";
 import { ATELIER_INTRO, atelierLineOf, shelfOf } from "@/lib/atelier";
-import { money, pick } from "@/lib/i18n";
+import { LANG, money, pick, t } from "@/lib/i18n";
 import { Tally } from "@/components/Tally";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import type { L } from "@/lib/types";
@@ -15,7 +15,7 @@ type Params = Promise<{ venue: string }>;
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const { menu: m, robots } = await metaMenu((await params).venue, searchParams);
   const lang = m?.venue.languages[0] ?? "tr";
-  return m ? { title: `${lang === "tr" ? "Kendi kokteylin" : "Your own cocktail"} · ${m.venue.name}`, robots } : {};
+  return m ? { title: `${t("ownCocktail", lang)} · ${m.venue.name}`, robots } : {};
 }
 
 /**
@@ -62,7 +62,8 @@ export default async function AtelierPage({ params, searchParams }: { params: Pa
         suggest={false}
         menuHref={`/v/${v.slug}${query}`}
         langHref={other ? `/v/${v.slug}/atelier?${new URLSearchParams({ ...keep, lang: other })}` : undefined}
-        langLabel={other?.toUpperCase()}
+        langLabel={other && LANG[other].code}
+        langMenu={v.languages.length > 2}
       />
     </VenueFrame>
   );

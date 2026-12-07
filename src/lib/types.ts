@@ -1,5 +1,7 @@
-export type Lang = "tr" | "en";
-export type L = { tr: string; en: string };
+/** guest languages: Turkish and English everywhere; the others for guest menus (Venue), falling back to English */
+export type Lang = "tr" | "en" | "ru" | "de" | "ar" | "fr" | "es";
+export type MoreLang = Exclude<Lang, "tr" | "en">;
+export type L = { tr: string; en: string } & Partial<Record<MoreLang, string>>;
 
 export type WorldId =
   | "maison"

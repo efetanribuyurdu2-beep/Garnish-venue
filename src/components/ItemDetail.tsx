@@ -1,5 +1,5 @@
 import type { MenuItem, Venue } from "@/domain/types";
-import { nameLang, percent, pick, t } from "@/lib/i18n";
+import { locale, nameLang, percent, pick, t } from "@/lib/i18n";
 import type { Flavor, Lang, WorldId } from "@/lib/types";
 import { itemDetail, itemView } from "@/lib/view";
 import { DrinkPhoto } from "./DrinkPhoto";
@@ -10,17 +10,23 @@ import { VersionSwitch, type VersionView } from "./VersionSwitch";
 type D = ReturnType<typeof itemDetail>;
 type V = D["original"];
 
-const ORIGIN: Record<Lang, string> = { tr: "Köken", en: "Origin" };
+const ORIGIN: Record<Lang, string> = { tr: "Köken", en: "Origin", ru: "Происхождение", de: "Herkunft", ar: "المنشأ", fr: "Origine", es: "Origen" };
+const SERVING: Record<Lang, string> = { tr: "Servis", en: "Serving", ru: "Подача", de: "Portion", ar: "الحصة", fr: "Portion", es: "Ración" };
 /** the bar confirmed this line's ingredients and allergens (0007); without it the page's general note stands */
 const CHECKED: Record<Lang, string> = {
   tr: "İçindekiler ve alerjenler işletme tarafından {d} tarihinde doğrulandı.",
   en: "Ingredients and allergens confirmed by the venue on {d}.",
+  ru: "Состав и аллергены подтверждены заведением {d}.",
+  de: "Zutaten und Allergene vom Betrieb bestätigt am {d}.",
+  ar: "أكّد المكان المكونات ومسببات الحساسية بتاريخ {d}.",
+  fr: "Ingrédients et allergènes confirmés par l'établissement le {d}.",
+  es: "Ingredientes y alérgenos confirmados por el local el {d}.",
 };
 
 function version(key: VersionView["key"], label: string, v: V, lang: Lang, d: D, food: boolean): VersionView {
   const f = v.facts;
   const facts: VersionView["facts"] = [];
-  if (d.serving) facts.push({ label: lang === "tr" ? "Servis" : "Serving", value: d.serving });
+  if (d.serving) facts.push({ label: SERVING[lang], value: d.serving });
   else if (f.volume) facts.push({ label: t("volume", lang), value: `${f.volume} ${food ? "g" : "ml"}` });
   if (!food) {
     facts.push({ label: t("strength", lang), value: f.zero ? "0%" : percent(f.abv, lang) });
@@ -104,7 +110,7 @@ export function ItemDetail({ it, venue, lang, world, section, version: asked }: 
         />
         {it.checkedAt && (
           <p className="gi-checked">
-            <span aria-hidden>✓</span> {CHECKED[lang].replace("{d}", new Date(it.checkedAt).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }))}
+            <span aria-hidden>✓</span> {CHECKED[lang].replace("{d}", new Date(it.checkedAt).toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }))}
           </p>
         )}
       </div>

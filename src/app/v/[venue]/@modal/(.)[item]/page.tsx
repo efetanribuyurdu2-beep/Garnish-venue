@@ -17,7 +17,7 @@ export default async function ItemModal({ params, searchParams }: { params: Para
   if (isAtelierLine(it)) redirect(`/v/${menu.venue.slug}/atelier${query}`);
   const section = menu.sections.find((s) => s.id === it.sectionId);
   return (
-    <ItemSheet world={world} palette={menu.venue.palette ?? "noir"} closeLabel={t("close", lang)}>
+    <ItemSheet world={world} palette={menu.venue.palette ?? "noir"} lang={lang} closeLabel={t("close", lang)}>
       {track && <Tally slug={menu.venue.slug} base={`/v/${menu.venue.slug}`} lang={lang} view={{ item: it.id, zero: versionParam((await searchParams).v) === "zero" }} />}
       <ItemDetail it={it} venue={menu.venue} lang={lang} world={world} section={section ? pick(section.title, lang) : undefined} version={versionParam((await searchParams).v)} />
     </ItemSheet>

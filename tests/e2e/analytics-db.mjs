@@ -72,7 +72,7 @@ const r2 = await log(c, [
   { k: 'order', d: 'menu' },
   'text',
   { k: 'view', item: foreign.id },
-  { k: 'open', d: 'Menu!', t: 'masa 12345', l: 'de', s: 'mail' },
+  { k: 'open', d: 'Menu!', t: 'masa 12345', l: 'xx', s: 'mail' },
 ]);
 ok(!r2.error && r2.data === 1, `unknown kinds, malformed rows and another bar's drink are dropped (${r2.data} of 4 kept)`);
 const kept = sql(`select coalesce(item_id::text, '-') || '|' || coalesce(detail, '-') || '|' || coalesce(tbl, '-') || '|' || coalesce(lang, '-') || '|' || coalesce(src, '-') from menu_events where visit = '${c}' order by id`).split('\n');

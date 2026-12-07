@@ -1,5 +1,7 @@
 "use client";
 
+import { LANG } from "@/lib/i18n";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AllergenIcon } from "@/components/AllergenIcon";
@@ -241,7 +243,7 @@ function LogCard({ log, runs, who, items }: { log: CheckRow[] | null; runs: Prin
         text: names.length <= 3 ? names.join(", ") : `${names.slice(0, 2).join(", ")} ve ${names.length - 2} satır daha`,
       };
     }),
-    ...runs.map((r) => ({ key: `p${r.id}`, at: r.at, kind: "Basım", by: person(r.by), text: `${r.lang === "en" ? "İngilizce" : "Türkçe"} · ${PAPER_LABEL[r.paper]}` })),
+    ...runs.map((r) => ({ key: `p${r.id}`, at: r.at, kind: "Basım", by: person(r.by), text: `${LANG[r.lang]?.tr ?? r.lang} · ${PAPER_LABEL[r.paper]}` })),
   ].sort((a, b) => (a.at < b.at ? 1 : -1));
   if (!entries.length) return null;
   const shown = all ? entries : entries.slice(0, 12);

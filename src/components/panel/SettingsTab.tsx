@@ -5,10 +5,26 @@ import { useState } from "react";
 import { PALETTES, WORLDS } from "@/data/worlds";
 import { saveVenue, type PanelVenue, type Workspace } from "@/lib/panel/db";
 import { WORLD_LINE } from "@/lib/panel/labels";
-import type { L } from "@/lib/types";
+import { LANG, LANGS } from "@/lib/i18n";
+import type { L, Lang } from "@/lib/types";
 
-const blank = (l?: L): L => ({ tr: l?.tr ?? "", en: l?.en ?? "" });
-const orNone = (l: L) => (l.tr.trim() || l.en.trim() ? { tr: l.tr.trim(), en: (l.en || l.tr).trim() } : undefined);
+const blank = (l?: L): L => Object.fromEntries(LANGS.map((x) => [x, l?.[x] ?? ""])) as L;
+/** what is saved: Turkish, English (else the Turkish), and each other language the bar writes */
+const clean = (l: L, langs: Lang[]): L => {
+  const out: L = { tr: l.tr.trim(), en: (l.en || l.tr).trim() };
+  for (const x of langs) if (x !== "tr" && x !== "en" && l[x]?.trim()) out[x] = l[x]!.trim();
+  return out;
+};
+const orNone = (l: L, langs: Lang[]) => (LANGS.some((x) => l[x]?.trim()) ? clean(l, langs) : undefined);
+const SERVICE: L = {
+  tr: "Fiyatlara KDV dahildir. Servis ücreti alınmaz.",
+  en: "Prices include VAT. No service charge.",
+  ru: "Цены включают НДС. Плата за обслуживание не взимается.",
+  de: "Preise inklusive MwSt. Keine Servicegebühr.",
+  ar: "الأسعار شاملة ضريبة القيمة المضافة. لا تُضاف رسوم خدمة.",
+  fr: "Prix TTC. Service non facturé.",
+  es: "Precios con IVA incluido. Sin cargo por servicio.",
+};
 
 /** The bar's identity on the menu: name, line, world, languages, house notes, publishing. */
 export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promise<unknown> }) {
@@ -19,9 +35,9 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
     tagline: blank(v.tagline),
     world: v.world,
     palette: v.palette ?? "noir",
-    english: v.languages.includes("en"),
+    languages: v.languages,
     footer: blank(v.footer),
-    serviceNote: blank(v.serviceNote ?? { tr: "Fiyatlara KDV dahildir. Servis ücreti alınmaz.", en: "Prices include VAT. No service charge." }),
+    serviceNote: blank(v.serviceNote ? { ...SERVICE, ...v.serviceNote } : SERVICE),
     instagram: v.instagram ?? "",
     published: v.published,
   });
@@ -33,8 +49,18 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
     <div className="pn-field">
       <span>{label}</span>
       <div className="pn-pair">
-        <input className="input" value={f[k].tr} onChange={(e) => set(k, { ...f[k], tr: e.target.value })} placeholder="Türkçe" aria-label={`${label} (TR)`} />
-        {f.english && <input className="input" value={f[k].en} onChange={(e) => set(k, { ...f[k], en: e.target.value })} placeholder="English" aria-label={`${label} (EN)`} />}
+        {LANGS.filter((x) => x === "tr" || f.languages.includes(x)).map((x) => (
+          <input
+            key={x}
+            className="input"
+            lang={x}
+            dir={LANG[x].dir}
+            value={f[k][x] ?? ""}
+            onChange={(e) => set(k, { ...f[k], [x]: e.target.value })}
+            placeholder={LANG[x].native}
+            aria-label={`${label} (${LANG[x].code})`}
+          />
+        ))}
       </div>
       {hint && <small>{hint}</small>}
     </div>
@@ -49,12 +75,12 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
       const patch: Partial<PanelVenue> = {
         name: f.name.trim(),
         city: f.city.trim(),
-        tagline: { tr: f.tagline.tr.trim(), en: (f.tagline.en || f.tagline.tr).trim() },
+        tagline: clean(f.tagline, f.languages),
         world: f.world,
         palette: f.world === "maison" ? f.palette : undefined,
-        languages: f.english ? ["tr", "en"] : ["tr"],
-        footer: orNone(f.footer),
-        serviceNote: orNone(f.serviceNote),
+        languages: f.languages,
+        footer: orNone(f.footer, f.languages),
+        serviceNote: orNone(f.serviceNote, f.languages),
         instagram: f.instagram.replace(/^@/, "").trim() || undefined,
         published: f.published,
       };
@@ -82,9 +108,29 @@ export function SettingsTab({ ws, reload }: { ws: Workspace; reload: () => Promi
           <input className="input" value={f.city} onChange={(e) => set("city", e.target.value)} />
         </label>
       </div>
-      <label className="pn-check">
-        <input type="checkbox" checked={f.english} onChange={(e) => set("english", e.target.checked)} /> Menü İngilizce de olsun
-      </label>
+      <fieldset className="pn-field">
+        <span>Menünün dilleri</span>
+        <div className="pn-row pn-langs">
+          {LANGS.map((x) => {
+            const on = f.languages.includes(x);
+            return (
+              <button
+                type="button"
+                key={x}
+                className={`chip${on ? " on" : ""}`}
+                aria-pressed={on}
+                disabled={x === "tr"}
+                onClick={() => set("languages", on ? f.languages.filter((y) => y !== x) : LANGS.filter((y) => y === x || f.languages.includes(y)))}
+              >
+                {LANG[x].tr} <small lang={x}>{LANG[x].native}</small>
+              </button>
+            );
+          })}
+        </div>
+        <small>
+          Türkçe her zaman açık. Seçtiğiniz diller misafirin dil düğmesinde çıkar. Bir satırı o dile çevirmediyseniz misafir İngilizcesini, o da yoksa Türkçesini görür.
+        </small>
+      </fieldset>
       {pair("tagline", "Alt başlık", "Menünün en üstünde, adın üstünde durur. Ör. Kokteyl Salonu · Karaköy")}
 
       <fieldset className="pn-field">

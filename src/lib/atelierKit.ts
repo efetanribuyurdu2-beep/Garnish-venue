@@ -7,6 +7,7 @@
  */
 import { analyseWith, type Analysis, type MixIngredient } from "./mix";
 import type { Glass, Ice, L, Lang, Method, Part, WorldId } from "./types";
+import { pick } from "./i18n";
 
 /** what a bottle can do in a drink */
 export type Role = "base" | "sour" | "juice" | "sweet" | "liqueur" | "wine" | "bubbles" | "top" | "bitters" | "foam";
@@ -54,14 +55,14 @@ export interface FrameDef {
   garnish: string[]; // in order of preference
 }
 
-const l = (tr: string, en: string): L => ({ tr, en });
+const l = (tr: string, en: string, ru?: string, de?: string, ar?: string, fr?: string, es?: string): L => ({ tr, en, ru, de, ar, fr, es });
 const S = (key: SlotKey, roles: Role[], ml: number, min: number, max: number, step: number, extra: Partial<SlotDef> = {}): SlotDef => ({ key, roles, ml, min, max, step, ...extra });
 
 export const FRAMES: FrameDef[] = [
   {
     id: "sour",
-    name: l("Sour", "Sour"),
-    hint: l("Temel, ekşi, tatlı: dengenin en sade hâli", "Spirit, citrus, sugar: balance at its simplest"),
+    name: l("Sour", "Sour", "Sour", "Sour", "Sour", "Sour", "Sour"),
+    hint: l("Temel, ekşi, tatlı: dengenin en sade hâli", "Spirit, citrus, sugar: balance at its simplest", "Крепкое, цитрус, сахар: баланс в самом простом виде", "Spirituose, Zitrus, Zucker: Balance in ihrer einfachsten Form", "مشروب أساسي وحمضيات وسكر: التوازن في أبسط صوره", "Spiritueux, agrume, sucre : l'équilibre dans sa forme la plus simple", "Destilado, cítrico, azúcar: el equilibrio en su forma más sencilla"),
     slots: [S("base", ["base"], 50, 30, 60, 5), S("sour", ["sour"], 22.5, 10, 30, 2.5), S("sweet", ["sweet"], 20, 5, 30, 2.5)],
     method: "shake",
     serves: ["up", "low"],
@@ -71,8 +72,8 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: "daisy",
-    name: l("Daisy", "Daisy"),
-    hint: l("Tatlıyı bir likör verir", "A liqueur brings the sweetness"),
+    name: l("Daisy", "Daisy", "Daisy", "Daisy", "Daisy", "Daisy", "Daisy"),
+    hint: l("Tatlıyı bir likör verir", "A liqueur brings the sweetness", "Сладость даёт ликёр", "Ein Likör bringt die Süße", "الحلاوة تأتي من الليكيور", "La douceur vient d'une liqueur", "El dulzor lo aporta un licor"),
     slots: [S("base", ["base"], 45, 30, 60, 5), S("liqueur", ["liqueur"], 20, 10, 30, 2.5), S("sour", ["sour"], 20, 10, 30, 2.5)],
     method: "shake",
     serves: ["up", "low"],
@@ -81,8 +82,8 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: "martini",
-    name: l("Martini", "Martini"),
-    hint: l("Karıştırılmış, berrak, sert", "Stirred, clear and strong"),
+    name: l("Martini", "Martini", "Martini", "Martini", "Martini", "Martini", "Martini"),
+    hint: l("Karıştırılmış, berrak, sert", "Stirred, clear and strong", "Смешанный, прозрачный и крепкий", "Gerührt, klar und kräftig", "ممزوج بالتقليب، صافٍ وقوي", "Remué, limpide et fort", "Removido, transparente y fuerte"),
     slots: [S("base", ["base"], 50, 30, 60, 5), S("wine", ["wine"], 20, 5, 40, 5), S("bitters", ["bitters"], 1, 1, 3, 1, { optional: true, dash: true })],
     method: "stir",
     serves: ["up"],
@@ -91,8 +92,8 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: "oldfashioned",
-    name: l("Old Fashioned", "Old Fashioned"),
-    hint: l("Bir parça şeker, birkaç dash bitter", "A little sugar, a few dashes of bitters"),
+    name: l("Old Fashioned", "Old Fashioned", "Old Fashioned", "Old Fashioned", "Old Fashioned", "Old Fashioned", "Old Fashioned"),
+    hint: l("Bir parça şeker, birkaç dash bitter", "A little sugar, a few dashes of bitters", "Немного сахара, несколько капель биттера", "Etwas Zucker, ein paar Spritzer Bitter", "قليل من السكر وبضع قطرات من البيترز", "Un peu de sucre, quelques traits d'amer", "Un poco de azúcar, unas gotas de amargo"),
     slots: [S("base", ["base"], 60, 45, 60, 5), S("sweet", ["sweet"], 7.5, 5, 15, 2.5), S("bitters", ["bitters"], 2, 1, 4, 1, { dash: true })],
     method: "stir",
     serves: ["low"],
@@ -101,8 +102,8 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: "highball",
-    name: l("Highball", "Highball"),
-    hint: l("Uzun, ferah, köpüklü", "Long, fresh and bubbly"),
+    name: l("Highball", "Highball", "Highball", "Highball", "Highball", "Highball", "Highball"),
+    hint: l("Uzun, ferah, köpüklü", "Long, fresh and bubbly", "Длинный, свежий, с пузырьками", "Lang, frisch und prickelnd", "طويل ومنعش وفوّار", "Long, frais et pétillant", "Largo, fresco y burbujeante"),
     slots: [
       S("base", ["base"], 45, 30, 60, 5),
       S("sour", ["sour"], 10, 5, 20, 2.5, { optional: true }),
@@ -116,8 +117,8 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: "spritz",
-    name: l("Spritz", "Spritz"),
-    hint: l("Aperitif, köpüklü şarap, bir parmak soda", "Aperitivo, sparkling wine, a splash of soda"),
+    name: l("Spritz", "Spritz", "Spritz", "Spritz", "Spritz", "Spritz", "Spritz"),
+    hint: l("Aperitif, köpüklü şarap, bir parmak soda", "Aperitivo, sparkling wine, a splash of soda", "Аперитив, игристое вино, немного содовой", "Aperitivo, Schaumwein, ein Schuss Soda", "أبيريتيفو ونبيذ فوّار ورشة صودا", "Apéritif, vin pétillant, un trait de soda", "Aperitivo, vino espumoso y un chorrito de soda"),
     slots: [S("liqueur", ["liqueur"], 60, 30, 75, 7.5), S("bubbles", ["bubbles"], 90, 60, 120, 10), S("top", ["top"], 30, 10, 60, 10, { optional: true, top: true })],
     method: "build",
     serves: ["wine", "tall"],
@@ -129,14 +130,14 @@ export const FRAMES: FrameDef[] = [
 export const frameById = (id: string) => FRAMES.find((f) => f.id === id);
 
 export const SLOT_NAME: Record<SlotKey, L> = {
-  base: l("Temel", "Base spirit"),
-  sour: l("Ekşi", "Citrus"),
-  sweet: l("Tatlı", "Sweetener"),
-  liqueur: l("Likör", "Liqueur"),
-  wine: l("Aromalı şarap", "Aromatised wine"),
-  bubbles: l("Köpüklü", "Sparkling"),
-  top: l("Üstüne", "Top up with"),
-  bitters: l("Bitter", "Bitters"),
+  base: l("Temel", "Base spirit", "Основа", "Basisspirituose", "المشروب الأساسي", "Spiritueux de base", "Destilado base"),
+  sour: l("Ekşi", "Citrus", "Цитрус", "Zitrus", "حمضيات", "Agrume", "Cítrico"),
+  sweet: l("Tatlı", "Sweetener", "Сладкое", "Süße", "المُحلّي", "Sucrant", "Endulzante"),
+  liqueur: l("Likör", "Liqueur", "Ликёр", "Likör", "ليكيور", "Liqueur", "Licor"),
+  wine: l("Aromalı şarap", "Aromatised wine", "Ароматизированное вино", "Aromatisierter Wein", "نبيذ مُعطّر", "Vin aromatisé", "Vino aromatizado"),
+  bubbles: l("Köpüklü", "Sparkling", "Игристое", "Schaumwein", "فوّار", "Pétillant", "Espumoso"),
+  top: l("Üstüne", "Top up with", "Долить", "Aufgießen mit", "يُكمَّل بـ", "Allonger avec", "Completar con"),
+  bitters: l("Bitter", "Bitters", "Биттер", "Bitter", "بيترز", "Amers", "Amargos"),
 };
 
 /** which glasses suit a way of serving, house classics first, then the world's own vessels */
@@ -164,48 +165,48 @@ export function iceFor(f: FrameDef, g: Glass): Ice {
 }
 
 export const GLASS_NAME: Record<Glass, L> = {
-  coupe: l("Coupe", "Coupe"),
-  martini: l("Martini kadehi", "Martini glass"),
-  rocks: l("Rocks", "Rocks glass"),
-  highball: l("Highball", "Highball"),
-  flute: l("Flüt", "Flute"),
-  nicknora: l("Nick & Nora", "Nick & Nora"),
-  mug: l("Bakır kupa", "Copper mug"),
-  tiki: l("Tiki kupası", "Tiki mug"),
-  wine: l("Şarap kadehi", "Wine glass"),
-  fincan: l("Zarflı fincan", "Zarf cup"),
-  istikan: l("İnce belli bardak", "Tulip tea glass"),
-  raki: l("Rakı kadehi", "Rakı glass"),
-  ochoko: l("Ochoko", "Ochoko"),
-  masu: l("Hinoki masu", "Hinoki masu"),
-  teacup: l("Porselen fincan", "Teacup"),
-  orb: l("Küre kadeh", "Orb glass"),
-  beaker: l("Beher", "Beaker"),
-  flask: l("Balon joje", "Flask"),
-  coconut: l("Hindistan cevizi", "Coconut"),
-  pineapple: l("Ananas", "Pineapple"),
-  ryumka: l("Ryumka", "Ryumka"),
-  kuksa: l("Huş kuksa", "Birch kuksa"),
-  iceglass: l("Buzdan bardak", "Glass of ice"),
-  kylix: l("Kylix", "Kylix"),
-  terracotta: l("Terakota kupa", "Terracotta cup"),
+  coupe: l("Coupe", "Coupe", "Купе", "Coupe", "كأس كوب", "Coupe", "Copa coupé"),
+  martini: l("Martini kadehi", "Martini glass", "Бокал для мартини", "Martiniglas", "كأس مارتيني", "Verre à martini", "Copa de martini"),
+  rocks: l("Rocks", "Rocks glass", "Рокс", "Tumbler", "كأس روكس", "Verre old fashioned", "Vaso corto"),
+  highball: l("Highball", "Highball", "Highball", "Highball", "Highball", "Highball", "Highball"),
+  flute: l("Flüt", "Flute", "Флюте", "Flöte", "كأس فلوت", "Flûte", "Copa flauta"),
+  nicknora: l("Nick & Nora", "Nick & Nora", "Nick & Nora", "Nick & Nora", "Nick & Nora", "Nick & Nora", "Nick & Nora"),
+  mug: l("Bakır kupa", "Copper mug", "Медная кружка", "Kupferbecher", "كوب نحاسي", "Mug en cuivre", "Taza de cobre"),
+  tiki: l("Tiki kupası", "Tiki mug", "Тики-кружка", "Tiki-Becher", "كوب تيكي", "Mug tiki", "Taza tiki"),
+  wine: l("Şarap kadehi", "Wine glass", "Бокал для вина", "Weinglas", "كأس نبيذ", "Verre à vin", "Copa de vino"),
+  fincan: l("Zarflı fincan", "Zarf cup", "Чашка в зарфе", "Zarf-Tasse", "فنجان بظرف", "Tasse à zarf", "Taza con zarf"),
+  istikan: l("İnce belli bardak", "Tulip tea glass", "Стаканчик-тюльпан", "Tulpenteeglas", "كأس شاي على شكل زنبقة", "Verre à thé tulipe", "Vaso de té tulipa"),
+  raki: l("Rakı kadehi", "Rakı glass", "Бокал для ракы", "Rakıglas", "كأس عرق", "Verre à rakı", "Vaso de rakı"),
+  ochoko: l("Ochoko", "Ochoko", "Тёко", "Ochoko", "أوتشوكو", "Ochoko", "Ochoko"),
+  masu: l("Hinoki masu", "Hinoki masu", "Масу из хиноки", "Hinoki-Masu", "ماسو من الهينوكي", "Masu en hinoki", "Masu de hinoki"),
+  teacup: l("Porselen fincan", "Teacup", "Чайная чашка", "Teetasse", "فنجان شاي", "Tasse à thé", "Taza de té"),
+  orb: l("Küre kadeh", "Orb glass", "Бокал-сфера", "Kugelglas", "كأس كروية", "Verre sphère", "Copa esfera"),
+  beaker: l("Beher", "Beaker", "Мензурка", "Becherglas", "كأس مختبر", "Bécher", "Vaso de precipitados"),
+  flask: l("Balon joje", "Flask", "Колба", "Kolben", "دورق", "Fiole", "Matraz"),
+  coconut: l("Hindistan cevizi", "Coconut", "Кокос", "Kokosnuss", "جوزة هند", "Noix de coco", "Coco"),
+  pineapple: l("Ananas", "Pineapple", "Ананас", "Ananas", "أناناس", "Ananas", "Piña"),
+  ryumka: l("Ryumka", "Ryumka", "Рюмка", "Rjumka", "ريومكا", "Ryumka", "Riumka"),
+  kuksa: l("Huş kuksa", "Birch kuksa", "Берёзовая кукса", "Birken-Kuksa", "كوكسا من خشب البتولا", "Kuksa en bouleau", "Kuksa de abedul"),
+  iceglass: l("Buzdan bardak", "Glass of ice", "Бокал изо льда", "Glas aus Eis", "كأس من الجليد", "Verre de glace", "Vaso de hielo"),
+  kylix: l("Kylix", "Kylix", "Килик", "Kylix", "كيليكس", "Kylix", "Kílix"),
+  terracotta: l("Terakota kupa", "Terracotta cup", "Терракотовая чаша", "Terrakottabecher", "كوب فخاري", "Coupe en terre cuite", "Taza de terracota"),
 };
 
 export const METHOD_NAME: Record<Method, L> = {
-  shake: l("Buzla çalkalanır", "Shaken on ice"),
-  dryshake: l("Önce buzsuz, sonra buzla çalkalanır", "Dry-shaken, then shaken on ice"),
-  stir: l("Buzla karıştırılır", "Stirred on ice"),
-  build: l("Bardakta hazırlanır", "Built in the glass"),
-  blend: l("Blenderda", "Blended"),
-  swizzle: l("Swizzle", "Swizzled"),
+  shake: l("Buzla çalkalanır", "Shaken on ice", "Взбивается со льдом", "Auf Eis geschüttelt", "يُرجّ مع الثلج", "Secoué sur glace", "Agitado con hielo"),
+  dryshake: l("Önce buzsuz, sonra buzla çalkalanır", "Dry-shaken, then shaken on ice", "Сначала без льда, затем со льдом", "Erst ohne, dann mit Eis geschüttelt", "يُرجّ أولًا دون ثلج ثم مع الثلج", "Secoué à sec, puis sur glace", "Agitado en seco y luego con hielo"),
+  stir: l("Buzla karıştırılır", "Stirred on ice", "Перемешивается со льдом", "Auf Eis gerührt", "يُقلَّب مع الثلج", "Remué sur glace", "Removido con hielo"),
+  build: l("Bardakta hazırlanır", "Built in the glass", "Готовится в бокале", "Im Glas gebaut", "يُحضَّر في الكأس", "Monté dans le verre", "Preparado en el vaso"),
+  blend: l("Blenderda", "Blended", "В блендере", "Im Mixer", "في الخلاط", "Mixé", "En batidora"),
+  swizzle: l("Swizzle", "Swizzled", "Свиззл", "Geswizzelt", "بطريقة السويزل", "Swizzlé", "Swizzle"),
 };
 
 export const ICE_NAME: Record<Ice, L> = {
-  none: l("buzsuz, soğuk bardak", "no ice, chilled glass"),
-  cube: l("küp buz", "ice cubes"),
-  sphere: l("buz küresi", "ice sphere"),
-  crushed: l("kırık buz", "crushed ice"),
-  collins: l("uzun buz", "collins spear"),
+  none: l("buzsuz, soğuk bardak", "no ice, chilled glass", "без льда, охлаждённый бокал", "ohne Eis, gekühltes Glas", "بدون ثلج، كأس مبردة", "sans glace, verre rafraîchi", "sin hielo, copa fría"),
+  cube: l("küp buz", "ice cubes", "кубики льда", "Eiswürfel", "مكعبات ثلج", "glaçons", "cubitos de hielo"),
+  sphere: l("buz küresi", "ice sphere", "ледяной шар", "Eiskugel", "كرة ثلج", "sphère de glace", "esfera de hielo"),
+  crushed: l("kırık buz", "crushed ice", "колотый лёд", "Crushed Ice", "ثلج مجروش", "glace pilée", "hielo picado"),
+  collins: l("uzun buz", "collins spear", "длинный лёд", "Eisstange", "قطعة ثلج طويلة", "bâton de glace", "barra de hielo"),
 };
 
 // ───────────────────────────── the guest's drink
@@ -305,22 +306,22 @@ export function applyCorrection(d: Design, c: { key: SlotKey; ml: number }): Des
 // ───────────────────────────── names
 
 const WORDS: Record<WorldId, L[]> = {
-  maison: [l("Altın Saat", "Golden Hour"), l("Kristal", "Crystal"), l("Gece Yarısı", "Midnight"), l("Le Salon", "Le Salon"), l("Mermer", "Marble")],
-  anatolia: [l("Lale", "Tulip"), l("Nazar", "Nazar"), l("Kilim", "Kilim"), l("Mehtap", "Moonlight"), l("Çini", "Çini")],
-  cosmos: [l("Nebula", "Nebula"), l("Yörünge", "Orbit"), l("Kuyrukluyıldız", "Comet"), l("Kara Delik", "Black Hole"), l("Pulsar", "Pulsar")],
-  jazz: [l("Gece Seti", "Late Set"), l("Kornet", "Cornet"), l("Kadife", "Velvet"), l("Parola", "Password"), l("Plak", "Vinyl")],
-  sakura: [l("Hanami", "Hanami"), l("Yozakura", "Yozakura"), l("Kintsugi", "Kintsugi"), l("Fener", "Lantern"), l("Çiy", "Dew")],
-  alchemist: [l("İksir", "Elixir"), l("Simya", "Alchemy"), l("Merkür", "Mercury"), l("Damıtık", "Distillate"), l("Altın Taş", "Philosopher's")],
-  tiki: [l("Lagün", "Lagoon"), l("Meşale", "Torch"), l("Mercan", "Coral"), l("Volkan", "Volcano"), l("Aloha", "Aloha")],
-  boreal: [l("Aurora", "Aurora"), l("Kar Tanesi", "Snowflake"), l("Huş", "Birch"), l("Kutup", "Polar"), l("Taiga", "Taiga")],
-  riviera: [l("Bağ", "Vineyard"), l("Limon Bahçesi", "Lemon Grove"), l("Mahzen", "Cellar"), l("Gün Batımı", "Sunset"), l("Zeytin", "Olive")],
+  maison: [l("Altın Saat", "Golden Hour", "Золотой час", "Goldene Stunde", "الساعة الذهبية", "Heure dorée", "Hora dorada"), l("Kristal", "Crystal", "Кристалл", "Kristall", "كريستال", "Cristal", "Cristal"), l("Gece Yarısı", "Midnight", "Полночь", "Mitternacht", "منتصف الليل", "Minuit", "Medianoche"), l("Le Salon", "Le Salon", "Le Salon", "Le Salon", "لو صالون", "Le Salon", "Le Salon"), l("Mermer", "Marble", "Мрамор", "Marmor", "رخام", "Marbre", "Mármol")],
+  anatolia: [l("Lale", "Tulip", "Тюльпан", "Tulpe", "زنبق", "Tulipe", "Tulipán"), l("Nazar", "Nazar", "Назар", "Nazar", "نظر", "Nazar", "Nazar"), l("Kilim", "Kilim", "Килим", "Kelim", "كليم", "Kilim", "Kilim"), l("Mehtap", "Moonlight", "Лунный свет", "Mondschein", "ضوء القمر", "Clair de lune", "Luz de luna"), l("Çini", "Çini", "Чини", "Çini", "تشيني", "Çini", "Çini")],
+  cosmos: [l("Nebula", "Nebula", "Туманность", "Nebel", "سديم", "Nébuleuse", "Nebulosa"), l("Yörünge", "Orbit", "Орбита", "Orbit", "مدار", "Orbite", "Órbita"), l("Kuyrukluyıldız", "Comet", "Комета", "Komet", "مذنّب", "Comète", "Cometa"), l("Kara Delik", "Black Hole", "Чёрная дыра", "Schwarzes Loch", "ثقب أسود", "Trou noir", "Agujero negro"), l("Pulsar", "Pulsar", "Пульсар", "Pulsar", "نجم نابض", "Pulsar", "Púlsar")],
+  jazz: [l("Gece Seti", "Late Set", "Поздний сет", "Spätes Set", "الوصلة الأخيرة", "Dernier set", "Último set"), l("Kornet", "Cornet", "Корнет", "Kornett", "كورنيت", "Cornet", "Corneta"), l("Kadife", "Velvet", "Бархат", "Samt", "مخمل", "Velours", "Terciopelo"), l("Parola", "Password", "Пароль", "Losung", "كلمة السر", "Mot de passe", "Contraseña"), l("Plak", "Vinyl", "Винил", "Vinyl", "أسطوانة", "Vinyle", "Vinilo")],
+  sakura: [l("Hanami", "Hanami", "Ханами", "Hanami", "هانامي", "Hanami", "Hanami"), l("Yozakura", "Yozakura", "Ёдзакура", "Yozakura", "يوزاكورا", "Yozakura", "Yozakura"), l("Kintsugi", "Kintsugi", "Кинцуги", "Kintsugi", "كينتسوغي", "Kintsugi", "Kintsugi"), l("Fener", "Lantern", "Фонарь", "Laterne", "فانوس", "Lanterne", "Farol"), l("Çiy", "Dew", "Роса", "Tau", "ندى", "Rosée", "Rocío")],
+  alchemist: [l("İksir", "Elixir", "Эликсир", "Elixier", "إكسير", "Élixir", "Elixir"), l("Simya", "Alchemy", "Алхимия", "Alchemie", "خيمياء", "Alchimie", "Alquimia"), l("Merkür", "Mercury", "Меркурий", "Merkur", "زئبق", "Mercure", "Mercurio"), l("Damıtık", "Distillate", "Дистиллят", "Destillat", "مُقطَّر", "Distillat", "Destilado"), l("Altın Taş", "Philosopher's", "Философский", "Stein der Weisen", "حجر الفلاسفة", "Philosophale", "Filosofal")],
+  tiki: [l("Lagün", "Lagoon", "Лагуна", "Lagune", "بحيرة", "Lagon", "Laguna"), l("Meşale", "Torch", "Факел", "Fackel", "شعلة", "Torche", "Antorcha"), l("Mercan", "Coral", "Коралл", "Koralle", "مرجان", "Corail", "Coral"), l("Volkan", "Volcano", "Вулкан", "Vulkan", "بركان", "Volcan", "Volcán"), l("Aloha", "Aloha", "Алоха", "Aloha", "ألوها", "Aloha", "Aloha")],
+  boreal: [l("Aurora", "Aurora", "Аврора", "Aurora", "شفق", "Aurore", "Aurora"), l("Kar Tanesi", "Snowflake", "Снежинка", "Schneeflocke", "ندفة ثلج", "Flocon", "Copo de nieve"), l("Huş", "Birch", "Берёза", "Birke", "بتولا", "Bouleau", "Abedul"), l("Kutup", "Polar", "Полярный", "Polar", "قطبي", "Polaire", "Polar"), l("Taiga", "Taiga", "Тайга", "Taiga", "تايغا", "Taïga", "Taiga")],
+  riviera: [l("Bağ", "Vineyard", "Виноградник", "Weinberg", "كرْم", "Vignoble", "Viñedo"), l("Limon Bahçesi", "Lemon Grove", "Лимонная роща", "Zitronenhain", "بستان الليمون", "Citronneraie", "Limonar"), l("Mahzen", "Cellar", "Погреб", "Keller", "قبو", "Cave", "Bodega"), l("Gün Batımı", "Sunset", "Закат", "Sonnenuntergang", "غروب", "Coucher de soleil", "Atardecer"), l("Zeytin", "Olive", "Олива", "Olive", "زيتون", "Olive", "Olivo")],
 };
 
 /** a name in the world's voice, the same for the same drink (it changes only when the guest asks for another) */
 export function suggestName(world: WorldId, frame: FrameId, lang: Lang, n = 0) {
   const words = WORDS[world];
   const w = words[((n % words.length) + words.length) % words.length];
-  return `${w[lang]} ${frameById(frame)!.name[lang]}`;
+  return `${pick(w, lang)} ${pick(frameById(frame)!.name, lang)}`;
 }
 
 // ───────────────────────────── "Şansına"
@@ -354,7 +355,7 @@ export function draw(bottles: ShelfBottle[], garnishes: string[], barGlasses: Gl
 /** amounts as a bartender reads them: "22,5 ml", "2 dash" */
 export function amount(ml: number, dash: boolean | undefined, lang: Lang) {
   if (dash) return `${ml} dash`;
-  return `${String(ml).replace(".", lang === "tr" ? "," : ".")} ml`;
+  return `${String(ml).replace(".", lang === "en" || lang === "ar" ? "." : ",")} ml`;
 }
 
 /**

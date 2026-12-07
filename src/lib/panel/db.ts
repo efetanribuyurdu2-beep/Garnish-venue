@@ -4,6 +4,7 @@
  * Everything the bar panel reads and writes, through the signed-in member's
  * Supabase session. Row-level security decides what is allowed; these are thin.
  */
+import type { Lang } from "@/lib/types";
 import type { MenuItem, MenuSection, Venue } from "@/domain/types";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import { itemFrom, itemTo, sectionFrom, venueFrom, venueTo } from "@/lib/supabase/rows";
@@ -335,7 +336,7 @@ export async function checkLog(venueId: string, limit = 1000): Promise<CheckRow[
   return (rows as any[]).map((r) => ({ id: r.id, itemId: r.item_id, at: r.checked_at, by: r.checked_by, shown: r.shown }));
 }
 /** The printed list was printed (any member): the database keeps what it said. */
-export async function recordPrint(venueId: string, lang: "tr" | "en", paper: "world" | "light" | "elsewhere") {
+export async function recordPrint(venueId: string, lang: Lang, paper: "world" | "light" | "elsewhere") {
   return must(await db().rpc("record_print", { p_venue: venueId, p_lang: lang, p_paper: paper })) as string;
 }
 export async function printStatus(venueId: string): Promise<PrintStatus> {
@@ -345,7 +346,7 @@ export interface PrintRun {
   id: number;
   at: string;
   by: string | null;
-  lang: "tr" | "en";
+  lang: Lang;
   paper: "world" | "light" | "elsewhere";
 }
 export async function printRuns(venueId: string, limit = 100): Promise<PrintRun[]> {
