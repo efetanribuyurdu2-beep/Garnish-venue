@@ -16,3 +16,16 @@ test("analyseWith gives exactly what analyse gives, on every library cocktail an
     }
   }
 });
+
+test("shaken dilution lands where Dave Arnold measured (Liquid Intelligence)", () => {
+  // his classic Daiquiri, 2 oz rum, ¾ lime, ¾ simple, shaken: about 15% ABV, about 5¼ oz
+  const parts = [{ id: "white-rum", ml: 60 }, { id: "lime", ml: 22.5 }, { id: "simple", ml: 22.5 }];
+  for (const a of [analyse(parts, "shake"), analyseWith(parts, "shake", ingredientById)]) {
+    assert.ok(a.abv > 0.14 && a.abv < 0.16, `Daiquiri ${(a.abv * 100).toFixed(1)}%`);
+    assert.ok(a.finalVolume > 150 && a.finalVolume < 170, `Daiquiri ${a.finalVolume.toFixed(0)} ml`);
+  }
+  // a shaken drink never takes on more water than its own volume (the first edition's misprint did)
+  for (const c of COCKTAILS.filter((x) => x.method === "shake" || x.method === "dryshake")) {
+    assert.ok(analyse(c.parts, c.method).dilution < 0.7, `${c.id}: shaken dilution`);
+  }
+});

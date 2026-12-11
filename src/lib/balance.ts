@@ -17,12 +17,14 @@ export interface Analysis {
   tip?: { kind: "add-acid" | "add-sugar" | "ok" | "strong" | "weak"; ml?: number };
 }
 
-// Dilution models from Dave Arnold's "Liquid Intelligence" (abv as fraction)
+// Dilution models from Dave Arnold's "Liquid Intelligence" (abv as fraction).
+// Shaken: the squared term is negative, as in his measurements. The first edition
+// prints it positive, which gives a shaken 40% mix more than its own volume in water.
 function dilutionFor(method: Method, abv: number): number {
   switch (method) {
     case "shake":
     case "dryshake":
-      return Math.max(0.15, 1.567 * abv * abv + 1.742 * abv + 0.203);
+      return Math.max(0.15, -1.567 * abv * abv + 1.742 * abv + 0.203);
     case "stir":
       return Math.max(0.1, -1.21 * abv * abv + 1.246 * abv + 0.145);
     case "blend":
