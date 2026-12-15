@@ -5,10 +5,10 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AllergenIcon } from "@/components/AllergenIcon";
 import { ItemThumb } from "@/components/panel/ItemThumb";
-import { COCKTAILS, GARNISHES } from "@/data/cocktails";
-import { CATEGORY_LABEL, INGREDIENTS, ingredientById } from "@/data/ingredients";
+import { COCKTAILS, GARNISHES } from "@/core/data/cocktails";
+import { CATEGORY_LABEL, INGREDIENTS, ingredientById } from "@/core/data/ingredients";
 import { DISH_LABEL, LIBRARY_GROUPS, libItemFields, libraryById } from "@/data/kitchen";
-import { WORLDS } from "@/data/worlds";
+import { WORLDS } from "@/core/data/worlds";
 import type { ItemDetails, ItemKind, MenuItem, Photo, Recipe } from "@/domain/types";
 import { ALLERGENS } from "@/lib/allergens";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
@@ -21,7 +21,7 @@ import { GLASS_LABEL, ICE_LABEL, METHOD_LABEL, kurusToTl, slugify, tl, tlToKurus
 import { uploadDrinkPhoto } from "@/lib/photoUpload";
 import { keepL } from "@/lib/translate";
 import { DraftTag, OtherLanguages, useTranslate, type TField } from "@/components/panel/Translate";
-import type { Glass, Ice, IngredientCategory, L, Method, Part } from "@/lib/types";
+import type { Glass, Ice, IngredientCategory, L, Method, Part } from "@/core/types";
 
 const CATS = Object.keys(CATEGORY_LABEL) as IngredientCategory[];
 const BY_CAT = CATS.map((c) => ({
@@ -332,7 +332,9 @@ export default function ItemEditor() {
   };
 
   const groups = [
-    { label: "Klasikler", list: COCKTAILS.filter((c) => c.world === "all") },
+    { label: "Klasikler", list: COCKTAILS.filter((c) => c.world === "all" && !c.season) },
+    // the site's season drinks (src/core/data/seasonDrinks.ts): a bar may pour them all year
+    { label: "Yılbaşı içkileri", list: COCKTAILS.filter((c) => c.season === "yilbasi") },
     ...WORLDS.map((w) => ({ label: `${w.name.tr} imzaları`, list: COCKTAILS.filter((c) => c.world === w.id) })),
   ];
 

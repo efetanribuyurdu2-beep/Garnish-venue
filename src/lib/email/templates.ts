@@ -4,7 +4,7 @@
  * token hash, which works on any device (a PKCE code only works in the browser that asked). The bar
  * invitation wears the bar's own world.
  */
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 import { ROLE_HINT, ROLE_LABEL } from "@/lib/panel/labels";
 import { renderHtml, renderText, type Letter } from "./render";
 

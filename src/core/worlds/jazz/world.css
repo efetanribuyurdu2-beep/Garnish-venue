@@ -1,0 +1,126 @@
+/* jazz: the rules about this world alone, served in /theme/jazz.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-jazz, its card .wc-jazz) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="jazz"] {
+  --bg: #0b0a08;
+  --surface: #17140f;
+  --surface2: #201b13;
+  --ink: #f3e7c9;
+  --muted: #b5a581;
+  --accent: #d9b25f;
+  --accent2: #1f6f63;
+  --line: rgba(217, 178, 95, 0.35);
+  --font-display: "Limelight", Georgia, serif;
+  --font-body: "Josefin Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.08em;
+  --display-case: uppercase;
+  --radius: 0;
+}
+[data-world="jazz"] .card {
+  border-width: 1px;
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--line);
+}
+/* jazz: marquee-lit page titles */
+[data-world="jazz"] .page-head h1,
+[data-world="jazz"] .hero h1 {
+  text-shadow: 0 0 18px rgba(217, 178, 95, 0.35);
+}
+[data-world="jazz"] .counter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 6px;
+  background: linear-gradient(180deg, #fff3c9, #d9b25f 40%, #7a5a22);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+[data-world="jazz"] {
+  --plank-top: linear-gradient(180deg, #3a170c, #5a2414);
+  --plank-front: linear-gradient(180deg, #fff0c0 0 1px, #d9b25f 1px 4px, #5a2414 4px, #2b0f07);
+  --shelf-glow: rgba(255, 200, 120, 0.2);
+}
+[data-world="jazz"] { --font-prose: "Poiret One", Georgia, serif; }
+
+/* ── Jazz: brass marquee, ticket stubs, piano black */
+[data-world="jazz"] {
+  --ui-thumb: linear-gradient(90deg, #8a6a2c, #e9c97a, #8a6a2c);
+  --ui-thumb-r: 0;
+  --ui-nav: radial-gradient(circle, var(--accent) 1.2px, transparent 1.6px) 0 50% / 7px 4px repeat-x;
+  --ui-nav-h: 4px;
+  --ui-eyebrow: "♪";
+}
+[data-world="jazz"] .btn {
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  background: linear-gradient(180deg, #f0d38e, #c79a45 55%, #8a6a2c);
+  border: 0;
+  border-radius: 0;
+  color: #120e07;
+  box-shadow: inset 0 0 0 1px #2a2013, inset 0 0 0 3px #e9c97a, 0 0 18px -6px rgba(217, 178, 95, 0.7);
+}
+[data-world="jazz"] .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 4px var(--bg), inset 0 0 0 5px rgba(217, 178, 95, 0.4); }
+/* ticket stub: notched sides */
+[data-world="jazz"] .chip {
+  border-radius: 0;
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  padding-inline: 18px;
+}
+[data-world="jazz"] .chip.on { background: var(--accent); color: #120e07; }
+[data-world="jazz"] .input,
+[data-world="jazz"] select.input { background: #050403; border-width: 0 0 2px; border-color: var(--accent); border-radius: 0; }
+[data-world="jazz"] :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; box-shadow: 0 0 14px rgba(217, 178, 95, 0.5); }
+
+/* ── Jazz: a speakeasy card, piano black and brass, prices in cents */
+.wmenu-jazz .wm-card {
+  --wm-paper: radial-gradient(120% 80% at 50% 0%, #1b1710, #070605 70%);
+  border-radius: 0;
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 0 0 5px #070605, inset 0 0 0 6px var(--accent), inset 0 0 0 12px #070605, inset 0 0 0 13px rgba(217, 178, 95, 0.4), 0 0 40px -10px rgba(217, 178, 95, 0.4);
+}
+.wmenu-jazz .wm-head { border-bottom: 1px solid rgba(217, 178, 95, 0.4); padding-bottom: 24px; }
+.wmenu-jazz .wm-head::before {
+  content: "";
+  display: block;
+  height: 10px;
+  margin: 0 auto 18px;
+  max-width: 260px;
+  background: radial-gradient(circle, #ffe7a6 2px, rgba(217, 178, 95, 0.3) 3px, transparent 4px) 0 50% / 14px 10px repeat-x;
+  animation: wmBulbs 1.6s steps(2) infinite;
+}
+.wmenu-jazz .wm-title { text-shadow: 0 0 18px rgba(217, 178, 95, 0.45); }
+.wmenu-jazz .wm-mark { font-family: var(--font-display); font-size: 1.05rem; }
+.wmenu-jazz .wm-section-title { font-family: var(--font-display); }
+.wmenu-jazz .wm-section-title::before,
+.wmenu-jazz .wm-section-title::after { height: 3px; background: linear-gradient(var(--accent), var(--accent)) top / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom / 100% 1px no-repeat; }
+.wmenu-jazz .wm-foot { letter-spacing: 0.08em; }
+@media (prefers-reduced-motion: reduce) {
+  .wmenu-jazz .wm-head::before { animation: none; }
+}
+
+/* ── Jazz: a black speakeasy ledger with brass corners */
+.cbook-jazz { --cb-cover: linear-gradient(160deg, #1a1611, #050403); --cb-cover-ink: #e9c97a; --cb-paper: #efe4c4; --cb-ink: #1b150c; --cb-rule: #694f1f; }
+.cbook-jazz .cb-cover { border-radius: 4px; box-shadow: inset 0 0 0 8px #050403, inset 0 0 0 10px #d9b25f, -10px 0 0 -4px #000, 0 50px 90px -40px #000; }
+.cbook-jazz .cb-cover::before,
+.cbook-jazz .cb-cover::after { content: ""; position: absolute; width: 54px; height: 54px; background: linear-gradient(135deg, #f0d38e, #8a6a2c); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.cbook-jazz .cb-cover::before { top: 0; left: 0; }
+.cbook-jazz .cb-cover::after { bottom: 0; right: 0; transform: rotate(180deg); }
+.cbook-jazz .cb-right { background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(138, 106, 44, 0.2) 31px 32px); }
+.cbook-jazz .cb-name { font-family: var(--font-display); }
+.gm-jazz .gm-panel { background: radial-gradient(120% 60% at 0 0, #1b1710, #070605 70%); }
+
+[data-world="jazz"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(120, 140, 170, 0.12), transparent 50%); }
+[data-world="jazz"][data-time="day"] .daylight { background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.35)); }
+[data-world="jazz"][data-time="dusk"] .daylight { background: radial-gradient(30% 50% at 50% 0%, rgba(217, 178, 95, 0.16), transparent 75%); }
+[data-world="jazz"][data-time="night"] .daylight { background: radial-gradient(22% 45% at 22% 0%, rgba(255, 210, 140, 0.14), transparent 75%), radial-gradient(22% 45% at 78% 0%, rgba(255, 210, 140, 0.14), transparent 75%); }
+
+/* Jazz's prose face (Poiret One) comes in one hairline weight: long lines in it faded into the wall.
+   A fine stroke in the text's own colour gives it the weight of a book face and keeps the Deco letters. */
+[data-world="jazz"] :is(.story, .tip, .greeting, .wm-greeting, .cb-sub, .cb-story, .gm-greeting, .hero-invite-line, .share-sub, .shared-banner .muted, .pt-host, .pt-note, .env-clues, .secret-story, .hero-hour, .cb-leaf-story p, .cb-tip p, .season-teaser b, .season-host p, .fal-opt span, .fal-line) {
+  -webkit-text-stroke: 0.45px currentColor;
+}
+[data-world="jazz"] .story { color: var(--ink); }

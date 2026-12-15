@@ -1,4 +1,4 @@
-import { ingredientById } from "@/data/ingredients";
+import { ingredientById } from "./data/ingredients";
 import type { Flavor, Method, Part, Profile } from "./types";
 
 export interface Analysis {

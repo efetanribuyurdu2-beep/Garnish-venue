@@ -4,7 +4,7 @@
  * guest Atelier) without shipping the whole catalogue. Same formulas, line for
  * line: tests/mix.test.mjs checks it against `analyse` on every library cocktail.
  */
-import type { Flavor, Ingredient, Method, Part, Profile } from "./types";
+import type { Flavor, Ingredient, Method, Part, Profile } from "@/core/types";
 
 /** what the maths reads of an ingredient */
 export type MixIngredient = Pick<Ingredient, "category" | "abv" | "sugar" | "acid" | "color" | "tint" | "opaque" | "kcal" | "profile">;

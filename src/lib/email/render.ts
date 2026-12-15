@@ -5,7 +5,7 @@
  * where links carry Go placeholders such as {{ .TokenHash }}).
  */
 import { fontsHref } from "@/lib/fonts";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 export interface Paper {
   bg: string; // the page around the letter

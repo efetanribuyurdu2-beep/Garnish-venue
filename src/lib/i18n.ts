@@ -1,4 +1,4 @@
-import type { L, Lang, MoreLang } from "./types";
+import type { L, MenuLang, MoreLang } from "@/core/types";
 
 /**
  * The guest languages. Turkish is the bar's own; English is the fallback for
@@ -6,8 +6,8 @@ import type { L, Lang, MoreLang } from "./types";
  * `native` is how the language names itself in the switch; `locale` formats
  * money, percentages and dates (Arabic keeps Western digits, as on the printed list).
  */
-export const LANGS: Lang[] = ["tr", "en", "ru", "de", "ar", "fr", "es"];
-export const LANG: Record<Lang, { native: string; code: string; locale: string; dir: "ltr" | "rtl"; tr: string }> = {
+export const LANGS: MenuLang[] = ["tr", "en", "ru", "de", "ar", "fr", "es"];
+export const LANG: Record<MenuLang, { native: string; code: string; locale: string; dir: "ltr" | "rtl"; tr: string }> = {
   tr: { native: "Türkçe", code: "TR", locale: "tr-TR", dir: "ltr", tr: "Türkçe" },
   en: { native: "English", code: "EN", locale: "en-GB", dir: "ltr", tr: "İngilizce" },
   ru: { native: "Русский", code: "RU", locale: "ru-RU", dir: "ltr", tr: "Rusça" },
@@ -16,9 +16,9 @@ export const LANG: Record<Lang, { native: string; code: string; locale: string; 
   fr: { native: "Français", code: "FR", locale: "fr-FR", dir: "ltr", tr: "Fransızca" },
   es: { native: "Español", code: "ES", locale: "es-ES", dir: "ltr", tr: "İspanyolca" },
 };
-export const isLang = (v: unknown): v is Lang => typeof v === "string" && v in LANG;
-export const locale = (lang: Lang) => LANG[lang].locale;
-export const dir = (lang: Lang) => LANG[lang].dir;
+export const isLang = (v: unknown): v is MenuLang => typeof v === "string" && v in LANG;
+export const locale = (lang: MenuLang) => LANG[lang].locale;
+export const dir = (lang: MenuLang) => LANG[lang].dir;
 
 /** a text in this language, else English, else Turkish */
 /**
@@ -34,7 +34,7 @@ export const registerLibrary = (f: typeof library) => {
 };
 
 /** this language → the library's translation of the English → English → Turkish */
-export const pick = (l: L | undefined, lang: Lang): string => {
+export const pick = (l: L | undefined, lang: MenuLang): string => {
   if (!l) return "";
   const own = l[lang];
   if (own) return own;
@@ -46,13 +46,13 @@ export const pick = (l: L | undefined, lang: Lang): string => {
 };
 
 /** `l` with `langs` filled from the library: for text a client component picks itself */
-export const localise = (l: L, langs: Lang[]): L => {
+export const localise = (l: L, langs: MenuLang[]): L => {
   const out: L = { ...l };
   for (const x of langs) if (x !== "tr" && x !== "en" && !out[x]) out[x] = pick(l, x);
   return out;
 };
 /** a table of texts per language ({ tr: {...}, en: {...}, ru: {...} }): this language's, else English */
-export const tx = <T,>(table: { tr: T; en: T } & Partial<Record<Lang, T>>, lang: Lang): T => table[lang] ?? table.en;
+export const tx = <T,>(table: { tr: T; en: T } & Partial<Record<MenuLang, T>>, lang: MenuLang): T => table[lang] ?? table.en;
 
 /**
  * lang for a bar's own name, so capitals come out right in caps-only worlds:
@@ -69,7 +69,7 @@ export const brandLang = (name: string): "tr" | "en" => (/[çğıİöşüÇĞÖ�
 export const nameLang = (l: L): "tr" | "en" | undefined => (l.tr === l.en ? brandLang(l.tr) : undefined);
 
 
-export function money(kurus: number, currency: string, lang: Lang) {
+export function money(kurus: number, currency: string, lang: MenuLang) {
   return new Intl.NumberFormat(locale(lang), {
     style: "currency",
     currency,
@@ -79,7 +79,7 @@ export function money(kurus: number, currency: string, lang: Lang) {
 }
 
 /** strength as written in each language: "%14,8" in Turkish, "14.8%" in English */
-export const percent = (fraction: number, lang: Lang, digits = 1) =>
+export const percent = (fraction: number, lang: MenuLang, digits = 1) =>
   new Intl.NumberFormat(locale(lang), { style: "percent", maximumFractionDigits: digits, minimumFractionDigits: digits }).format(fraction);
 
 const DICT = {
@@ -143,7 +143,7 @@ const DICT = {
 } satisfies Record<string, L>;
 
 export type Key = keyof typeof DICT;
-export const t = (key: Key, lang: Lang): string => pick(DICT[key], lang);
+export const t = (key: Key, lang: MenuLang): string => pick(DICT[key], lang);
 
-export const readLang = (v: string | string[] | undefined, allowed: Lang[]): Lang =>
-  (allowed as string[]).includes(String(v)) ? (v as Lang) : allowed[0];
+export const readLang = (v: string | string[] | undefined, allowed: MenuLang[]): MenuLang =>
+  (allowed as string[]).includes(String(v)) ? (v as MenuLang) : allowed[0];

@@ -3,11 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEMO_MENUS } from "../src/repo/demo.ts";
-import { INGREDIENTS } from "../src/data/ingredients.ts";
-import { GARNISHES, COCKTAILS } from "../src/data/cocktails.ts";
+import { INGREDIENTS } from "@/core/data/ingredients.ts";
+import { GARNISHES, COCKTAILS } from "@/core/data/cocktails.ts";
 import { LIBRARY } from "../src/data/kitchen.ts";
 import { HEAD } from "../src/lib/worldMenu.ts";
-import { WORLDS } from "../src/data/worlds.ts";
+import { WORLDS } from "@/core/data/worlds.ts";
 import { ATELIER_INTRO } from "../src/lib/atelier.ts";
 import { TABLES, libraryText } from "../src/lib/library.ts";
 import { localise, pick } from "../src/lib/i18n.ts";

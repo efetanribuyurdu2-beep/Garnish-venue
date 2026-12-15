@@ -1,0 +1,87 @@
+/* maison: the rules about this world alone, served in /theme/maison.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-maison, its card .wc-maison) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="maison"][data-palette="midnight"] {
+  --bg: #0a1226;
+  --surface: #101b36;
+  --surface2: #16234a;
+  --accent: #d4b56a;
+  --line: rgba(212, 181, 106, 0.28);
+}
+[data-world="maison"][data-palette="bordeaux"] {
+  --bg: #26080f;
+  --surface: #350c16;
+  --surface2: #42111d;
+  --ink: #f1e3c6;
+  --muted: #c3a98d;
+  --accent: #e3c48e;
+  --line: rgba(227, 196, 142, 0.3);
+}
+[data-world="maison"] {
+  --plank-top: linear-gradient(180deg, #d8d2c6, #f4f0e8 60%, #bdb6a8);
+  --plank-front: linear-gradient(180deg, #f3e3b3, #c9a961 40%, #7a5a22);
+  --shelf-glow: rgba(255, 230, 180, 0.22);
+}
+[data-world="maison"] .backbar {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.06), transparent 30%, rgba(255, 255, 255, 0.04) 60%, transparent 75%), linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5)), var(--wall) repeat 0 0 / auto;
+}
+
+/* ── Maison: Art Deco. Gilded metal, double rules, sharp corners */
+[data-world="maison"] {
+  --ui-thumb: linear-gradient(180deg, #f3e3b3, #b8954a);
+  --ui-thumb-r: 0;
+  --ui-nav: linear-gradient(var(--accent), var(--accent)) top / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom / 100% 1px no-repeat;
+  --ui-nav-h: 4px;
+  --ui-eyebrow: "◆";
+}
+[data-world="maison"] .btn {
+  background: linear-gradient(180deg, #f3e3b3 0%, var(--accent) 45%, #9c7b38 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 0 0 3px var(--accent), inset 0 0 0 4px rgba(0, 0, 0, 0.35);
+  color: #120f08;
+}
+[data-world="maison"] .btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--line);
+}
+[data-world="maison"] .chip { border-radius: 0; letter-spacing: 0.08em; }
+[data-world="maison"] .chip.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--accent); }
+[data-world="maison"] .input,
+[data-world="maison"] select.input { background: transparent; border-width: 0 0 1px; border-radius: 0; }
+[data-world="maison"] :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line); }
+
+/* ── Maison: an Art Deco carte, black lacquer with a gilded stepped frame */
+.wmenu-maison .wm-card {
+  --wm-paper: linear-gradient(180deg, #121110, #0b0a09);
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 0 6px #0b0a09, inset 0 0 0 7px rgba(201, 169, 97, 0.5), inset 0 0 0 14px #0b0a09, inset 0 0 0 15px rgba(201, 169, 97, 0.25), 0 40px 80px -40px #000;
+  border-radius: 0;
+}
+.wmenu-maison .wm-head::after {
+  content: "";
+  display: block;
+  height: 60px;
+  margin: 22px auto 0;
+  max-width: 320px;
+  background: repeating-conic-gradient(from -90deg at 50% 100%, rgba(201, 169, 97, 0.55) 0 4deg, transparent 4deg 12deg) bottom / 100% 200% no-repeat;
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 0 58px, transparent 59px);
+  mask: radial-gradient(circle at 50% 100%, #000 0 58px, transparent 59px);
+}
+.wmenu-maison .wm-title { font-style: italic; }
+.wmenu-maison .wm-mark { font-family: var(--font-display); letter-spacing: 0.08em; }
+
+/* ── Maison: black morocco leather, gilt fillets */
+.cbook-maison { --cb-cover: radial-gradient(120% 90% at 30% 20%, #23201c, #0b0a09 70%); --cb-cover-ink: #e0c27a; --cb-paper: #f4ecdc; --cb-rule: #6f5827; }
+.cbook-maison .cb-cover { border: 1px solid #c9a961; box-shadow: inset 0 0 0 10px #0b0a09, inset 0 0 0 11px rgba(201, 169, 97, 0.7), inset 0 0 0 16px #0b0a09, inset 0 0 0 17px rgba(201, 169, 97, 0.35), -10px 0 0 -4px #000, 0 50px 90px -40px #000; }
+.cbook-maison .cb-title { font-style: italic; }
+/* a few worlds bind the panel more strongly */
+.gm-maison .gm-panel { box-shadow: inset -1px 0 0 var(--accent), inset -6px 0 0 var(--surface), inset -7px 0 0 var(--line), 30px 0 80px -30px #000; }
+
+[data-world="maison"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(240, 190, 170, 0.12), transparent 50%); }
+[data-world="maison"][data-time="day"] .daylight { background: linear-gradient(115deg, rgba(255, 240, 205, 0.12) 0 18%, transparent 18% 24%, rgba(255, 240, 205, 0.08) 24% 36%, transparent 36%); }
+[data-world="maison"][data-time="dusk"] .daylight { background: radial-gradient(60% 40% at 50% 0%, rgba(255, 196, 110, 0.18), transparent 70%); }
+[data-world="maison"][data-time="night"] .daylight { background: radial-gradient(40% 30% at 50% 0%, rgba(255, 200, 120, 0.12), transparent 70%), radial-gradient(130% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.45)); }
+[data-world="maison"] .back-glyph .bk-2 { fill: var(--accent); }

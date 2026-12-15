@@ -2,7 +2,7 @@
  * Extended cellar: real-world ingredients with their true colours.
  * Compact rows → full Ingredient objects.
  */
-import type { BottleShape, Ingredient, IngredientCategory, WorldId } from "@/lib/types";
+import type { BottleShape, Ingredient, IngredientCategory, WorldId } from "../types";
 
 type Row = [
   id: string,
@@ -91,6 +91,7 @@ const ROWS: Row[] = [
   ["guava", "Guava Nektarı", "Guava Nectar", "citrus", [0, 12, 0.6], "#f48a7a", "1.3,o", "410043", ["Hawaii", "Hawaii"], ["guava, çilek", "guava, strawberry", "kalın, tatlı", "thick, sweet", "tropik", "tropical"], ["Hawaii barlarının pembe nektarı.", "The pink nectar of Hawaiian bars."], "tiki"],
   ["coconut-water", "Hindistan Cevizi Suyu", "Coconut Water", "citrus", [0, 4, 0.1], "#f4f1e6", "0.15", "200052", ["Tropikler", "Tropics"], ["hafif ceviz", "light coconut", "mineral", "mineral", "ferah", "refreshing"], ["Doğanın elektrolit içeceği.", "Nature's electrolyte drink."], "tiki"],
   ["lychee", "Liçi Suyu", "Lychee Juice", "citrus", [0, 13, 0.3], "#f6efe6", "0.3,o", "410045", ["Çin", "China"], ["liçi, gül", "lychee, rose", "tatlı", "sweet", "çiçeksi", "floral"], ["Liçi Martini'nin narin çiçeği.", "The delicate blossom of the Lychee Martini."], "sakura"],
+  ["mandarin", "Mandalina Suyu", "Mandarin Juice", "citrus", [0, 10, 0.8], "#f39a1e", "1.4", "320053", ["Akdeniz; Türkiye'de Ege ve Akdeniz kıyıları", "The Mediterranean; Turkey's Aegean and Mediterranean coasts"], ["mandalina kabuğu, bal", "mandarin peel, honey", "tatlı, yumuşak ekşi", "sweet, gently tart", "kabuk yağı", "peel oil"], ["Kışın meyvesi: yılbaşı sofrasının ve kalorifer üstünde kuruyan kabukların kokusu.", "Winter's fruit: the scent of the New Year's table, and of peels drying on the radiator."]],
   ["blood-orange", "Kan Portakalı Suyu", "Blood Orange Juice", "citrus", [0, 9, 1.1], "#c8301e", "1.4", "330052", ["Sicilya", "Sicily"], ["kan portakalı, ahududu", "blood orange, raspberry", "tatlı-ekşi", "sweet-tart", "meyveli", "fruity"], ["Sicilya portakalının yakut rengi.", "The ruby of the Sicilian orange."]],
   ["cucumber", "Salatalık Suyu", "Cucumber Juice", "citrus", [0, 1.5, 0.1], "#b8d98a", "0.8", "010053", ["Her yer", "Everywhere"], ["taze salatalık", "fresh cucumber", "yeşil, serin", "green, cool", "ferah", "crisp"], ["Gin & tonic'in en serin arkadaşı.", "The coolest friend of the gin & tonic."]],
   ["sour-cherry-juice", "Vişne Suyu", "Sour Cherry Juice", "citrus", [0, 11, 1.4], "#6a0a1c", "1.8", "331042", ["Afyon", "Afyon"], ["vişne", "sour cherry", "ekşi-tatlı", "tart-sweet", "meyveli", "fruity"], ["Anadolu'nun en sevilen meyve suyu.", "Anatolia's most beloved juice."], "anatolia"],

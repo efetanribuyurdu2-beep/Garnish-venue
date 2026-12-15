@@ -4,7 +4,7 @@
  * right glass, the right colour); food on a plate.
  */
 import type { ItemKind, MenuItem } from "@/domain/types";
-import type { Glass, Ice, L, Method } from "./types";
+import type { Glass, Ice, L, Method } from "@/core/types";
 
 export type Look =
   | { kind: "glass"; glass: Glass; color: string; opaque: boolean; ice: Ice; method: Method; garnish: string }

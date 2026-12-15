@@ -11,7 +11,7 @@
  * Cereal-based distilled spirits (whisky, vodka, gin) are exempt from the
  * gluten declaration under the same rules, so they are not marked.
  */
-import type { L, Part } from "./types";
+import type { L, Part } from "@/core/types";
 
 export type AllergenId =
   | "gluten"

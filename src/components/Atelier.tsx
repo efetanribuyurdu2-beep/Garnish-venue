@@ -32,7 +32,7 @@ import {
 } from "@/lib/atelierKit";
 import { readTable, rememberTable, useGuestPrefs, writeTable } from "@/lib/guestPrefs";
 import { brandLang, locale, percent, pick, tx } from "@/lib/i18n";
-import type { L, Lang, WorldId } from "@/lib/types";
+import type { L, MenuLang, WorldId } from "@/core/types";
 import { AllergenIcon } from "./AllergenIcon";
 import { GlassReal } from "./glassReal";
 
@@ -357,7 +357,7 @@ const T = {
 
 const FLAVORS = ["sweet", "sour", "bitter", "strong", "fresh", "aromatic"] as const;
 /** "limon kabuğu" → "Limon kabuğu" on a chip (Turkish i → İ) */
-const cap = (s: string, lang: Lang) => s.charAt(0).toLocaleUpperCase(locale(lang)) + s.slice(1);
+const cap = (s: string, lang: MenuLang) => s.charAt(0).toLocaleUpperCase(locale(lang)) + s.slice(1);
 const SAVE_MAX = 6;
 interface Saved {
   d: Design;
@@ -406,8 +406,8 @@ function BottleMark({ b }: { b: ShelfBottle }) {
 export interface AtelierProps {
   shelf: Shelf;
   world: WorldId;
-  lang: Lang;
-  barLang: Lang; // the bartender reads the card in the bar's first language
+  lang: MenuLang;
+  barLang: MenuLang; // the bartender reads the card in the bar's first language
   venueName: string;
   lineName: L; // the menu line, "Kendi kokteylin"
   price: string;
@@ -461,7 +461,7 @@ export function Atelier(p: AtelierProps) {
     ? [...new Set([...parts.flatMap((x) => byId.get(x.id)?.allergens ?? []), ...(garnishes.find((g) => g.id === d.garnish)?.allergens ?? [])])]
     : [];
   const foam = foamOf(bottles);
-  const name = (lang: Lang) => (d ? d.name.trim() || suggestName(p.world, d.frame, lang, nameN) : "");
+  const name = (lang: MenuLang) => (d ? d.name.trim() || suggestName(p.world, d.frame, lang, nameN) : "");
 
   const set = (patch: Partial<Design>) => d && setWish({ ...d, ...patch });
   const setPick = (s: SlotDef, id: string | null) => {

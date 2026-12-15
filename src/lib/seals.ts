@@ -3,7 +3,7 @@
  * and the readings that come out of it (one at random each time it is opened,
  * as with a coffee reading).
  */
-import type { WorldId } from "./types";
+import type { WorldId } from "@/core/types";
 
 export const SEAL: Record<WorldId, { teaser: string; object: string; fortunes: string[] }> = {
   maison: {

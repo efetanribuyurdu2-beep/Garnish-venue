@@ -1,0 +1,157 @@
+/* riviera: the rules about this world alone, served in /theme/riviera.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-riviera, its card .wc-riviera) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="riviera"] {
+  --bg: #17110d;
+  --surface: #221914;
+  --surface2: #2c2019;
+  --ink: #f4ead6;
+  --muted: #c2ad8e;
+  --accent: #e3b341;
+  --accent2: #7d8f3a;
+  --gold: #e3b341;
+  --line: rgba(227, 179, 65, 0.3);
+  --font-display: "Aboreto", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --display-weight: 400;
+  --display-spacing: 0.1em;
+  --radius: 10px;
+  --display-case: uppercase;
+}
+[data-world="riviera"] {
+  --plank-top: linear-gradient(180deg, #5a3a22, #7a5230);
+  --plank-front: linear-gradient(180deg, #e3b341 0 1px, #8a5a30 1px, #4a2e18);
+  --shelf-glow: rgba(255, 200, 120, 0.18);
+}
+[data-world="riviera"] .card,
+[data-world="riviera"] .scale-panel,
+[data-world="riviera"] .detail-art {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(242, 201, 76, 0.06), transparent 60%), var(--surface);
+}
+[data-world="riviera"] .card::after,
+[data-world="riviera"] .scale-panel::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 8px;
+  background: var(--band) repeat-x left center / auto 8px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+[data-world="riviera"] .card { padding-bottom: 26px; }
+[data-world="riviera"] .page-head h1,
+[data-world="riviera"] .hero h1 {
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+[data-world="riviera"] .sign-board {
+  background: #f2e6cc;
+  color: #2a1a10;
+  border: 3px solid #2a4f8a;
+  outline: 2px solid #e3b341;
+  outline-offset: 4px;
+}
+[data-world="riviera"] .sign-board h1 { color: #2a1a10; }
+[data-world="riviera"] .sign-board .eyebrow { color: #8f4526; }
+[data-world="riviera"] .backbar {
+  background: radial-gradient(70% 60% at 50% 0%, rgba(255, 200, 120, 0.14), transparent 70%), linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5)), var(--wall) repeat 0 0 / auto;
+}
+[data-world="riviera"] .backbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 30px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  border-bottom: 3px solid rgba(227, 179, 65, 0.45);
+  pointer-events: none;
+}
+[data-world="riviera"] .shelf { border-image: linear-gradient(180deg, #e3b341, #4a2e18) 1; }
+[data-world="riviera"] .counter {
+  color: #2a1a10;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cpath d='M0 30 C50 22 90 40 150 30 S200 24 220 32 M0 78 C40 86 100 70 160 82 S210 84 220 76' stroke='%23b8a27c' stroke-opacity='.45' fill='none'/%3E%3Cpath d='M20 0 C30 30 24 60 40 120' stroke='%23c8b48c' stroke-opacity='.3' fill='none'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 25%, rgba(60, 35, 15, 0.28)),
+    linear-gradient(90deg, #d8c6a2, #e6d6b6 45%, #d4c19a);
+  border-top: 6px solid #b8603a;
+  box-shadow: inset 0 2px 0 #e3b341;
+  padding-bottom: 30px;
+}
+[data-world="riviera"] .counter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: var(--counter) repeat-x 0 0 / 22px;
+  border-top: 2px solid #2a4f8a;
+  opacity: 0.9;
+}
+[data-world="riviera"] .counter-reflection { opacity: 0.14; }
+[data-world="riviera"] .echo { font-family: "GFS Didot", serif; letter-spacing: 0.24em; }
+[data-world="riviera"] { --font-prose: "Lora", Georgia, serif; }
+
+/* ── Riviera: majolica tile edge, cobalt and lemon, engraved caps */
+[data-world="riviera"] {
+  --ui-thumb: linear-gradient(180deg, #e3b341, #b8862a);
+  --ui-nav: var(--band) repeat-x left center / auto 6px;
+  --ui-nav-h: 6px;
+  --ui-eyebrow: "❦";
+}
+[data-world="riviera"] .btn {
+  background: #f1e6cc;
+  border: 0;
+  border-radius: 2px;
+  color: #23407a;
+  box-shadow: inset 0 0 0 2px #23407a, inset 0 0 0 4px #f1e6cc, inset 0 0 0 5px #e3b341;
+}
+[data-world="riviera"] .btn:hover { box-shadow: inset 0 0 0 2px #23407a, inset 0 0 0 4px #f1e6cc, inset 0 0 0 5px #e3b341, 0 8px 24px -10px #e3b341; }
+[data-world="riviera"] .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 3px var(--bg), inset 0 0 0 4px rgba(125, 143, 58, 0.6); }
+[data-world="riviera"] .chip { border-radius: 2px; }
+[data-world="riviera"] .chip.on { background: #23407a; border-color: #e3b341; color: #f4ead6; }
+[data-world="riviera"] .input,
+[data-world="riviera"] select.input { border-radius: 2px; box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px rgba(125, 143, 58, 0.35); }
+[data-world="riviera"] :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; box-shadow: 0 0 0 5px rgba(35, 64, 122, 0.6); }
+
+/* ── Riviera: a bistro chalkboard in a wooden frame, lemons and vintages */
+.wmenu-riviera .wm-card {
+  --wm-paper: radial-gradient(120% 80% at 30% 20%, #2f3a33, #1d2521 70%);
+  --wm-ink: #f1ede2;
+  --wm-soft: #b9c0b3;
+  --wm-rule: #e3b341;
+  border-radius: 6px;
+  border: 16px solid #6b4a2b;
+  box-shadow: inset 0 0 0 2px #3b2716, 0 0 0 2px #3b2716, 0 40px 80px -40px #000, inset 0 0 70px rgba(0, 0, 0, 0.5);
+}
+.wmenu-riviera .wm-card::before {
+  /* chalk dust */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px) 0 0 / 5px 5px;
+  pointer-events: none;
+}
+.wmenu-riviera .wm-title { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0.02em; }
+.wmenu-riviera .wm-name { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.2rem; }
+.wmenu-riviera .wm-section-title::before,
+.wmenu-riviera .wm-section-title::after { height: 6px; background: var(--band) repeat-x left center / auto 6px; opacity: 0.85; }
+.wmenu-riviera .wm-mark { font-family: "Lora", serif; font-style: italic; color: #e3b341; }
+.wmenu-riviera .wm-leader { border-bottom: 1px dashed rgba(241, 237, 226, 0.35); opacity: 1; }
+
+/* ── Riviera: a cellar notebook bound in linen, with a pressed lemon leaf */
+.cbook-riviera { --cb-cover: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px), linear-gradient(160deg, #3b4a2a, #1f2a16); --cb-cover-ink: #f1e6cc; --cb-paper: #f6efdc; --cb-ink: #2a2014; --cb-rule: #536026; }
+.cbook-riviera .cb-cover { border-radius: 4px 12px 12px 4px; box-shadow: inset 0 0 0 12px rgba(0, 0, 0, 0.15), inset 0 0 0 13px rgba(227, 179, 65, 0.6), -10px 0 0 -4px #141c0e, 0 50px 90px -40px #000; }
+.cbook-riviera .cb-title { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0.02em; }
+.cbook-riviera .cb-right::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--band) repeat-x left center / auto 8px; opacity: 0.8; }
+.gm-riviera .gm-panel { background: radial-gradient(120% 80% at 30% 20%, #2f3a33, #1d2521 70%); }
+
+[data-world="riviera"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(255, 225, 180, 0.12), transparent 55%); }
+[data-world="riviera"][data-time="day"] .daylight { background: repeating-linear-gradient(100deg, rgba(255, 220, 140, 0.1) 0 26px, transparent 26px 60px); mask-image: linear-gradient(180deg, #000, transparent 70%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); }
+[data-world="riviera"][data-time="dusk"] .daylight { background: linear-gradient(0deg, rgba(230, 120, 130, 0.18), rgba(255, 190, 140, 0.08) 40%, transparent 65%); }
+[data-world="riviera"][data-time="night"] .daylight { background: radial-gradient(30% 30% at 50% 100%, rgba(255, 190, 110, 0.14), transparent 75%), radial-gradient(130% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.45)); }
+[data-world="riviera"] .back-glyph .bk-2.line { stroke: #2f5ba8; }

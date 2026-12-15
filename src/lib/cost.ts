@@ -8,10 +8,10 @@
  * costed on its own stand-ins. Wine, beer, food…: the cost of a serving the bar enters.
  */
 import type { MenuItem } from "@/domain/types";
-import { ingredientById } from "@/data/ingredients";
+import { ingredientById } from "@/core/data/ingredients";
 import { isAtelierLine } from "./atelier";
 import { itemFacts, zeroRecipe } from "./facts";
-import type { IngredientCategory, Part } from "./types";
+import type { IngredientCategory, Part } from "@/core/types";
 
 export interface CostSettings {
   vatAlcohol: number; // % on alcoholic drinks

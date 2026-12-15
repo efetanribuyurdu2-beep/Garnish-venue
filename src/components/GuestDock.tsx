@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LANG, tx } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 
 const T = {
   tr: { menu: "Menü", suggest: "Bana öner", atelier: "Kendi kokteylin", prefs: "Tercihler" },
@@ -35,7 +35,7 @@ export function GuestDock({
   atelierHref,
   menuHref,
 }: {
-  lang: Lang;
+  lang: MenuLang;
   /** two languages: a link to the other one */
   langHref?: string;
   langLabel?: string;

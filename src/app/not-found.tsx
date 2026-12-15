@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fonts } from "@/components/Fonts";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark } from "@/core/components/Logo";
 
 export default function NotFound() {
   return (

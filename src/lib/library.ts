@@ -1,12 +1,12 @@
-import { COCKTAILS, GARNISHES } from "@/data/cocktails";
+import { COCKTAILS, GARNISHES } from "@/core/data/cocktails";
 import { AR } from "@/data/i18n/ar";
 import { DE } from "@/data/i18n/de";
 import { ES } from "@/data/i18n/es";
 import { FR } from "@/data/i18n/fr";
 import { RU } from "@/data/i18n/ru";
-import { INGREDIENTS } from "@/data/ingredients";
+import { INGREDIENTS } from "@/core/data/ingredients";
 import { registerLibrary } from "./i18n";
-import type { MoreLang } from "./types";
+import type { MoreLang } from "@/core/types";
 
 /**
  * Registers the Garnish library's Russian, German, Arabic, French and Spanish

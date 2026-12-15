@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 import { WorldBackdrop } from "./WorldBackdrop";
 
 export interface HeroWorld {

@@ -1,0 +1,167 @@
+/* anatolia: the rules about this world alone, served in /theme/anatolia.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-anatolia, its card .wc-anatolia) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="anatolia"] {
+  --bg: #0a1c36;
+  --surface: #0f2849;
+  --surface2: #143259;
+  --ink: #f5ecd9;
+  --muted: #a9b9cf;
+  --accent: #2fb7b0;
+  --accent2: #c8323c;
+  --gold: #d4a94a;
+  --line: rgba(212, 169, 74, 0.35);
+  --font-display: "Aref Ruqaa", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-spacing: 0.01em;
+  --radius: 14px;
+  --display-case: none;
+}
+[data-world="anatolia"] .card {
+  border-color: var(--line);
+  background: linear-gradient(180deg, var(--surface), var(--surface2));
+}
+[data-world="anatolia"] .sign-board {
+  border: 0;
+  outline: 0;
+  padding: 30px 50px 22px;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--band) repeat 0 0 / auto 14px border-box;
+  border: 14px solid transparent;
+}
+[data-world="anatolia"] {
+  --plank-top: linear-gradient(180deg, #4a2c16, #6b4222);
+  --plank-front: linear-gradient(180deg, #e8c77a 0 2px, #6b4222 2px, #3a220f);
+  --shelf-glow: rgba(255, 210, 140, 0.18);
+}
+[data-world="anatolia"] .counter {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 240, 220, 0.06) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 20%, rgba(0, 0, 0, 0.3)),
+    var(--counter) repeat 0 0 / 120px;
+  border-top: 0;
+  padding-top: 38px;
+}
+[data-world="anatolia"] .counter::before,
+[data-world="anatolia"] .counter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #efe3c6 0 2px, transparent 2px 5px);
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+[data-world="anatolia"] .counter::before {
+  top: 0;
+  -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.6));
+  mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.6));
+}
+[data-world="anatolia"] .counter::after {
+  bottom: 0;
+}
+
+/* Anatolia back bar: çini kept as a quiet, dimmed wall with a bright frieze, so bottles read clearly */
+[data-world="anatolia"] .backbar {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 40, 0.55), rgba(8, 18, 40, 0.86) 40%, rgba(6, 12, 28, 0.92)),
+    var(--wall) repeat 0 0 / 72px;
+}
+[data-world="anatolia"] .backbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  background: var(--wall) repeat-x 0 0 / 26px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #d9a521;
+}
+[data-world="anatolia"] .shelf-tabs {
+  margin-top: 26px;
+}
+[data-world="anatolia"] .echo { font-family: "Noto Sans Old Turkic", sans-serif; letter-spacing: 0.4em; color: var(--gold); }
+
+/* ── Anatolia: woven kilim, madder red, gold thread, rounded arch tops */
+[data-world="anatolia"] {
+  --ui-thumb: linear-gradient(180deg, #c8323c, #8e1f27);
+  --ui-nav: var(--band) repeat-x left center / auto 6px;
+  --ui-nav-h: 6px;
+  --ui-nav-origin: left;
+  --ui-eyebrow: "❖";
+  --ui-field-focus: 0 0 0 3px rgba(212, 169, 74, 0.25);
+}
+[data-world="anatolia"] .btn {
+  background: linear-gradient(180deg, #c8323c, #8e1f27);
+  border: 1px solid var(--gold);
+  color: #f5ecd9;
+  border-radius: 18px 18px 6px 6px;
+  box-shadow: inset 0 -5px 0 -2px rgba(212, 169, 74, 0.55), inset 0 0 0 3px rgba(10, 28, 54, 0.35);
+}
+[data-world="anatolia"] .btn.ghost { background: transparent; color: var(--gold); box-shadow: inset 0 -3px 0 -1px rgba(212, 169, 74, 0.5); }
+[data-world="anatolia"] .chip { border-style: dashed; border-color: rgba(212, 169, 74, 0.45); }
+[data-world="anatolia"] .chip.on { background: #a3262e; border: 1px solid var(--gold); color: #f5ecd9; }
+[data-world="anatolia"] .input,
+[data-world="anatolia"] select.input { border-color: rgba(212, 169, 74, 0.45); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px rgba(212, 169, 74, 0.18); }
+[data-world="anatolia"] :focus-visible { outline: 2px dashed var(--gold); outline-offset: 3px; }
+[data-world="anatolia"] ::selection { background: #c8323c; color: #f5ecd9; }
+
+/* ── Anatolia: a meyhane list under a mihrab arch, kilim band, gold thread */
+.wmenu-anatolia .wm-card {
+  --wm-paper: linear-gradient(180deg, #102a4c, #0a1c36 70%);
+  --wm-rule: var(--gold);
+  border-radius: 50% 50% 18px 18px / 140px 140px 18px 18px;
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 6px #0a1c36, inset 0 0 0 8px rgba(200, 50, 60, 0.7), 0 40px 80px -40px #000;
+  padding-top: clamp(60px, 9vw, 110px);
+}
+.wmenu-anatolia .wm-card::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 14px;
+  height: 12px;
+  background: var(--band) repeat-x left center / auto 12px;
+}
+.wmenu-anatolia .wm-body { position: relative; isolation: isolate; }
+.wmenu-anatolia .wm-body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(78%, 560px);
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.17;
+  /* tulip: pink petals, green stem and leaves, a thin gold line around them */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cg stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M150 250 C 148 300 150 340 152 390' fill='none' stroke='%235f9a6a' stroke-width='5'/%3E%3Cpath d='M151 320 C 118 312 92 290 78 254 C 112 258 138 280 151 320 Z' fill='%235f9a6a' stroke='%23d4a94a'/%3E%3Cpath d='M151 350 C 186 340 212 316 226 280 C 192 286 164 308 151 350 Z' fill='%235f9a6a' stroke='%23d4a94a'/%3E%3Cpath d='M150 250 C 92 236 66 176 78 104 C 102 132 124 140 136 128 C 128 92 134 56 150 28 C 166 56 172 92 164 128 C 176 140 198 132 222 104 C 234 176 208 236 150 250 Z' fill='%23e8899f' stroke='%23d4a94a'/%3E%3Cpath d='M150 250 C 132 210 128 166 136 128 M150 250 C 168 210 172 166 164 128' fill='none' stroke='%23b8506a'/%3E%3Cpath d='M150 250 V 70' fill='none' stroke='%23f4b8c6' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.wmenu-anatolia .wm-corner.tl,
+.wmenu-anatolia .wm-corner.tr { display: none; }
+.wmenu-anatolia .wm-section-title { justify-content: center; font-family: var(--font-display); text-transform: none; letter-spacing: 0.02em; font-size: 1.5rem; }
+.wmenu-anatolia .wm-section-title::before,
+.wmenu-anatolia .wm-section-title::after { height: 6px; background: var(--band) repeat-x left center / auto 6px; opacity: 0.9; }
+.wmenu-anatolia .wm-mark { font-family: var(--font-display); font-size: 1.3rem; }
+.wmenu-anatolia .wm-leader { border-bottom-style: dashed; border-color: var(--gold); }
+
+/* ── Anatolia: an illuminated manuscript, tezhip border in gold and lapis */
+.cbook-anatolia { --cb-cover: linear-gradient(160deg, #7a1d24, #4a0f15); --cb-cover-ink: #f0d08a; --cb-paper: #f1e5c8; --cb-ink: #2a1a10; --cb-rule: #704c1a; }
+.cbook-anatolia .cb-cover { border-radius: 8px; box-shadow: inset 0 0 0 12px rgba(0, 0, 0, 0.2), inset 0 0 0 14px #d4a94a, inset 0 0 0 26px rgba(12, 35, 70, 0.55), inset 0 0 0 28px #d4a94a, 0 50px 90px -40px #000; }
+.cbook-anatolia .cb-cover::before { content: ""; position: absolute; inset: 40px; border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px; border: 1px solid rgba(240, 208, 138, 0.55); pointer-events: none; }
+.cbook-anatolia .cb-right { border-left: 0; background: linear-gradient(90deg, transparent 0 calc(100% - 22px), rgba(168, 116, 42, 0.18) calc(100% - 22px)); }
+.cbook-anatolia .cb-right::before { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(168, 116, 42, 0.55); box-shadow: inset 0 0 0 4px var(--cb-paper), inset 0 0 0 5px rgba(23, 60, 110, 0.45); pointer-events: none; }
+.cbook-anatolia .cb-name { font-family: var(--font-display); }
+.gm-anatolia .gm-panel { background: linear-gradient(180deg, #102a4c, #0a1c36 70%); }
+
+[data-world="anatolia"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(255, 176, 140, 0.16), rgba(255, 210, 160, 0.05) 40%, transparent 60%); }
+[data-world="anatolia"][data-time="day"] .daylight { background: radial-gradient(90% 60% at 80% 0%, rgba(255, 228, 170, 0.14), transparent 65%); }
+[data-world="anatolia"][data-time="dusk"] .daylight { background: linear-gradient(0deg, rgba(200, 50, 60, 0.2), rgba(230, 120, 60, 0.08) 35%, transparent 60%); }
+[data-world="anatolia"][data-time="night"] .daylight { background: radial-gradient(18% 14% at 82% 12%, rgba(240, 236, 210, 0.2), transparent 70%), radial-gradient(130% 90% at 50% 40%, transparent 45%, rgba(4, 10, 30, 0.45)); }

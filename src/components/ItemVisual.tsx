@@ -1,7 +1,7 @@
 import type { MenuItem } from "@/domain/types";
 import { itemFacts } from "@/lib/facts";
 import { lookOf } from "@/lib/itemLook";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 import { FoodPlate } from "./FoodPlate";
 import { GlassReal } from "./glassReal";
 

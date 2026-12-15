@@ -1,4 +1,4 @@
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 /**
  * Food, drawn like the glasses (same light, same 120×160 frame): a glazed

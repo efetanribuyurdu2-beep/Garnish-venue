@@ -1,4 +1,4 @@
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 /**
  * Each world's sealed object, hand drawn: closed it keeps its secret; inside a

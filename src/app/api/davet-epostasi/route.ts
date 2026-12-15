@@ -4,7 +4,7 @@ import { inviteEmail } from "@/lib/email/templates";
 import { brandLang } from "@/lib/i18n";
 import { siteOrigin } from "@/lib/siteUrl";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/env";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 /**
  * Sends a bar invitation by email (Resend). Off until RESEND_API_KEY and EMAIL_FROM are set (the panel then

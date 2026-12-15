@@ -5,15 +5,15 @@
  * alcohol-free stand-ins when the bar pours 0% versions. Only that shelf goes
  * to the phone, never the catalogue.
  */
-import { GARNISHES } from "@/data/cocktails";
-import { ingredientById } from "@/data/ingredients";
+import { GARNISHES } from "@/core/data/cocktails";
+import { ingredientById } from "@/core/data/ingredients";
 import { REGISTER } from "@/data/kitchen";
 import type { MenuItem, VenueMenu } from "@/domain/types";
 import { allergensOf } from "./allergens";
 import type { Role, ShelfBottle, ShelfGarnish } from "./atelierKit";
 import { kindOf } from "./itemLook";
-import type { Glass, Ingredient, L, WorldId } from "./types";
-import { isAlcoholic, zeroSwap } from "./zero";
+import type { Glass, Ingredient, L, WorldId } from "@/core/types";
+import { isAlcoholic, zeroSwap } from "@/core/zero";
 
 /** `details.style` of the menu line that opens the Atelier (kind "other") */
 export const ATELIER = "atelier";

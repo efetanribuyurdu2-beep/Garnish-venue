@@ -3,7 +3,7 @@
  * (a 0.0–0.5% "spirit", a syrup, a juice or a blend of them), so any recipe,
  * classic or user-made, can be poured without alcohol.
  */
-import { ingredientById } from "@/data/ingredients";
+import { ingredientById } from "./data/ingredients";
 import type { Cocktail, Part } from "./types";
 
 type Sub = [id: string, factor: number][]; // factor 0 = "a handful" (herbs)

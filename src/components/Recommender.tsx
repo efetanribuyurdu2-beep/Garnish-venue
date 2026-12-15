@@ -7,7 +7,7 @@ import { itemHref, recommend } from "@/lib/guestChoice";
 import { useGuestPrefs } from "@/lib/guestPrefs";
 import { pick, tx } from "@/lib/i18n";
 import { AXES, MOODS, match, type Mood } from "@/lib/moods";
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 import type { SectionView } from "@/lib/view";
 import { AllergenIcon } from "./AllergenIcon";
 
@@ -146,7 +146,7 @@ const T = {
  * every candidate is judged as the version that would be served, and when nothing
  * fits it says so instead of relaxing them.
  */
-export function Recommender({ sections, lang, base, query }: { sections: SectionView[]; lang: Lang; base: string; query: string }) {
+export function Recommender({ sections, lang, base, query }: { sections: SectionView[]; lang: MenuLang; base: string; query: string }) {
   const t = tx(T, lang);
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => {

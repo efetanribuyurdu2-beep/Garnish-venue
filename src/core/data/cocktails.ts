@@ -1,4 +1,5 @@
-import type { Cocktail, Glass, Ice, L, Method, Mood, Part, Root, WorldId } from "@/lib/types";
+import type { Cocktail, Glass, Ice, L, Method, Mood, Part, Root, WorldId } from "../types";
+import { SEASON_DRINKS } from "./seasonDrinks";
 
 const l = (tr: string, en: string): L => ({ tr, en });
 
@@ -459,7 +460,7 @@ export const COCKTAILS: Cocktail[] = [
     [["red-wine", 90], ["aquavit", 30], ["cinnamon-syrup", 15], ["orange", 15]],
     l("İskandinavya, 1600'ler", "Scandinavia, 1600s"),
     l("Kış gecelerinin sıcak şarabı: tarçın, portakal ve bir yudum akvavit. Ocak başında, huş kupada.", "The hot wine of winter nights: cinnamon, orange and a splash of aquavit, by the stove in a birch cup."),
-    ["fireside", "celebrate"], { note: l("Malzemeleri kaynatmadan ısıt; buz yok, sıcak servis edilir.", "Warm the ingredients without boiling; no ice, serve hot.") }),
+    ["fireside", "celebrate"], { hot: true, note: l("Malzemeleri kaynatmadan ısıt; buz yok, sıcak servis edilir.", "Warm the ingredients without boiling; no ice, serve hot.") }),
   c("lingon-fizz", l("Lingon Fizz", "Lingon Fizz"), "boreal", "highball", "iceglass", "none", "build", "lingonberry",
     [["lingonberry-syrup", 20], ["lemon", 20], ["soda", 90, true]],
     l("Aurora Hall", "Aurora Hall"),
@@ -512,6 +513,9 @@ export const COCKTAILS: Cocktail[] = [
     l("La Cave Riviera", "La Cave Riviera"),
     l("Ligurya'nın acı turunç gazozu, biberiye ve portakalla. Alkolsüz bir amaro kadar derin.", "Liguria's bitter-orange soda with rosemary and orange, as deep as an amaro without the alcohol."),
     ["sunset", "party"]),
+
+  // ───────────────────────── Seasons (seasonDrinks.ts): on the menus while their season is on
+  ...SEASON_DRINKS,
 ];
 
 export const cocktailById = (id: string) => COCKTAILS.find((c) => c.id === id);

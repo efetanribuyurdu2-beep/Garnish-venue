@@ -1,0 +1,92 @@
+/* tiki: the rules about this world alone, served in /theme/tiki.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-tiki, its card .wc-tiki) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="tiki"] {
+  --bg: #0b1912;
+  --surface: #11251b;
+  --surface2: #173123;
+  --ink: #f4ead2;
+  --muted: #b8b394;
+  --accent: #f0a04b;
+  --accent2: #e2574c;
+  --line: rgba(240, 160, 75, 0.32);
+  --font-display: "Kavoon", Georgia, serif;
+  --font-body: "Karla", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.02em;
+  --radius: 20px;
+  --display-case: none;
+}
+[data-world="tiki"] .card {
+  border-width: 2px;
+}
+[data-world="tiki"] .counter {
+  border-top: 14px solid transparent;
+  border-image: repeating-linear-gradient(100deg, #c9a25a 0 4px, #8a6a2f 4px 6px, #e3c17d 6px 9px) 14;
+}
+[data-world="tiki"] {
+  --plank-top: repeating-linear-gradient(90deg, #c9a25a 0 10px, #b8914c 10px 12px);
+  --plank-front: repeating-linear-gradient(90deg, #d9b56a 0 9px, #8a6a2f 9px 10px, #c9a25a 10px 19px, #8a6a2f 19px 20px);
+  --shelf-glow: rgba(240, 160, 75, 0.22);
+}
+[data-world="tiki"] { --font-prose: "Karla", system-ui, sans-serif; }
+
+/* ── Tiki: bamboo poles, rope, chunky carved shapes */
+[data-world="tiki"] {
+  --ui-thumb: repeating-linear-gradient(180deg, #c99a4e 0 22px, #7a5a26 22px 24px);
+  --ui-thumb-r: 6px;
+  --ui-nav: repeating-linear-gradient(115deg, #f0a04b 0 4px, #7a5a26 4px 7px);
+  --ui-nav-h: 4px;
+  --ui-nav-origin: left;
+  --ui-eyebrow: "✺";
+}
+[data-world="tiki"] .nav-links a::after { border-radius: 4px; }
+[data-world="tiki"] .btn {
+  /* bamboo: a node near each end, the grain running along the pole */
+  background: linear-gradient(90deg, transparent 10px, rgba(70, 45, 15, 0.6) 10px 12px, rgba(255, 230, 170, 0.4) 12px 13px, transparent 13px calc(100% - 13px), rgba(255, 230, 170, 0.4) calc(100% - 13px) calc(100% - 12px), rgba(70, 45, 15, 0.6) calc(100% - 12px) calc(100% - 10px), transparent calc(100% - 10px)),
+    repeating-linear-gradient(180deg, transparent 0 3px, rgba(120, 80, 25, 0.12) 3px 4px), linear-gradient(180deg, #f2cd7d, #d39a43 55%, #a06c22);
+  padding-inline: 32px;
+  border: 2px solid #4a2f10;
+  border-radius: 14px;
+  color: #2a1807;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #4a2f10, inset 0 2px 0 rgba(255, 240, 200, 0.5);
+}
+[data-world="tiki"] .btn:hover { transform: translateY(-2px) rotate(-0.6deg); }
+[data-world="tiki"] .btn.ghost { background: transparent; color: var(--accent); border: 2px dashed var(--accent); box-shadow: none; }
+[data-world="tiki"] .chip { border-width: 2px; font-weight: 600; }
+[data-world="tiki"] .chip.on { background: #b83c33; border-color: #4a2f10; color: #fff4e0; box-shadow: 0 2px 0 #4a2f10; }
+[data-world="tiki"] .input,
+[data-world="tiki"] select.input { border-width: 2px; border-radius: 14px; }
+[data-world="tiki"] :focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
+
+/* ── Tiki: a grog log on a bamboo-framed board, mana strength dots */
+.wmenu-tiki .wm-card {
+  --wm-paper: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 22px), linear-gradient(180deg, #3a2412, #24160a);
+  --wm-ink: #f4ead2;
+  --wm-soft: #cdb98e;
+  border-radius: 22px;
+  border: 14px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #d39a43 0 54px, #7a5a26 54px 57px, #f2cd7d 57px 58px) 14;
+  box-shadow: 0 40px 80px -40px #000, inset 0 0 50px rgba(0, 0, 0, 0.5);
+}
+.wmenu-tiki .wm-title { color: #f0a04b; text-shadow: 3px 3px 0 #4a2f10; transform: rotate(-1.5deg); }
+.wmenu-tiki .wm-section-title { font-family: var(--font-display); text-transform: none; letter-spacing: 0.02em; font-size: 1.5rem; color: #e2574c; }
+.wmenu-tiki .wm-section-title::before,
+.wmenu-tiki .wm-section-title::after { height: 4px; background: repeating-linear-gradient(115deg, #f0a04b 0 4px, #7a5a26 4px 7px); opacity: 1; border-radius: 4px; }
+.wmenu-tiki .wm-mark { color: #f0a04b; letter-spacing: 0.15em; }
+.wmenu-tiki .wm-leader { border-bottom: 2px dashed rgba(240, 160, 75, 0.35); opacity: 1; }
+
+/* ── Tiki: a bamboo-bound scrapbook with lashed spine */
+.cbook-tiki { --cb-cover: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 24px), linear-gradient(160deg, #3a2412, #1e1209); --cb-cover-ink: #f0a04b; --cb-paper: #f2e6cc; --cb-ink: #2a1807; --cb-rule: #8f3f1e; }
+.cbook-tiki .cb-cover { border-left: 22px solid transparent; border-image: repeating-linear-gradient(180deg, #d39a43 0 60px, #7a5a26 60px 64px) 22; box-shadow: 0 50px 90px -40px #000; }
+.cbook-tiki .cb-title { font-family: var(--font-display); text-shadow: 3px 3px 0 #4a2f10; }
+.cbook-tiki .cb-spread { border-radius: 14px; }
+.cbook-tiki .cb-left::after { content: ""; position: absolute; top: 14px; left: 50%; width: 90px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(240, 220, 170, 0.75); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+.gm-tiki .gm-panel { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 22px), linear-gradient(180deg, #3a2412, #24160a); }
+
+[data-world="tiki"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(255, 200, 160, 0.14), transparent 55%); }
+[data-world="tiki"][data-time="day"] .daylight { background: radial-gradient(70% 50% at 50% -10%, rgba(255, 245, 200, 0.16), transparent 65%); }
+[data-world="tiki"][data-time="dusk"] .daylight { background: linear-gradient(0deg, rgba(240, 90, 120, 0.2), rgba(240, 160, 75, 0.12) 35%, transparent 65%); }
+[data-world="tiki"][data-time="night"] .daylight { background: radial-gradient(20% 30% at 6% 100%, rgba(255, 140, 50, 0.2), transparent 75%), radial-gradient(20% 30% at 94% 100%, rgba(255, 140, 50, 0.2), transparent 75%), linear-gradient(0deg, transparent, rgba(0, 10, 20, 0.3)); }

@@ -1,6 +1,10 @@
-/** guest languages: Turkish and English everywhere; the others for guest menus (Venue), falling back to English */
-export type Lang = "tr" | "en" | "ru" | "de" | "ar" | "fr" | "es";
-export type MoreLang = Exclude<Lang, "tr" | "en">;
+/**
+ * Turkish and English, required everywhere (the site speaks these two). Venue's guest menus
+ * add five more, optional on every text and falling back to English (`MenuLang`).
+ */
+export type Lang = "tr" | "en";
+export type MoreLang = "ru" | "de" | "ar" | "fr" | "es";
+export type MenuLang = Lang | MoreLang;
 export type L = { tr: string; en: string } & Partial<Record<MoreLang, string>>;
 
 export type WorldId =
@@ -59,7 +63,7 @@ export interface Ingredient {
   notes: { nose: L; palate: L; finish: L };
   story: L;
   swaps?: string[]; // ingredient ids
-  premium?: string; // a premium bottle to try
+  choose?: L; // what to look for on a bottle's label, never a brand (data/bottleGuide.ts)
   world?: WorldId; // highlighted in this world
   kcal?: number; // per 100 ml, non-alcohol, non-sugar extra (cream etc.)
   shape?: BottleShape; // back-bar bottle silhouette (defaults by category)
@@ -94,7 +98,12 @@ export type Glass =
   | "kuksa"
   | "iceglass"
   | "kylix"
-  | "terracotta";
+  | "terracotta"
+  // hot drinks
+  | "toddy";
+
+/** A season laid over every world (src/lib/seasons.ts). */
+export type SeasonId = "yilbasi";
 
 export type Method = "shake" | "dryshake" | "stir" | "build" | "blend" | "swizzle";
 export type Ice = "none" | "cube" | "sphere" | "crushed" | "collins";
@@ -132,4 +141,6 @@ export interface Cocktail {
   moods: Mood[];
   note?: L; // extra step / tip
   author?: string; // user creations
+  season?: SeasonId; // a season's drink (world "all"): on the menus while its season is on
+  hot?: boolean; // served hot (Glögg in its kuksa); every drink in the toddy glass is hot too
 }

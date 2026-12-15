@@ -8,7 +8,7 @@ import { ATELIER_INTRO, atelierLineOf, shelfOf } from "@/lib/atelier";
 import { LANG, localise, money, pick, t } from "@/lib/i18n";
 import { Tally } from "@/components/Tally";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
-import type { L } from "@/lib/types";
+import type { L } from "@/core/types";
 
 type Params = Promise<{ venue: string }>;
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { WORLDS, worldById } from "@/data/worlds";
+import { WORLDS, worldById } from "@/core/data/worlds";
 import { brandLang, nameLang, pick } from "@/lib/i18n";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 import { HEAD } from "@/lib/worldMenu";
 import { demoForWorld } from "@/repo/demo";
 import { DrinkPhoto } from "./DrinkPhoto";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePanelUser } from "@/components/panel/PanelShell";
-import { worldById } from "@/data/worlds";
+import { worldById } from "@/core/data/worlds";
 import { acceptInvite, inviteInfo, signOut, teamError, type InviteInfo } from "@/lib/panel/db";
 import { brandLang, nameLang } from "@/lib/i18n";
 import { ROLE_HINT, ROLE_LABEL } from "@/lib/panel/labels";

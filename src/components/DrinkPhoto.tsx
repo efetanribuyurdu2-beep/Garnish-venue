@@ -1,10 +1,10 @@
 import type { Photo } from "@/domain/types";
 import { pick, t } from "@/lib/i18n";
 import { photoSrc, unsplashRef } from "@/lib/photos";
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 
 /** A drink's photograph, framed for the menu (thumb) or the drink page (hero, with credit). */
-export function DrinkPhoto({ photo, w, h, lang, name, credit = false, eager = false, className = "" }: { photo: Photo; w: number; h: number; lang: Lang; name: string; credit?: boolean; eager?: boolean; className?: string }) {
+export function DrinkPhoto({ photo, w, h, lang, name, credit = false, eager = false, className = "" }: { photo: Photo; w: number; h: number; lang: MenuLang; name: string; credit?: boolean; eager?: boolean; className?: string }) {
   return (
     <figure className={`dp ${className}`} style={{ background: photo.color ?? "var(--surface2)", aspectRatio: `${w} / ${h}` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

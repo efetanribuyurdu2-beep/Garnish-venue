@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark } from "@/core/components/Logo";
 import { db, signOut } from "@/lib/panel/db";
 import { safeNext } from "@/lib/panel/labels";
 import { supabaseConfigured } from "@/lib/supabase/env";

@@ -5,10 +5,10 @@
  *  - shownOf(): what the panel records next to a confirmation (name, ingredients, allergens, the 0% version's).
  *  - the printed list's changes since it was last printed, counted and worded for the panel.
  */
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 import type { MenuItem } from "@/domain/types";
-import { GARNISHES } from "@/data/cocktails";
-import { ingredientById } from "@/data/ingredients";
+import { GARNISHES } from "@/core/data/cocktails";
+import { ingredientById } from "@/core/data/ingredients";
 import { factsOf, itemFacts, zeroRecipe } from "./facts";
 
 type ContentOf = Partial<Pick<MenuItem, "kind" | "recipe" | "description" | "details" | "zeroPrice" | "extraAllergens">>;
@@ -77,7 +77,7 @@ export interface PrintChange {
   to: number | null;
 }
 export interface PrintStatus {
-  last: { at: string; by: string | null; lang: Lang; paper: "world" | "light" | "elsewhere" } | null;
+  last: { at: string; by: string | null; lang: MenuLang; paper: "world" | "light" | "elsewhere" } | null;
   changes: PrintChange[];
 }
 

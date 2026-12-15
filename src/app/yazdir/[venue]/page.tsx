@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AllergenIcon } from "@/components/AllergenIcon";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark } from "@/core/components/Logo";
 import { PrintBar } from "@/components/PrintBar";
-import { ingredientById } from "@/data/ingredients";
+import { ingredientById } from "@/core/data/ingredients";
 import { factsOf, itemFacts, zeroRecipe } from "@/lib/facts";
 import "@/lib/library";
 import { brandLang, isLang, LANG, locale, money, nameLang, percent, pick, tx } from "@/lib/i18n";
@@ -13,7 +13,7 @@ import { isAtelierLine } from "@/lib/atelier";
 import { qrSvg } from "@/lib/qr";
 import { HEAD } from "@/lib/worldMenu";
 import { siteOrigin } from "@/lib/siteUrl";
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 import { draftParam, getVenueMenu } from "@/repo";
 
 type Params = Promise<{ venue: string }>;
@@ -50,7 +50,7 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
   const menu = await getVenueMenu(slug, draftParam(sp.taslak));
   if (!menu) notFound();
   const v = menu.venue;
-  const lang: Lang = isLang(sp.lang) && v.languages.includes(sp.lang) ? sp.lang : "tr";
+  const lang: MenuLang = isLang(sp.lang) && v.languages.includes(sp.lang) ? sp.lang : "tr";
   const light = sp.kagit === "acik";
   // inside the panel's preview the panel has its own buttons: no toolbar
   const embedded = sp.gomulu === "1";
@@ -83,7 +83,7 @@ export default async function PrintedMenu({ params, searchParams }: { params: Pa
   const lines = sections.flatMap((x) => x.items.map((i) => i.it));
   const checked = lines.length > 0 && lines.every((i) => i.checkedAt) ? lines.map((i) => i.checkedAt!).sort().at(-1) : undefined;
   const checkedOn = checked && new Date(checked).toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" });
-  const href = (l: Lang, paperLight: boolean) => {
+  const href = (l: MenuLang, paperLight: boolean) => {
     const p = new URLSearchParams();
     if (l !== "tr") p.set("lang", l);
     if (paperLight) p.set("kagit", "acik");

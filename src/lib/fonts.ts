@@ -1,4 +1,4 @@
-import type { Lang, WorldId } from "./types";
+import type { MenuLang, WorldId } from "@/core/types";
 
 /**
  * Google Fonts, per world. One stylesheet with all nine worlds' families was
@@ -60,7 +60,7 @@ const WORLD: Record<WorldId, string[]> = {
  * from the first face that has it, so Latin names keep the world's face. The stacks are in
  * globals.css ("MORE LANGUAGES"); keep the two in step.
  */
-const SCRIPT: Partial<Record<Lang, Record<WorldId, string[]>>> = {
+const SCRIPT: Partial<Record<MenuLang, Record<WorldId, string[]>>> = {
   ru: {
     maison: ["Playfair Display"],
     anatolia: ["Cormorant Garamond"],
@@ -86,7 +86,7 @@ const SCRIPT: Partial<Record<Lang, Record<WorldId, string[]>>> = {
 };
 
 /** the stylesheet address for these worlds' families (and the partners a language needs), or for every family when none are given */
-export function fontsHref(worlds?: WorldId[], lang?: Lang) {
+export function fontsHref(worlds?: WorldId[], lang?: MenuLang) {
   const script = lang ? SCRIPT[lang] : undefined;
   const names = worlds ? [...new Set([...BASE, ...worlds.flatMap((w) => [...WORLD[w], ...(script?.[w] ?? [])])])] : Object.keys(FAMILIES);
   const q = names.map((n) => `family=${n.replace(/ /g, "+")}${FAMILIES[n] ? `:${FAMILIES[n]}` : ""}`).join("&");

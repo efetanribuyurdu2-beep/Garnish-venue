@@ -1,4 +1,4 @@
-import type { Glass, Ice, Method, WorldId } from "@/lib/types";
+import type { Glass, Ice, Method, WorldId } from "../types";
 
 /**
  * Realistic glassware. Each world has its own glass craft:
@@ -47,6 +47,8 @@ const SHAPES: Record<Glass, Shape> = {
   kuksa: { bowl: "M28 84 H92 C92 112 80 130 60 130 C40 130 28 112 28 84 Z", liquid: "M28 84 H92 C92 112 80 130 60 130 C40 130 28 112 28 84 Z", top: 85, bottom: 128, rim: [60, 84, 32], band: [92, 98] },
   kylix: { bowl: "M14 100 H106 C104 116 84 124 60 124 C36 124 16 116 14 100 Z", liquid: "M14 100 H106 C104 116 84 124 60 124 C36 124 16 116 14 100 Z", top: 101, bottom: 122, rim: [60, 100, 46], band: [106, 112] },
   terracotta: { bowl: "M34 72 H86 L82 140 Q82 145 77 145 H43 Q38 145 38 140 Z", liquid: "M34 72 H86 L82 140 Q82 145 77 145 H43 Q38 145 38 140 Z", top: 73, bottom: 143, rim: [60, 72, 26], band: [90, 98] },
+  // ── hot drinks: a footed glass mug with a handle (Irish coffee glass)
+  toddy: { bowl: "M35 34 C34 72 37 100 45 109 Q60 117 75 109 C83 100 86 72 85 34 Z", liquid: "M36.2 48 H83.8 C83.6 76 81 99 74 106 Q60 113 46 106 C39 99 36.4 76 36.2 48 Z", stem: "M55.5 113 C56.5 121 56.5 127 53.5 136 H66.5 C63.5 127 63.5 121 64.5 113 Z", foot: [60, 138, 22], top: 48, bottom: 110, rim: [60, 34, 25], band: [58, 66] },
 };
 
 /** Rim and liquid top of a vessel, in its 120×160 drawing units (for the Atelier's pour). */
@@ -518,6 +520,21 @@ export function GlassSvg({
         </g>
       )}
 
+      {/* the toddy glass's handle, glass like the body, and the steam of a hot drink */}
+      {glass === "toddy" && (
+        <g>
+          <path d="M84.5 46 C103 45 106 86 83 92" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="6" strokeLinecap="round" />
+          <path d="M84.5 46 C103 45 106 86 83 92" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".8" />
+          <path d="M86 50.5 C98 51 100 82 84 87" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth=".7" />
+          {!empty && (
+            <g className="steam" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M50 26 C46 20 54 16 50 9" strokeOpacity=".22" />
+              <path d="M62 24 C58 17 67 13 62 5" strokeOpacity=".18" />
+              <path d="M72 27 C69 22 75 18 72 12" strokeOpacity=".14" />
+            </g>
+          )}
+        </g>
+      )}
       {/* vessel */}
       {OPAQUE_VESSELS.has(glass) ? (
         <SolidVessel glass={glass} color={color} empty={empty} uid={uid} />

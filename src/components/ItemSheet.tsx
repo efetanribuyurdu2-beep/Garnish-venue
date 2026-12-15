@@ -3,14 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { dir } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
+import type { MenuLang } from "@/core/types";
 
 /**
  * A drink opened from the menu slides up over it (an intercepted route), so
  * closing returns the guest to the same place in the menu. Opened directly
  * (shared link, refresh), the same drink is a full page instead.
  */
-export function ItemSheet({ world, palette, lang, closeLabel, children }: { world: string; palette: string; lang: Lang; closeLabel: string; children: React.ReactNode }) {
+export function ItemSheet({ world, palette, lang, closeLabel, children }: { world: string; palette: string; lang: MenuLang; closeLabel: string; children: React.ReactNode }) {
   const router = useRouter();
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {

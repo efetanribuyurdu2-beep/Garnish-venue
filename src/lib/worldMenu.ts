@@ -4,7 +4,7 @@
  * under the menu, and Japanese names for Sakura's oshinagaki. Prices are always
  * real prices; the world's mark sits beside them.
  */
-import type { L, Root, WorldId } from "./types";
+import type { L, Root, WorldId } from "@/core/types";
 
 export interface MarkInput {
   index: number; // 0-based, across the whole menu

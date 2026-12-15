@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { MenuItem } from "@/domain/types";
-import { CATEGORY_LABEL, ingredientById } from "@/data/ingredients";
+import { CATEGORY_LABEL, ingredientById } from "@/core/data/ingredients";
 import { averagePour, defaultUnit, health, margin, marginRows, recipeCost, shelfUse, suggestPrice, unitHint, type CostSettings, type IngredientCost, type MarginRow } from "@/lib/cost";
 import { loadCosts, saveCostSettings, saveIngredientCosts, saveItem, saveItemCost, type Costs, type Workspace } from "@/lib/panel/db";
 import { kurusToTl, tl, tlToKurus } from "@/lib/panel/labels";
-import type { IngredientCategory, Part } from "@/lib/types";
+import type { IngredientCategory, Part } from "@/core/types";
 
 /** undefined while loading, false when the database has no cost tables yet (0008 not applied) */
 export function useCosts(venueId: string) {

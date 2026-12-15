@@ -3,7 +3,7 @@
 import { DrinkPhoto } from "@/components/DrinkPhoto";
 import { ItemVisual } from "@/components/ItemVisual";
 import type { MenuItem } from "@/domain/types";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 /** The bar's photo, or the item drawn (glass in the drink's colour, wine glass, plate…), as on the guest menu. */
 export function ItemThumb({ item, world, size = 44 }: { item: Pick<MenuItem, "recipe" | "photo" | "slug" | "name" | "kind" | "details" | "extraAllergens">; world: WorldId; size?: number }) {

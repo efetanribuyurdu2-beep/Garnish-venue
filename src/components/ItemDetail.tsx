@@ -1,6 +1,6 @@
 import type { MenuItem, Venue } from "@/domain/types";
 import { locale, nameLang, percent, pick, t } from "@/lib/i18n";
-import type { Flavor, Lang, WorldId } from "@/lib/types";
+import type { Flavor, MenuLang, WorldId } from "@/core/types";
 import { itemDetail, itemView } from "@/lib/view";
 import { DrinkPhoto } from "./DrinkPhoto";
 import { ItemVisual } from "./ItemVisual";
@@ -10,10 +10,10 @@ import { VersionSwitch, type VersionView } from "./VersionSwitch";
 type D = ReturnType<typeof itemDetail>;
 type V = D["original"];
 
-const ORIGIN: Record<Lang, string> = { tr: "Köken", en: "Origin", ru: "Происхождение", de: "Herkunft", ar: "المنشأ", fr: "Origine", es: "Origen" };
-const SERVING: Record<Lang, string> = { tr: "Servis", en: "Serving", ru: "Подача", de: "Portion", ar: "الحصة", fr: "Portion", es: "Ración" };
+const ORIGIN: Record<MenuLang, string> = { tr: "Köken", en: "Origin", ru: "Происхождение", de: "Herkunft", ar: "المنشأ", fr: "Origine", es: "Origen" };
+const SERVING: Record<MenuLang, string> = { tr: "Servis", en: "Serving", ru: "Подача", de: "Portion", ar: "الحصة", fr: "Portion", es: "Ración" };
 /** the bar confirmed this line's ingredients and allergens (0007); without it the page's general note stands */
-const CHECKED: Record<Lang, string> = {
+const CHECKED: Record<MenuLang, string> = {
   tr: "İçindekiler ve alerjenler işletme tarafından {d} tarihinde doğrulandı.",
   en: "Ingredients and allergens confirmed by the venue on {d}.",
   ru: "Состав и аллергены подтверждены заведением {d}.",
@@ -23,7 +23,7 @@ const CHECKED: Record<Lang, string> = {
   es: "Ingredientes y alérgenos confirmados por el local el {d}.",
 };
 
-function version(key: VersionView["key"], label: string, v: V, lang: Lang, d: D, food: boolean): VersionView {
+function version(key: VersionView["key"], label: string, v: V, lang: MenuLang, d: D, food: boolean): VersionView {
   const f = v.facts;
   const facts: VersionView["facts"] = [];
   if (d.serving) facts.push({ label: SERVING[lang], value: d.serving });
@@ -44,7 +44,7 @@ function version(key: VersionView["key"], label: string, v: V, lang: Lang, d: D,
 }
 
 /** The body of a drink's (or dish's) page, shared by the full page and the sheet that opens over the menu. */
-export function ItemDetail({ it, venue, lang, world, section, version: asked }: { it: MenuItem; venue: Venue; lang: Lang; world: WorldId; section?: string; version?: VersionView["key"] }) {
+export function ItemDetail({ it, venue, lang, world, section, version: asked }: { it: MenuItem; venue: Venue; lang: MenuLang; world: WorldId; section?: string; version?: VersionView["key"] }) {
   const d = itemDetail(it, venue.currency, lang);
   const food = it.kind === "food";
   const labels = Object.fromEntries((["sweet", "sour", "bitter", "strong", "fresh", "aromatic"] as Flavor[]).map((k) => [k, t(`f_${k}`, lang)])) as Record<Flavor, string>;
