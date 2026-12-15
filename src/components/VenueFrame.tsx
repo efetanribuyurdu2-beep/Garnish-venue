@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Venue } from "@/domain/types";
-import type { Lang, WorldId } from "@/lib/types";
+import type { MenuLang, WorldId } from "@/core/types";
 import { brandLang, dir, LANG, locale, pick, t } from "@/lib/i18n";
 import { Fonts } from "./Fonts";
-import { LogoMark } from "./Logo";
+import { LogoMark } from "@/core/components/Logo";
 import { WorldBackdrop } from "./WorldBackdrop";
 
 
@@ -22,7 +22,7 @@ export function VenueFrame({
 }: {
   venue: Venue;
   world: WorldId;
-  lang: Lang;
+  lang: MenuLang;
   path: string; // current path, for the language links
   keep: Record<string, string>; // query params to keep (world preview)
   children: React.ReactNode;
@@ -35,7 +35,7 @@ export function VenueFrame({
   /** a real bar's page, counted anonymously (src/lib/tally.ts): say so */
   counted?: boolean;
 }) {
-  const q = (l: Lang) => "?" + new URLSearchParams({ ...keep, lang: l }).toString();
+  const q = (l: MenuLang) => "?" + new URLSearchParams({ ...keep, lang: l }).toString();
   const until = draft && new Date(draft.until).toLocaleDateString(locale(lang), { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
   return (
     <div className="venue" data-world={world} data-palette={venue.palette ?? "noir"} lang={lang} dir={dir(lang)}>

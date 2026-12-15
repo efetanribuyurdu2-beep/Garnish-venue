@@ -11,7 +11,7 @@
  */
 import type { ItemDetails, ItemKind, MenuItem } from "@/domain/types";
 import { illustrativePhoto } from "@/lib/photos";
-import type { L, WorldId } from "@/lib/types";
+import type { L, WorldId } from "@/core/types";
 import { KITCHEN_PHOTOS } from "./kitchenPhotos";
 
 /** what is drawn on the plate (FoodPlate) */

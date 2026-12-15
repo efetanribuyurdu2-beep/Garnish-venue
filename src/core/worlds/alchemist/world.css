@@ -1,0 +1,110 @@
+/* alchemist: the rules about this world alone, served in /theme/alchemist.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-alchemist, its card .wc-alchemist) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="alchemist"] {
+  --bg: #12100b;
+  --surface: #1d1912;
+  --surface2: #272117;
+  --ink: #e6d9bd;
+  --muted: #a8987a;
+  --accent: #c39245;
+  --accent2: #5f9470;
+  --line: rgba(195, 146, 69, 0.32);
+  --font-display: "Grenze Gotisch", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --display-weight: 500;
+  --display-spacing: 0.02em;
+  --radius: 3px;
+  --display-case: none;
+}
+[data-world="alchemist"] body {
+  font-size: 1.12rem;
+  font-weight: 400;
+}
+[data-world="alchemist"] .hero h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+/* alchemist: parchment-toned panels */
+[data-world="alchemist"] .card,
+[data-world="alchemist"] .scale-panel,
+[data-world="alchemist"] .detail-art {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(230, 217, 189, 0.07), transparent 60%), var(--surface);
+}
+[data-world="alchemist"] {
+  --plank-top: linear-gradient(180deg, #3b2612, #5a3d1f);
+  --plank-front: repeating-linear-gradient(90deg, #5a3d1f 0 22px, #4a3018 22px 24px), #5a3d1f;
+  --shelf-glow: rgba(255, 190, 110, 0.16);
+}
+
+/* ── Alchemist: riveted brass plaques, apothecary labels */
+[data-world="alchemist"] {
+  --ui-thumb: linear-gradient(90deg, #6b4f22, #c39245, #6b4f22);
+  --ui-thumb-r: 2px;
+  --ui-nav: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat, radial-gradient(circle, var(--accent) 2px, transparent 2.5px) left center / 5px 5px no-repeat, radial-gradient(circle, var(--accent) 2px, transparent 2.5px) right center / 5px 5px no-repeat;
+  --ui-nav-h: 5px;
+  --ui-eyebrow: "☿";
+}
+[data-world="alchemist"] .btn {
+  background: radial-gradient(circle at 7px 50%, #3a2b14 2px, transparent 2.5px), radial-gradient(circle at calc(100% - 7px) 50%, #3a2b14 2px, transparent 2.5px), linear-gradient(180deg, #e6c072, #c08f45 60%, #93682c);
+  border: 1px solid #3a2b14;
+  border-radius: 3px;
+  color: #1d150a;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.5), 0 2px 0 #3a2b14;
+}
+[data-world="alchemist"] .btn.ghost { background: rgba(230, 217, 189, 0.06); color: #e0b866; font-weight: 600; border: 1px solid var(--accent); box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--line); }
+/* apothecary label: clipped corners */
+[data-world="alchemist"] .chip {
+  border-radius: 0;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  background: rgba(230, 217, 189, 0.07);
+  border: 0;
+  padding-inline: 18px;
+}
+[data-world="alchemist"] .chip.on { background: #e6d9bd; color: #1d150a; }
+[data-world="alchemist"] .input,
+[data-world="alchemist"] select.input { background: rgba(230, 217, 189, 0.05); border-style: double; border-width: 3px; }
+[data-world="alchemist"] :focus-visible { outline: 1px dashed var(--accent2); outline-offset: 4px; }
+
+/* ── Alchemist: a formulary on parchment, planet signs, wax seal */
+.wmenu-alchemist .wm-card {
+  --wm-paper: radial-gradient(120% 90% at 50% 20%, #efe2c3, #d6c39a 70%, #b49a68);
+  --wm-ink: #2b2014;
+  --wm-soft: #5c4a30;
+  --wm-rule: #7b3f12;
+  border-radius: 4px;
+  box-shadow: 0 40px 80px -40px #000, inset 0 0 60px rgba(90, 60, 20, 0.35);
+}
+.wmenu-alchemist .wm-card::after {
+  content: "☿";
+  position: absolute;
+  right: 34px;
+  bottom: -18px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c0392b, #7a1712 70%);
+  color: #f3d9a8;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.wmenu-alchemist .wm-corner { filter: sepia(1) brightness(0.45); }
+.wmenu-alchemist .wm-section-title { font-family: var(--font-display); text-transform: none; letter-spacing: 0.04em; font-size: 1.5rem; }
+.wmenu-alchemist .wm-mark { font-size: 1.3rem; color: #7b3f12; }
+.wmenu-alchemist .wm-item a { border-bottom: 1px solid rgba(123, 63, 18, 0.18); }
+.wmenu-alchemist .wm-leader { opacity: 0; }
+
+/* ── Alchemist: a grimoire bound in oxblood with a brass clasp */
+.cbook-alchemist { --cb-cover: radial-gradient(120% 100% at 50% 30%, #5a1e14, #2a0c08 70%); --cb-cover-ink: #e6c27a; --cb-paper: radial-gradient(120% 90% at 50% 20%, #efe2c3, #d6c39a 80%); --cb-ink: #2b2014; --cb-soft: #5c4a30; --cb-rule: #7b3f12; }
+.cbook-alchemist .cb-cover { border-radius: 10px 18px 18px 10px; box-shadow: inset 0 0 0 10px rgba(0, 0, 0, 0.25), inset 0 0 0 12px rgba(230, 194, 122, 0.5), -10px 0 0 -4px #1a0604, 0 50px 90px -40px #000; }
+.cbook-alchemist .cb-clasp { display: block; right: -14px; top: 50%; width: 46px; height: 70px; transform: translateY(-50%); border-radius: 8px; background: linear-gradient(90deg, #6b4f22, #e0b866 50%, #6b4f22); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
+.gm-alchemist .gm-panel { background: radial-gradient(120% 90% at 50% 20%, #efe2c3, #d6c39a 80%); color: #2b2014; --ink: #2b2014; --muted: #5c4a30; --accent: #7b3f12; --line: rgba(123, 63, 18, 0.3); }
+
+[data-world="alchemist"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(200, 170, 120, 0.1), transparent 50%); }
+[data-world="alchemist"][data-time="day"] .daylight { background: linear-gradient(120deg, transparent 30%, rgba(255, 230, 170, 0.14) 38%, rgba(255, 230, 170, 0.05) 46%, transparent 52%); }
+[data-world="alchemist"][data-time="dusk"] .daylight { background: radial-gradient(35% 30% at 50% 100%, rgba(255, 170, 70, 0.16), transparent 75%); }
+[data-world="alchemist"][data-time="night"] .daylight { background: radial-gradient(28% 26% at 12% 86%, rgba(255, 170, 70, 0.16), transparent 75%), radial-gradient(130% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.48)); }
+/* Alchemist's Cormorant is narrow: the same line holds more letters */
+[data-world="alchemist"] :is(.page-head p, .pt-host, .why-points, .section > p.muted, .wm-guests-sub, .greeting, .detail .story, .detail .choose, .journal-empty, .wm-foot p) { max-width: 31em; }

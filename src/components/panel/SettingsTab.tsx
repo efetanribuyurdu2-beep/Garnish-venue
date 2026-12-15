@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { PALETTES, WORLDS } from "@/data/worlds";
+import { PALETTES, WORLDS } from "@/core/data/worlds";
 import { saveVenue, type PanelVenue, type Workspace } from "@/lib/panel/db";
 import { WORLD_LINE } from "@/lib/panel/labels";
 import { LANG, LANGS } from "@/lib/i18n";
 import { TranslateBar, useTranslate, type TField } from "@/components/panel/Translate";
-import type { L, Lang } from "@/lib/types";
+import type { L, MenuLang } from "@/core/types";
 
 const blank = (l?: L): L => Object.fromEntries(LANGS.map((x) => [x, l?.[x] ?? ""])) as L;
 /** what is saved: Turkish, English (else the Turkish), and each other language the bar writes */
-const clean = (l: L, langs: Lang[]): L => {
+const clean = (l: L, langs: MenuLang[]): L => {
   const out: L = { tr: l.tr.trim(), en: (l.en || l.tr).trim() };
   for (const x of langs) if (x !== "tr" && x !== "en" && l[x]?.trim()) out[x] = l[x]!.trim();
   return out;
 };
-const orNone = (l: L, langs: Lang[]) => (LANGS.some((x) => l[x]?.trim()) ? clean(l, langs) : undefined);
+const orNone = (l: L, langs: MenuLang[]) => (LANGS.some((x) => l[x]?.trim()) ? clean(l, langs) : undefined);
 const SERVICE: L = {
   tr: "Fiyatlara KDV dahildir. Servis ücreti alınmaz.",
   en: "Prices include VAT. No service charge.",

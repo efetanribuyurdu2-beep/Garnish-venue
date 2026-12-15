@@ -1,0 +1,120 @@
+/* cosmos: the rules about this world alone, served in /theme/cosmos.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-cosmos, its card .wc-cosmos) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="cosmos"] {
+  --bg: #05060f;
+  --surface: rgba(20, 20, 56, 0.72);
+  --surface2: rgba(38, 30, 90, 0.7);
+  --ink: #e8ecff;
+  --muted: #9aa3d6;
+  --accent: #9b7bff;
+  --accent2: #ff7ac8;
+  --line: rgba(155, 123, 255, 0.35);
+  --font-display: "Syncopate", system-ui, sans-serif;
+  --font-body: "Exo 2", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.16em;
+  --display-case: uppercase;
+  --radius: 18px;
+  --glow: 0 0 24px rgba(155, 123, 255, 0.35);
+}
+.bd-cosmos .bd-pattern {
+  opacity: 1;
+}
+[data-world="cosmos"] .hero h1 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+[data-world="cosmos"] .card {
+  backdrop-filter: blur(8px);
+}
+[data-world="cosmos"] .card:hover {
+  transform: translateY(-6px);
+}
+/* cosmos: holographic glow */
+[data-world="cosmos"] .page-head h1 {
+  background: linear-gradient(90deg, #e8ecff, #9b7bff, #ff7ac8, #e8ecff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo 12s linear infinite;
+}
+[data-world="cosmos"] .shelf {
+  border-image: linear-gradient(90deg, #9b7bff, #7fe6ff, #ff7ac8) 1;
+}
+[data-world="cosmos"] {
+  --plank-top: linear-gradient(180deg, rgba(155, 123, 255, 0.15), rgba(127, 230, 255, 0.35));
+  --plank-front: linear-gradient(90deg, #7fe6ff, #9b7bff, #ff7ac8);
+  --shelf-glow: rgba(155, 123, 255, 0.3);
+}
+[data-world="cosmos"] .plank-front {
+  height: 4px;
+  box-shadow: 0 0 16px #9b7bff, 0 10px 18px -6px rgba(0, 0, 0, 0.8);
+}
+[data-world="cosmos"] { --font-prose: "Exo 2", system-ui, sans-serif; }
+[data-world="cosmos"] .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.25; }
+[data-world="cosmos"] .page-head h1 { font-size: clamp(1.7rem, 3.8vw, 2.7rem); }
+
+/* ── Cosmos: neon glass, glowing rails */
+[data-world="cosmos"] {
+  --ui-thumb: linear-gradient(180deg, #9b7bff, #ff7ac8);
+  --ui-nav: linear-gradient(90deg, transparent, #9b7bff, #ff7ac8, transparent);
+  --ui-nav-h: 2px;
+  --ui-eyebrow: "✦";
+  --ui-field-focus: 0 0 0 1px #9b7bff, 0 0 18px rgba(155, 123, 255, 0.45);
+}
+[data-world="cosmos"] .btn {
+  background: linear-gradient(90deg, #5f3fe6, #9b45d9 55%, #c8468c); /* deep enough for white words (≥ 4.5:1) */
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 0 22px rgba(155, 123, 255, 0.45);
+}
+[data-world="cosmos"] .btn:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 0 34px rgba(255, 122, 200, 0.55); }
+[data-world="cosmos"] .btn.ghost { background: rgba(20, 20, 56, 0.5); color: #e8ecff; box-shadow: 0 0 0 1px #9b7bff inset, 0 0 14px rgba(155, 123, 255, 0.3); backdrop-filter: blur(6px); }
+[data-world="cosmos"] .chip { background: rgba(20, 20, 56, 0.45); backdrop-filter: blur(6px); }
+[data-world="cosmos"] .chip.on { background: rgba(155, 123, 255, 0.25); color: #fff; box-shadow: 0 0 14px rgba(155, 123, 255, 0.5); }
+[data-world="cosmos"] .input,
+[data-world="cosmos"] select.input { border-radius: 999px; background: rgba(8, 9, 26, 0.6); }
+[data-world="cosmos"] :focus-visible { outline: 0; box-shadow: 0 0 0 2px #9b7bff, 0 0 18px rgba(255, 122, 200, 0.6); border-radius: 12px; }
+
+/* ── Cosmos: a holographic flight manifest with star coordinates */
+.wmenu-cosmos .wm-card {
+  --wm-paper: linear-gradient(160deg, rgba(30, 24, 80, 0.75), rgba(8, 9, 26, 0.85));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(155, 123, 255, 0.6);
+  border-radius: 28px;
+  box-shadow: 0 0 40px rgba(155, 123, 255, 0.25), inset 0 0 60px rgba(155, 123, 255, 0.08);
+}
+.wmenu-cosmos .wm-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(155, 123, 255, 0.05) 3px 4px);
+  pointer-events: none;
+}
+.wmenu-cosmos .wm-title { background: linear-gradient(90deg, #e8ecff, #9b7bff, #ff7ac8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wmenu-cosmos .wm-section-title::before,
+.wmenu-cosmos .wm-section-title::after { background: linear-gradient(90deg, transparent, #9b7bff, #ff7ac8, transparent); opacity: 1; }
+.wmenu-cosmos .wm-mark { font-family: var(--font-body); font-size: var(--fs-label); letter-spacing: 0.12em; color: #7fe6ff; }
+.wmenu-cosmos .wm-leader { border-bottom: 1px dashed rgba(127, 230, 255, 0.5); opacity: 1; }
+.wmenu-cosmos .wm-item a::before { content: "✦"; position: absolute; margin-left: -18px; color: #ff7ac8; font-size: var(--fs-tiny); opacity: 0; transition: opacity 0.25s; }
+.wmenu-cosmos .wm-item a { position: relative; }
+.wmenu-cosmos .wm-item a:hover::before { opacity: 1; }
+
+/* ── Cosmos: a holographic star atlas, dark pages with silver ink */
+.cbook-cosmos { --cb-cover: radial-gradient(80% 70% at 60% 30%, #3a2a8a, #0b0b2a 70%); --cb-cover-ink: #e8ecff; --cb-paper: linear-gradient(160deg, #10123a, #070818); --cb-ink: #e8ecff; --cb-soft: #9aa3d6; --cb-rule: #7fe6ff; --cb-edge: #2a2a6a; }
+.cbook-cosmos .cb-cover { border-radius: 24px; border: 1px solid rgba(155, 123, 255, 0.6); box-shadow: 0 0 60px rgba(155, 123, 255, 0.35), inset 0 0 80px rgba(255, 122, 200, 0.12); }
+.cbook-cosmos .cb-cover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 65%, #fff, transparent), radial-gradient(1px 1px at 10% 75%, #fff, transparent); opacity: 0.8; }
+.cbook-cosmos .cb-spread { border-radius: 18px; border: 1px solid rgba(155, 123, 255, 0.35); }
+.cbook-cosmos .cb-title { background: linear-gradient(90deg, #e8ecff, #9b7bff, #ff7ac8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cbook-cosmos .cb-title { font-size: clamp(1.35rem, 5.2vw, 3.3rem); }
+.gm-cosmos .gm-panel { background: linear-gradient(160deg, rgba(30, 24, 80, 0.96), rgba(8, 9, 26, 0.98)); box-shadow: 0 0 60px rgba(155, 123, 255, 0.35); }
+
+[data-world="cosmos"][data-time="dawn"] .daylight { background: radial-gradient(80% 40% at 0% 100%, rgba(255, 140, 90, 0.18), transparent 70%); }
+[data-world="cosmos"][data-time="day"] .daylight { background: radial-gradient(40% 40% at 90% 8%, rgba(255, 250, 230, 0.18), transparent 65%); }
+[data-world="cosmos"][data-time="dusk"] .daylight { background: linear-gradient(0deg, rgba(155, 123, 255, 0.18), transparent 55%); }
+[data-world="cosmos"][data-time="night"] .daylight { background: radial-gradient(130% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.5)); }
+.cbook-cosmos .cb-leaf { border-radius: 0 0 18px 18px; border: 1px solid rgba(155, 123, 255, 0.35); border-top: 1px dashed rgba(127, 230, 255, 0.4); }

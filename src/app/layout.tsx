@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { themeCSS } from "@/lib/themeKit";
+import { themeCSS } from "@/core/themeKit";
 import "./garnish.css";
 import "./backdrops.css";
 import "./globals.css";

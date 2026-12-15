@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LANG, LANGS } from "@/lib/i18n";
 import { translateConfigured, translateTexts } from "@/lib/panel/db";
 import { missing, type Ask, type Target, type TextKind } from "@/lib/translate";
-import type { L, Lang } from "@/lib/types";
+import type { L, MenuLang } from "@/core/types";
 
 /** one of the bar's texts the panel can draft in other languages */
 export interface TField {
@@ -36,7 +36,7 @@ export function useTranslate(venueId: string) {
   }, []);
 
   /** `all`: draft every language again, not only the empty ones */
-  const run = async (fields: TField[], langs: Lang[], all = false) => {
+  const run = async (fields: TField[], langs: MenuLang[], all = false) => {
     const extras = langs.filter((x) => x !== "tr" && x !== "en") as Target[];
     const asks: Ask[] = fields
       .map((f) => {
@@ -68,8 +68,8 @@ export function useTranslate(venueId: string) {
       setBusy(false);
     }
   };
-  const mark = (id: string, lang: Lang) => marks[`${id}/${lang}`];
-  const unmark = (id: string, lang: Lang) =>
+  const mark = (id: string, lang: MenuLang) => marks[`${id}/${lang}`];
+  const unmark = (id: string, lang: MenuLang) =>
     setMarks((m) => {
       if (!m[`${id}/${lang}`]) return m;
       const { [`${id}/${lang}`]: _, ...rest } = m;
@@ -90,7 +90,7 @@ export function DraftTag({ source }: { source?: "ai" | "library" }) {
 }
 
 /** the buttons and the message, for any form that has texts in several languages */
-export function TranslateBar({ tr, fields, langs, hint }: { tr: Translator; fields: TField[]; langs: Lang[]; hint?: string }) {
+export function TranslateBar({ tr, fields, langs, hint }: { tr: Translator; fields: TField[]; langs: MenuLang[]; hint?: string }) {
   if (!tr.configured) return null;
   const extras = langs.some((x) => x !== "tr" && x !== "en");
   const anyDone = fields.some((f) => LANGS.some((x) => x !== "tr" && x !== "en" && langs.includes(x) && f.value[x]?.trim()));
@@ -125,7 +125,7 @@ export function TranslateBar({ tr, fields, langs, hint }: { tr: Translator; fiel
  * "Diğer diller": the bar's other menu languages, one block each, with a field
  * per text. Empty means the guest sees the English.
  */
-export function OtherLanguages({ tr, fields, langs, venueId }: { tr: Translator; fields: TField[]; langs: Lang[]; venueId: string }) {
+export function OtherLanguages({ tr, fields, langs, venueId }: { tr: Translator; fields: TField[]; langs: MenuLang[]; venueId: string }) {
   const extras = LANGS.filter((x) => x !== "tr" && x !== "en" && langs.includes(x));
   // the bar's own Turkish or English changed (an English "Çevir" just drafted does not count)
   const stale = fields.filter((f) => f.base && (f.base.tr !== f.value.tr || (f.base.en !== f.value.en && !tr.mark(f.id, "en"))) && extras.some((x) => f.value[x]?.trim()));

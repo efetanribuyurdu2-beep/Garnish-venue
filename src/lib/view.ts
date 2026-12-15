@@ -3,8 +3,8 @@
  * menu. All the drink maths runs here on the server, so the ingredient
  * catalogue never ships to the guest's phone.
  */
-import { GARNISHES, cocktailById } from "@/data/cocktails";
-import { ingredientById } from "@/data/ingredients";
+import { GARNISHES, cocktailById } from "@/core/data/cocktails";
+import { ingredientById } from "@/core/data/ingredients";
 import type { MenuItem, VenueMenu } from "@/domain/types";
 import { allergenById } from "./allergens";
 import { isAtelierLine, shelfOf } from "./atelier";
@@ -12,7 +12,7 @@ import { factsOf, itemFacts, zeroRecipe, type Facts } from "./facts";
 import { kindOf, styleOf } from "./itemLook";
 import type { ItemKind } from "@/domain/types";
 import { money, nameLang, percent, pick } from "./i18n";
-import type { Lang, WorldId } from "./types";
+import type { MenuLang, WorldId } from "@/core/types";
 import { JA, MARK } from "./worldMenu";
 
 export interface ItemView {
@@ -61,7 +61,7 @@ export interface SectionView {
   items: ItemView[];
 }
 
-const allergenViews = (f: Facts, lang: Lang) =>
+const allergenViews = (f: Facts, lang: MenuLang) =>
   f.allergens.map((id) => {
     const a = allergenById(id)!;
     return { id, name: pick(a.name, lang), mark: a.mark };
@@ -70,10 +70,10 @@ const allergenViews = (f: Facts, lang: Lang) =>
 const AXES6 = ["sweet", "sour", "bitter", "strong", "fresh", "aromatic"] as const;
 const profileOf = (f: Facts) => AXES6.map((k) => Math.round(f.profile[k] * 10) / 10);
 /** "Alkolsüz cin · Nar suyu · …": the version's own ingredients, as the menu describes a drink */
-const partNames = (parts: { id: string; ml: number }[], lang: Lang) =>
+const partNames = (parts: { id: string; ml: number }[], lang: MenuLang) =>
   parts.filter((p) => p.ml >= 5).slice(0, 4).map((p) => pick(ingredientById(p.id)?.name, lang) || p.id).join(" · ");
 
-export function itemView(it: MenuItem, currency: string, lang: Lang, world: WorldId = "maison", index = 0): ItemView {
+export function itemView(it: MenuItem, currency: string, lang: MenuLang, world: WorldId = "maison", index = 0): ItemView {
   if (isAtelierLine(it)) {
     // no strength, energy or allergens of its own: those come with the drink the guest designs
     return {
@@ -116,7 +116,7 @@ export function itemView(it: MenuItem, currency: string, lang: Lang, world: Worl
   };
 }
 
-export function menuView(m: VenueMenu, lang: Lang, world: WorldId = m.venue.world): SectionView[] {
+export function menuView(m: VenueMenu, lang: MenuLang, world: WorldId = m.venue.world): SectionView[] {
   let index = 0;
   const atelierZero = m.items.some((i) => isAtelierLine(i)) && shelfOf(m).offersZero;
   return [...m.sections]
@@ -136,7 +136,7 @@ export function menuView(m: VenueMenu, lang: Lang, world: WorldId = m.venue.worl
 }
 
 /** the item page: both versions (original and, if offered, alcohol-free); for non-cocktails, what the bar described */
-export function itemDetail(it: MenuItem, currency: string, lang: Lang) {
+export function itemDetail(it: MenuItem, currency: string, lang: MenuLang) {
   if (!it.recipe || kindOf(it) !== "cocktail") {
     const f = itemFacts(it);
     const s = styleOf(it);

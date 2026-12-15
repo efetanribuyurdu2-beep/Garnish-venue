@@ -1,4 +1,4 @@
-import type { L, Lang } from "./types";
+import type { L, MenuLang } from "@/core/types";
 
 /**
  * "Çevir" in the panel: drafts of the bar's own words (names, descriptions,
@@ -9,7 +9,7 @@ import type { L, Lang } from "./types";
  * A draft is only a draft: it lands in the field, marked, and the bar reads it
  * before saving. Nothing is translated behind the bar's back.
  */
-export type Target = Exclude<Lang, "tr">;
+export type Target = Exclude<MenuLang, "tr">;
 export const TARGETS: Target[] = ["en", "ru", "de", "ar", "fr", "es"];
 export const isTarget = (x: unknown): x is Target => typeof x === "string" && (TARGETS as string[]).includes(x);
 
@@ -41,7 +41,7 @@ export const MAX_CHARS = 1500;
  * Which languages a text still lacks. English only when it is empty and the
  * text is not a name: an empty English name means "the same as the Turkish".
  */
-export function missing(l: L, langs: Lang[], kind: TextKind): Target[] {
+export function missing(l: L, langs: MenuLang[], kind: TextKind): Target[] {
   if (!l.tr.trim() && !l.en.trim()) return [];
   const out: Target[] = [];
   if (kind !== "name" && !l.en.trim() && l.tr.trim()) out.push("en");
@@ -171,7 +171,7 @@ export function remaining(asks: Ask[], done: Drafted[]): Ask[] {
  * What is saved for a text: Turkish, English (else the Turkish: "the same"),
  * and each of the bar's other languages it has words for.
  */
-export function keepL(l: L, langs: Lang[]): L {
+export function keepL(l: L, langs: MenuLang[]): L {
   const out: L = { tr: l.tr.trim(), en: (l.en || l.tr).trim() };
   for (const x of langs) if (x !== "tr" && x !== "en" && l[x]?.trim()) out[x] = l[x]!.trim();
   return out;

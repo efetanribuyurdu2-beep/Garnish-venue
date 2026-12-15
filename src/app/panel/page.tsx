@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { WORLDS } from "@/data/worlds";
+import { WORLDS } from "@/core/data/worlds";
 import { createVenue, myVenues, seedWorldMenu, slugAvailable, type PanelVenue, type Role } from "@/lib/panel/db";
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 import { ROLE_LABEL, slugify } from "@/lib/panel/labels";
 
 

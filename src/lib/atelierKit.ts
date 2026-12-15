@@ -6,7 +6,7 @@
  * (tests/atelier.test.mjs runs it in plain Node).
  */
 import { analyseWith, type Analysis, type MixIngredient } from "./mix";
-import type { Glass, Ice, L, Lang, Method, Part, WorldId } from "./types";
+import type { Glass, Ice, L, MenuLang, Method, Part, WorldId } from "@/core/types";
 import { pick } from "./i18n";
 
 /** what a bottle can do in a drink */
@@ -190,6 +190,7 @@ export const GLASS_NAME: Record<Glass, L> = {
   iceglass: l("Buzdan bardak", "Glass of ice", "Бокал изо льда", "Glas aus Eis", "كأس من الجليد", "Verre de glace", "Vaso de hielo"),
   kylix: l("Kylix", "Kylix", "Килик", "Kylix", "كيليكس", "Kylix", "Kílix"),
   terracotta: l("Terakota kupa", "Terracotta cup", "Терракотовая чаша", "Terrakottabecher", "كوب فخاري", "Coupe en terre cuite", "Taza de terracota"),
+  toddy: l("Kulplu sıcak içki bardağı", "Toddy glass", "Стеклянная кружка для горячих напитков", "Toddy-Glas", "كأس المشروبات الساخنة", "Verre à toddy", "Vaso para toddy"),
 };
 
 export const METHOD_NAME: Record<Method, L> = {
@@ -318,7 +319,7 @@ const WORDS: Record<WorldId, L[]> = {
 };
 
 /** a name in the world's voice, the same for the same drink (it changes only when the guest asks for another) */
-export function suggestName(world: WorldId, frame: FrameId, lang: Lang, n = 0) {
+export function suggestName(world: WorldId, frame: FrameId, lang: MenuLang, n = 0) {
   const words = WORDS[world];
   const w = words[((n % words.length) + words.length) % words.length];
   return `${pick(w, lang)} ${pick(frameById(frame)!.name, lang)}`;
@@ -353,7 +354,7 @@ export function draw(bottles: ShelfBottle[], garnishes: string[], barGlasses: Gl
 }
 
 /** amounts as a bartender reads them: "22,5 ml", "2 dash" */
-export function amount(ml: number, dash: boolean | undefined, lang: Lang) {
+export function amount(ml: number, dash: boolean | undefined, lang: MenuLang) {
   if (dash) return `${ml} dash`;
   return `${String(ml).replace(".", lang === "en" || lang === "ar" ? "." : ",")} ml`;
 }

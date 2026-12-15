@@ -7,8 +7,8 @@
 import type { MenuItem, Recipe } from "@/domain/types";
 import { kindOf, styleOf } from "./itemLook";
 import { allergensOf, type AllergenId } from "./allergens";
-import { analyse } from "./balance";
-import { isAlcoholic, toZero } from "./zero";
+import { analyse } from "@/core/balance";
+import { isAlcoholic, toZero } from "@/core/zero";
 
 export interface Facts {
   volume: number; // ml in the glass, after dilution

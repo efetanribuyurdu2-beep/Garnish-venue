@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { MenuItem, MenuSection } from "@/domain/types";
-import { worldById } from "@/data/worlds";
+import { worldById } from "@/core/data/worlds";
 import { addSection, deleteSection, saveSection, seedWorldMenu, setAvailable, setPositions, type Workspace } from "@/lib/panel/db";
 import { LANG, nameLang } from "@/lib/i18n";
 import { keepL } from "@/lib/translate";
 import { useTranslate } from "./Translate";
 import { tl } from "@/lib/panel/labels";
-import type { L } from "@/lib/types";
+import type { L } from "@/core/types";
 import { ItemThumb } from "./ItemThumb";
 
 const STARTERS: L[] = [

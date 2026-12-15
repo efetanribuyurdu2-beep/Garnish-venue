@@ -1,0 +1,131 @@
+/* boreal: the rules about this world alone, served in /theme/boreal.css (and all.css) after the site's own
+   stylesheet. Its face seen from outside (the transition into it .wt-boreal, its card .wc-boreal) stays in globals.css:
+   those show before this file has loaded. */
+
+[data-world="boreal"] {
+  --bg: #07121f;
+  --surface: #0d1d2e;
+  --surface2: #13283d;
+  --ink: #e8f1f6;
+  --muted: #9db3c4;
+  --accent: #7fe3c4;
+  --accent2: #b7d4ff;
+  --gold: #b7d4ff;
+  --line: rgba(183, 212, 255, 0.3);
+  --font-display: "Ruslan Display", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.08em;
+  --display-case: uppercase;
+  --radius: 6px;
+}
+[data-world="boreal"] {
+  --plank-top: linear-gradient(180deg, #e8eef2, #ffffff 50%, #c9d6e0);
+  --plank-front: linear-gradient(180deg, #ffffff 0 3px, #ece6d8 3px, #c9bfa9);
+  --shelf-glow: rgba(127, 227, 196, 0.16);
+}
+.bd-boreal .bd-pattern { opacity: 0.7; }
+[data-world="boreal"] .card,
+[data-world="boreal"] .scale-panel,
+[data-world="boreal"] .detail-art {
+  background: linear-gradient(180deg, rgba(183, 212, 255, 0.07), transparent 45%), var(--surface);
+  backdrop-filter: blur(6px);
+}
+[data-world="boreal"] .page-head h1,
+[data-world="boreal"] .hero h1 {
+  text-shadow: 0 0 22px rgba(127, 227, 196, 0.35);
+}
+[data-world="boreal"] .sign-board {
+  background: linear-gradient(180deg, #f3f6f8, #dfe7ee);
+  color: #10233a;
+  border-color: #1f4fa8;
+  outline-color: rgba(183, 212, 255, 0.5);
+}
+[data-world="boreal"] .sign-board h1 { color: #10233a; }
+[data-world="boreal"] .sign-board .eyebrow { color: #1f4fa8; }
+[data-world="boreal"] .backbar {
+  background: linear-gradient(180deg, rgba(127, 227, 196, 0.08), rgba(0, 0, 0, 0.45)), var(--wall) repeat 0 0 / auto;
+}
+[data-world="boreal"] .shelf { border-image: linear-gradient(180deg, #ffffff, #c9bfa9) 1; }
+[data-world="boreal"] .counter {
+  color: #10233a;
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(90deg, #dfeaf2, #ffffff 50%, #dfeaf2) 6;
+}
+[data-world="boreal"] .counter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 9px, #fff 9px 11px, transparent 11px 16px);
+  -webkit-mask: radial-gradient(4px 6px at 50% 0, #000 70%, transparent 71%) 0 0 / 12px 10px repeat-x;
+  mask: radial-gradient(4px 6px at 50% 0, #000 70%, transparent 71%) 0 0 / 12px 10px repeat-x;
+  opacity: 0.9;
+}
+[data-world="boreal"] .counter-reflection { opacity: 0.16; }
+[data-world="boreal"] .echo { font-family: "Noto Sans Runic", sans-serif; }
+
+/* long prose keeps a readable face where the display font is caps-only or very bold */
+[data-world="boreal"] { --font-prose: "Forum", Georgia, serif; }
+[data-world="boreal"] .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+
+/* ── Boreal: frosted ice, aurora edge, snow-crust highlight */
+[data-world="boreal"] {
+  --ui-thumb: linear-gradient(180deg, #e8f1f6, #7fe3c4);
+  --ui-nav: linear-gradient(90deg, transparent, #7fe3c4, #b7d4ff, #c9a6ff, transparent);
+  --ui-nav-h: 2px;
+  --ui-eyebrow: "❄";
+  --ui-field-focus: 0 0 0 1px #b7d4ff, 0 0 16px rgba(127, 227, 196, 0.35);
+}
+[data-world="boreal"] .btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), #dbe9f2 45%, #a9c6da);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  color: #10233a;
+  box-shadow: inset 0 2px 0 #fff, 0 0 0 1px rgba(127, 227, 196, 0.4), 0 8px 22px -12px #7fe3c4;
+}
+[data-world="boreal"] .btn.ghost { background: rgba(232, 241, 246, 0.06); color: #e8f1f6; border: 1px solid rgba(183, 212, 255, 0.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); backdrop-filter: blur(6px); }
+[data-world="boreal"] .chip { background: rgba(232, 241, 246, 0.05); border-color: rgba(183, 212, 255, 0.35); }
+[data-world="boreal"] .chip.on { background: #e8f1f6; color: #10233a; border-color: #fff; box-shadow: 0 0 0 1px #7fe3c4; }
+[data-world="boreal"] .input,
+[data-world="boreal"] select.input { background: rgba(232, 241, 246, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+[data-world="boreal"] :focus-visible { outline: 0; box-shadow: 0 0 0 2px #e8f1f6, 0 0 0 4px rgba(127, 227, 196, 0.6); border-radius: 6px; }
+
+/* ── Boreal: a birch-bark scroll with a Selbu star and frost degrees */
+.wmenu-boreal .wm-card {
+  /* birch bark: pale, with faint horizontal grain (kept light so it never crosses the text) */
+  --wm-paper: repeating-linear-gradient(180deg, transparent 0 46px, rgba(60, 55, 45, 0.07) 46px 47px, transparent 47px 83px), linear-gradient(90deg, #f1efe8, #e2ded2 50%, #f4f2ec);
+  --wm-ink: #10233a;
+  --wm-soft: #4b5d70;
+  --wm-rule: #2a5d9f;
+  border-radius: 6px;
+  box-shadow: 0 40px 80px -40px #000, inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+.wmenu-boreal .wm-card::before {
+  /* birch lenticels: short dark dashes scattered across the bark */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 14px 2px at 20% 30%, rgba(30, 30, 30, 0.45), transparent), radial-gradient(ellipse 10px 2px at 70% 12%, rgba(30, 30, 30, 0.4), transparent),
+    radial-gradient(ellipse 18px 2px at 84% 64%, rgba(30, 30, 30, 0.4), transparent), radial-gradient(ellipse 12px 2px at 12% 82%, rgba(30, 30, 30, 0.4), transparent);
+  pointer-events: none;
+}
+.wmenu-boreal .wm-corner { filter: brightness(0.35) saturate(1.6) hue-rotate(10deg); }
+.wmenu-boreal .wm-title { color: #2a5d9f; }
+.wmenu-boreal .wm-section-title::before,
+.wmenu-boreal .wm-section-title::after { height: 8px; opacity: 0.8; background: radial-gradient(circle, #2a5d9f 2px, transparent 2.5px) 0 50% / 12px 8px repeat-x; }
+.wmenu-boreal .wm-mark { color: #2a5d9f; }
+
+/* ── Boreal: birch-bark boards with a Selbu-star clasp */
+.cbook-boreal { --cb-cover: linear-gradient(90deg, #f1efe8, #e2ded2 50%, #f4f2ec); --cb-cover-ink: #2a5d9f; --cb-paper: #f7f6f1; --cb-ink: #10233a; --cb-soft: #4b5d70; --cb-rule: #2a5d9f; }
+.cbook-boreal .cb-cover { color: #10233a; box-shadow: inset 0 0 0 1px rgba(40, 40, 40, 0.15), -10px 0 0 -4px #b9b4a6, 0 50px 90px -40px #000; }
+.cbook-boreal .cb-cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 22px 3px at 18% 22%, rgba(30, 30, 30, 0.45), transparent), radial-gradient(ellipse 16px 3px at 76% 14%, rgba(30, 30, 30, 0.4), transparent), radial-gradient(ellipse 26px 3px at 84% 70%, rgba(30, 30, 30, 0.4), transparent), radial-gradient(ellipse 14px 3px at 12% 84%, rgba(30, 30, 30, 0.4), transparent), radial-gradient(ellipse 20px 3px at 52% 92%, rgba(30, 30, 30, 0.35), transparent); pointer-events: none; }
+.cbook-boreal .cb-title { color: #2a5d9f; }
+.cbook-boreal .cb-cover .btn.ghost { color: #2a5d9f; border-color: #2a5d9f; background: rgba(42, 93, 159, 0.06); box-shadow: none; backdrop-filter: none; }
+.gm-boreal .gm-panel { background: linear-gradient(90deg, #f1efe8, #e2ded2 50%, #f4f2ec); color: #10233a; --ink: #10233a; --muted: #4b5d70; --accent: #2a5d9f; --line: rgba(42, 93, 159, 0.3); }
+
+[data-world="boreal"][data-time="dawn"] .daylight { background: linear-gradient(180deg, rgba(80, 120, 200, 0.2), transparent 60%); }
+[data-world="boreal"][data-time="day"] .daylight { background: linear-gradient(0deg, rgba(240, 248, 255, 0.2), rgba(220, 235, 255, 0.1) 55%, rgba(220, 235, 255, 0.04)); }
+[data-world="boreal"][data-time="dusk"] .daylight { background: linear-gradient(180deg, rgba(150, 110, 220, 0.18), transparent 55%); }
+[data-world="boreal"][data-time="night"] .daylight { background: radial-gradient(80% 40% at 40% 0%, rgba(127, 227, 196, 0.16), transparent 70%), radial-gradient(60% 30% at 80% 5%, rgba(160, 120, 255, 0.1), transparent 70%); }
+[data-world="boreal"] .pt-host { max-width: 34em; }

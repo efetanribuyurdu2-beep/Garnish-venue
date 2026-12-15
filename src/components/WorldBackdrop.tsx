@@ -1,6 +1,6 @@
 /** Ported from Garnish (TheGarnish/src/components/WorldBackdrop.tsx): each world's still and animated background. Hook-free, server-rendered. */
 
-import type { WorldId } from "@/lib/types";
+import type { WorldId } from "@/core/types";
 
 // deterministic pseudo-random so server and client render the same
 function rand(seed: number) {

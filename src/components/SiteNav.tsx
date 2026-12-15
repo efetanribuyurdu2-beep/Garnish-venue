@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogoMark } from "./Logo";
+import { LogoMark } from "@/core/components/Logo";
 
 export interface NavWorld {
   id: string;

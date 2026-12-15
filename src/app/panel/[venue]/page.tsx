@@ -11,7 +11,7 @@ import { PrintBanner, usePrintStatus } from "@/components/panel/PrintStatus";
 import { PrintTab } from "@/components/panel/PrintTab";
 import { SettingsTab } from "@/components/panel/SettingsTab";
 import { TeamTab } from "@/components/panel/TeamTab";
-import { worldById } from "@/data/worlds";
+import { worldById } from "@/core/data/worlds";
 import { loadWorkspace, type Workspace } from "@/lib/panel/db";
 
 const ICON: Record<string, React.ReactNode> = {

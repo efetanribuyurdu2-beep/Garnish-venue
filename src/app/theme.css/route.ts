@@ -1,4 +1,4 @@
-import { themeCSS } from "@/lib/themeKit";
+import { themeCSS } from "@/core/themeKit";
 
 /**
  * The nine worlds' motifs (SVG data URIs as CSS variables), served once as a

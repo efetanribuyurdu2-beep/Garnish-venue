@@ -8,7 +8,7 @@ import { GuestDock } from "@/components/GuestDock";
 import { Recommender } from "@/components/Recommender";
 import { demoNeighbours } from "@/repo/demo";
 import { VenueFrame } from "@/components/VenueFrame";
-import { worldById } from "@/data/worlds";
+import { worldById } from "@/core/data/worlds";
 import { brandLang, LANG, pick, t } from "@/lib/i18n";
 import { loadVenue, metaMenu, type Search } from "@/lib/venuePage";
 import { menuView } from "@/lib/view";

@@ -1,5 +1,5 @@
 import type { Photo } from "@/domain/types";
-import type { L } from "@/lib/types";
+import type { L } from "@/core/types";
 
 /**
  * Sized URL for a photo. Unsplash raw URLs take imgix parameters (crop to the

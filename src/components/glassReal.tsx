@@ -1,5 +1,5 @@
-import type { Glass, Ice, Method, WorldId } from "@/lib/types";
-import { GarnishIcon, GlassSvg } from "./glassSvg";
+import type { Glass, Ice, Method, WorldId } from "@/core/types";
+import { GarnishIcon, GlassSvg } from "@/core/components/glassSvg";
 
 /**
  * Photographic glassware, drawn (no image files). Each glass is a turned

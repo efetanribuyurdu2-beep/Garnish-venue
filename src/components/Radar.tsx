@@ -1,4 +1,4 @@
-import type { Flavor, Profile } from "@/lib/types";
+import type { Flavor, Profile } from "@/core/types";
 
 const AXES: Flavor[] = ["sweet", "sour", "bitter", "strong", "fresh", "aromatic"];
 

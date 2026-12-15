@@ -1,7 +1,7 @@
 // The guest Atelier on the nine demo bars: the shelf it is given, the preferences it keeps, "Şansına".
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { INGREDIENTS } from "../src/data/ingredients.ts";
+import { INGREDIENTS } from "@/core/data/ingredients.ts";
 import { DEMO_MENUS } from "../src/repo/demo.ts";
 import { atelierLineOf, shelfOf } from "../src/lib/atelier.ts";
 import {

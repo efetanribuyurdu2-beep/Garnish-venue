@@ -4,7 +4,7 @@
  * src/lib and src/data; a menu item points at a recipe made of core
  * ingredient ids, so ABV, calories and allergens are always computed, never typed.
  */
-import type { Glass, Ice, L, Lang, Method, PaletteId, Part, WorldId } from "@/lib/types";
+import type { Glass, Ice, L, MenuLang, Method, PaletteId, Part, WorldId } from "@/core/types";
 
 /** Money is stored in the smallest unit (kuruş), never as a float. */
 export type Money = number;
@@ -18,7 +18,7 @@ export interface Venue {
   world: WorldId; // the Garnish world the menu is dressed in
   palette?: PaletteId; // Maison only
   currency: "TRY" | "EUR" | "USD";
-  languages: Lang[]; // first = default
+  languages: MenuLang[]; // first = default
   footer?: L; // house line under the menu
   serviceNote?: L; // legal / house notes (e.g. "Prices include VAT")
   instagram?: string;

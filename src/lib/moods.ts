@@ -3,7 +3,7 @@
  * (sweet, sour, bitter, strong, fresh, aromatic; 0–5), and a match score
  * between a mood and a drink's computed profile. Pure, runs in the browser.
  */
-import type { L } from "./types";
+import type { L } from "@/core/types";
 
 export const AXES = ["sweet", "sour", "bitter", "strong", "fresh", "aromatic"] as const;
 

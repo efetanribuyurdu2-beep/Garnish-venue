@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fonts } from "@/components/Fonts";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark } from "@/core/components/Logo";
 import { SiteNav } from "@/components/SiteNav";
 import { NAV_WORLDS, WorldSeal } from "@/components/WorldDoor";
-import { WORLDS } from "@/data/worlds";
+import { WORLDS } from "@/core/data/worlds";
 
 export const metadata: Metadata = {
   title: "Dokuz dünya · Garnish Venue",

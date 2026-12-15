@@ -5,20 +5,20 @@
  * Book's, or an illustrative look-alike from signaturePhotos.ts). They are the
  * sales demo and the starting menu a new bar can take (worldStarter). `/v/demo?world=<id>` opens the world's bar.
  */
-import { COCKTAILS, cocktailById } from "@/data/cocktails";
-import { ingredientById } from "@/data/ingredients";
+import { COCKTAILS, cocktailById } from "@/core/data/cocktails";
+import { ingredientById } from "@/core/data/ingredients";
 import { SIGNATURE_PHOTOS } from "@/data/signaturePhotos";
 import { STOCK_PHOTOS } from "@/data/stockPhotos";
 import { REGISTER, libItemFields, libraryById, type LibItem } from "@/data/kitchen";
-import { WORLDS, worldById } from "@/data/worlds";
+import { WORLDS, worldById } from "@/core/data/worlds";
 import type { MenuItem, MenuSection, Photo, Venue, VenueMenu } from "@/domain/types";
-import { analyse } from "@/lib/balance";
+import { analyse } from "@/core/balance";
 import { atelierLine } from "@/lib/atelier";
-import type { Cocktail, L, WorldId } from "@/lib/types";
+import type { Cocktail, L, WorldId } from "@/core/types";
 import { LANGS } from "@/lib/i18n";
 import { illustrativePhoto } from "@/lib/photos";
 import { HEAD } from "@/lib/worldMenu";
-import { isZeroCocktail } from "@/lib/zero";
+import { isZeroCocktail } from "@/core/zero";
 
 const l = (tr: string, en: string): L => ({ tr, en });
 
